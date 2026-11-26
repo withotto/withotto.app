@@ -1,0 +1,237 @@
+# Facts the Otto Capture vs Dext page states about Dext, each from Dext's own
+# published pages. See README.md in this folder to correct one.
+name: Dext
+published: false
+
+# One claim per comparison row in src/lib/compare.ts.
+claims:
+  platforms:
+    value: Over 36 accounting platforms, including Xero, QuickBooks Online, Sage and FreeAgent
+    sourceUrl: https://help.dext.com/en/articles/416727-getting-started-with-dext-for-accountants-and-bookkeepers
+    sourceName: "Dext help: Getting started with Dext for accountants and bookkeepers"
+    checked: "2026-11-26"
+    quote: Dext integrates with over 36 accounting platforms including Xero, QuickBooks Online, Sage, and FreeAgent.
+  published-documents:
+    value: Costs and sales items, published directly to Xero, for example
+    sourceUrl: https://help.dext.com/en/articles/377055-how-to-publish-documents-to-xero
+    sourceName: "Dext help: How to publish documents to Xero"
+    checked: "2026-11-26"
+    quote: You can publish costs and sales items from Dext directly to Xero.
+  pricing:
+    value: Two practice plans, Practice Essentials and Practice Advanced, each on an annual or a monthly term paid monthly, for at least 10 clients
+    sourceUrl: https://help.dext.com/en/articles/216169-how-to-manage-your-dext-practice-subscription
+    sourceName: "Dext help: How to manage your Dext practice subscription"
+    checked: "2026-11-26"
+    quote: Dext offers two practice plans — Practice Essentials and Practice Advanced — both available on an annual paid monthly or monthly paid monthly billing term, with a minimum of 10 clients.
+  inactive-clients:
+    value: Charged as one of the plan's client seats. Deactivating a client frees its seat but doesn't reduce the cost.
+    sourceUrl: https://help.dext.com/en/articles/216169-how-to-manage-your-dext-practice-subscription
+    sourceName: "Dext help: How to manage your Dext practice subscription"
+    checked: "2026-11-26"
+    quote: Disconnecting or deactivating clients frees up slots, but doesn't reduce your current bundle size or cost.
+  line-items:
+    value: Extracted using credits. Each plan includes an allowance; beyond it, usage is charged pay-as-you-go or through a prepaid bundle.
+    sourceUrl: https://help.dext.com/en/articles/216169-how-to-manage-your-dext-practice-subscription
+    sourceName: "Dext help: How to manage your Dext practice subscription"
+    checked: "2026-11-26"
+    quote: Your plan also includes a credits allowance for Bank Statement Extraction, Supplier Statement Extraction, Line Item Extraction, and Boost. These are not unlimited - once your allowance runs out, usage is billed on a pay-as-you-go basis. You can reduce costs by purchasing a prepaid bundle.
+  duplicates:
+    value: Checks Cost documents for duplicates, and either deletes a suspected duplicate or flags it for review, depending on the mode chosen
+    sourceUrl: https://help.dext.com/en/articles/216124-how-dext-handles-duplicate-cost-documents
+    sourceName: "Dext help: How Dext handles duplicate Cost documents"
+    checked: "2026-11-26"
+    quote: Duplicate detection stops the same Cost document from being processed more than once. Depending on the mode you choose, Dext either deletes a suspected duplicate straight away or flags it so you can decide.
+  coding:
+    value: Supplier and customer rules set default coding, which is applied to every future document from that supplier
+    sourceUrl: https://help.dext.com/en/articles/416727-getting-started-with-dext-for-accountants-and-bookkeepers
+    sourceName: "Dext help: Getting started with Dext for accountants and bookkeepers"
+    checked: "2026-11-26"
+    quote: "Supplier and customer rules — set default coding for any supplier or customer: account code, tax rate, payment method, description, and more. Every future document from that supplier is categorised automatically."
+  client-submission:
+    value: Upload, the Dext mobile app, email to the client account's own address, Fetch from supplier portals and inboxes, or WhatsApp
+    sourceUrl: https://help.dext.com/en/articles/416727-getting-started-with-dext-for-accountants-and-bookkeepers
+    sourceName: "Dext help: Getting started with Dext for accountants and bookkeepers"
+    checked: "2026-11-26"
+    quote: Direct upload — drag and drop files or upload from a computer via the web app Mobile app — photograph receipts on the go; they appear in Dext immediately Email-in — each account has a unique email address; forward documents directly to it, or share it with suppliers Fetch — Dext automatically retrieves invoices from supplier portals and inboxes on a schedule WhatsApp — send document images via WhatsApp
+  missing-receipts:
+    value: Requests for bank transactions with no matching document go to a user in the client account, who answers in the Dext mobile app
+    sourceUrl: https://help.dext.com/en/articles/416736-how-to-request-paperwork-for-bank-transactions-in-dext
+    sourceName: "Dext help: How to request paperwork for bank transactions in Dext"
+    checked: "2026-11-26"
+    quote: Use Request paperwork to ask someone for missing receipts and invoices for bank transactions that don't have a matching document. Business admins can ask team members, and accountants and bookkeepers can ask users in a client account. You send the request from the Dext web app. The recipient gets a notification in the Dext mobile app and uploads the document there.
+  free-trial:
+    value: 14 days, with no payment details required
+    sourceUrl: https://help.dext.com/en/articles/416727-getting-started-with-dext-for-accountants-and-bookkeepers
+    sourceName: "Dext help: Getting started with Dext for accountants and bookkeepers"
+    checked: "2026-11-26"
+    quote: If you don't have an account yet, go to app.dext.com/en/signups, select For practices, and start a free 14-day trial. No payment details required.
+
+# Facts the page states in prose.
+facts:
+  receipt-bank:
+    value: Dext was called Receipt Bank, then Dext Prepare
+    sourceUrl: https://dext.com/uk/receipt-bank
+    sourceName: "Dext: Receipt Bank is now Dext"
+    checked: "2026-11-26"
+    quote: Receipt Bank became Dext Prepare, and Dext Prepare is now simply Dext.
+  unlimited-extraction:
+    value: No limit on the documents extracted for clients on a practice plan
+    sourceUrl: https://help.dext.com/en/articles/216169-how-to-manage-your-dext-practice-subscription
+    sourceName: "Dext help: How to manage your Dext practice subscription"
+    checked: "2026-11-26"
+    quote: Unlimited document extraction for all clients on your subscription - there are no document extraction limits for business or Dext Solo clients using Dext under your practice plan
+  line-item-allowance:
+    value: 1 line-item document per business client seat each billing period
+    sourceUrl: https://help.dext.com/en/articles/216169-how-to-manage-your-dext-practice-subscription
+    sourceName: "Dext help: How to manage your Dext practice subscription"
+    checked: "2026-11-26"
+    quote: Line Item Extraction (documents) 1 per seat Business seats only
+  ai-assist:
+    value: Dext AI Assist learns from how you work and applies categorisation suggestions across client accounts
+    sourceUrl: https://help.dext.com/en/articles/216169-how-to-manage-your-dext-practice-subscription
+    sourceName: "Dext help: How to manage your Dext practice subscription"
+    checked: "2026-11-26"
+    quote: Dext AI Assist is an AI-powered bookkeeping agent that learns from how you work and applies smart categorisation suggestions across client accounts.
+  bank-statements:
+    value: Extracts the transactions from uploaded PDF bank statements
+    sourceUrl: https://help.dext.com/en/articles/416727-getting-started-with-dext-for-accountants-and-bookkeepers
+    sourceName: "Dext help: Getting started with Dext for accountants and bookkeepers"
+    checked: "2026-11-26"
+    quote: Bank statement extraction — upload PDF bank statements and Dext extracts the transactions
+  supplier-fetch:
+    value: Fetches invoices from supplier portals and inboxes on a schedule
+    sourceUrl: https://help.dext.com/en/articles/416727-getting-started-with-dext-for-accountants-and-bookkeepers
+    sourceName: "Dext help: Getting started with Dext for accountants and bookkeepers"
+    checked: "2026-11-26"
+    quote: Fetch — Dext automatically retrieves invoices from supplier portals and inboxes on a schedule
+  solo-plan:
+    value: A Solo plan for clients who are sole traders and landlords subject to Making Tax Digital for Income Tax and not VAT registered
+    sourceUrl: https://dext.com/uk/partner/pricing
+    sourceName: Dext pricing for accountants and bookkeepers
+    checked: "2026-11-26"
+    quote: For clients who are sole traders and landlords subject to MTD for IT and not VAT registered.
+  expenses:
+    value: Employee expense management and GPS mileage tracking
+    sourceUrl: https://dext.com/uk/partner/pricing
+    sourceName: Dext pricing for accountants and bookkeepers
+    checked: "2026-11-26"
+    quote: Expense management Employee expense management Mileage tracking (GPS)
+
+# Essentials prices from Dext's pricing calculator, which gives a monthly total
+# for a number of clients. Dext prices per client seat with unlimited document
+# extraction, so the scenario's document volumes don't change the price; they
+# are recorded in `volumes` like every other competitor's. Line items use
+# credits beyond the plan's allowance, at a pay-as-you-go rate Dext doesn't
+# publish for practices, so the prices with line items are not published.
+scenarios:
+  clients-10:
+    monthly:
+      value: 189.74
+      plan: Essentials
+      billing: Monthly subscription, billed monthly, per client
+      inputs:
+        clients: 10
+        billing: monthly
+      volumes: 1x0, 5x10, 3x30, 1x70
+      sourceUrl: https://dext.com/uk/partner/pricing
+      sourceName: Dext pricing for accountants and bookkeepers
+      checked: "2026-11-26"
+      quote: £18.97 Per client / Per Month Excludes VAT, Monthly subscription, billed monthly £189.74 total
+    monthly-with-line-items:
+      value: not published
+      sourceUrl: https://help.dext.com/en/articles/216169-how-to-manage-your-dext-practice-subscription
+      sourceName: "Dext help: How to manage your Dext practice subscription"
+      checked: "2026-11-26"
+      quote: These are not unlimited - once your allowance runs out, usage is billed on a pay-as-you-go basis.
+    committed:
+      value: 165
+      plan: Essentials
+      billing: Annual subscription, billed monthly, per client
+      inputs:
+        clients: 10
+        billing: annual
+      volumes: 1x0, 5x10, 3x30, 1x70
+      sourceUrl: https://dext.com/uk/partner/pricing
+      sourceName: Dext pricing for accountants and bookkeepers
+      checked: "2026-11-26"
+      quote: £16.50 Per client / Per Month Excludes VAT, Annual subscription, billed monthly £165 total
+    committed-with-line-items:
+      value: not published
+      sourceUrl: https://help.dext.com/en/articles/216169-how-to-manage-your-dext-practice-subscription
+      sourceName: "Dext help: How to manage your Dext practice subscription"
+      checked: "2026-11-26"
+      quote: These are not unlimited - once your allowance runs out, usage is billed on a pay-as-you-go basis.
+  clients-25:
+    monthly:
+      value: 319.10
+      plan: Essentials
+      billing: Monthly subscription, billed monthly, per client
+      inputs:
+        clients: 25
+        billing: monthly
+      volumes: 2x0, 13x10, 7x30, 3x70
+      sourceUrl: https://dext.com/uk/partner/pricing
+      sourceName: Dext pricing for accountants and bookkeepers
+      checked: "2026-11-26"
+      quote: £12.76 Per client / Per Month Excludes VAT, Monthly subscription, billed monthly £319.1 total
+    monthly-with-line-items:
+      value: not published
+      sourceUrl: https://help.dext.com/en/articles/216169-how-to-manage-your-dext-practice-subscription
+      sourceName: "Dext help: How to manage your Dext practice subscription"
+      checked: "2026-11-26"
+      quote: These are not unlimited - once your allowance runs out, usage is billed on a pay-as-you-go basis.
+    committed:
+      value: 277.50
+      plan: Essentials
+      billing: Annual subscription, billed monthly, per client
+      inputs:
+        clients: 25
+        billing: annual
+      volumes: 2x0, 13x10, 7x30, 3x70
+      sourceUrl: https://dext.com/uk/partner/pricing
+      sourceName: Dext pricing for accountants and bookkeepers
+      checked: "2026-11-26"
+      quote: £11.10 Per client / Per Month Excludes VAT, Annual subscription, billed monthly £277.5 total
+    committed-with-line-items:
+      value: not published
+      sourceUrl: https://help.dext.com/en/articles/216169-how-to-manage-your-dext-practice-subscription
+      sourceName: "Dext help: How to manage your Dext practice subscription"
+      checked: "2026-11-26"
+      quote: These are not unlimited - once your allowance runs out, usage is billed on a pay-as-you-go basis.
+  clients-50:
+    monthly:
+      value: 534.70
+      plan: Essentials
+      billing: Monthly subscription, billed monthly, per client
+      inputs:
+        clients: 50
+        billing: monthly
+      volumes: 5x0, 24x10, 14x30, 5x70, 2x150
+      sourceUrl: https://dext.com/uk/partner/pricing
+      sourceName: Dext pricing for accountants and bookkeepers
+      checked: "2026-11-26"
+      quote: £10.69 Per client / Per Month Excludes VAT, Monthly subscription, billed monthly £534.7 total
+    monthly-with-line-items:
+      value: not published
+      sourceUrl: https://help.dext.com/en/articles/216169-how-to-manage-your-dext-practice-subscription
+      sourceName: "Dext help: How to manage your Dext practice subscription"
+      checked: "2026-11-26"
+      quote: These are not unlimited - once your allowance runs out, usage is billed on a pay-as-you-go basis.
+    committed:
+      value: 465
+      plan: Essentials
+      billing: Annual subscription, billed monthly, per client
+      inputs:
+        clients: 50
+        billing: annual
+      volumes: 5x0, 24x10, 14x30, 5x70, 2x150
+      sourceUrl: https://dext.com/uk/partner/pricing
+      sourceName: Dext pricing for accountants and bookkeepers
+      checked: "2026-11-26"
+      quote: £9.30 Per client / Per Month Excludes VAT, Annual subscription, billed monthly £465 total
+    committed-with-line-items:
+      value: not published
+      sourceUrl: https://help.dext.com/en/articles/216169-how-to-manage-your-dext-practice-subscription
+      sourceName: "Dext help: How to manage your Dext practice subscription"
+      checked: "2026-11-26"
+      quote: These are not unlimited - once your allowance runs out, usage is billed on a pay-as-you-go basis.
