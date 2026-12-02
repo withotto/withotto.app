@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 layout: "layouts/MdLayout.astro"
-lastUpdated: 2026-10-16
+lastUpdated: 2026-12-02
 ---
 
 Your privacy is important to us. It is With Otto's policy to respect your privacy and comply with any applicable law and regulation regarding any personal information we may collect about you, including across our website, withotto.app, and other sites we own and operate.
@@ -30,9 +30,24 @@ Please be aware that while this information may not be personally identifying by
 
 If you use Otto Capture, our document capture product, we also collect and store:
 
-- Documents you or your clients upload or forward to us, such as receipts, bills, and invoices, together with the financial data we extract from them.
+- Documents that you, your staff, or your clients upload or send to Otto Capture, such as receipts, bills, and invoices, together with the financial data we extract from them.
 - Data we access from an accounting platform you choose to connect (see "[Connecting your accounting platform](#connecting-your-accounting-platform)" below).
 - Account and profile information for the people in your organisation who use Otto Capture.
+
+### If you send documents with the Otto Capture app
+
+The Otto Capture app for iPhone sends receipts and invoices to an organisation that uses Otto Capture, such as your accountant or bookkeeper, or the business you work for. The app works only with a link or code from that organisation, which tells it where to send your documents. When you use the app, we collect:
+
+- **Documents:** The documents you send, and their file names, go to the organisation that gave you the link or code. We store and process them as we do any document sent to Otto Capture, including having a third-party AI service read them to extract their details, as described under [How we process your documents](#how-we-process-your-documents) below. A receipt or invoice can show the last digits of a payment card, bank details, and what was bought. Before the app sends a photo, it removes any location data the photo holds. We keep documents for as long as the organisation keeps them in Otto Capture.
+- **Your name:** The name you type when you sign in. The organisation sees it beside each document you send.
+- **Your phone's device type:** For example, "iPhone". The organisation sees which kind of device signed in.
+- **A sign-in key:** The app creates a key when you sign in and keeps it on your phone. We store only a record that lets us recognise the key, not the key itself.
+- **Logs:** Our logs record each sign-in and sign-out, and any request we refuse and why, with which signed-in app made it. We use them to find and fix problems, and keep them for a month.
+- **Your IP address, when you sign in:** We use it only to limit how many sign-in attempts can come from one address. We don't record it against your name or your sign-in, and we delete it within two days.
+
+The app contains no advertising or tracking, and we do not use anything it collects to follow you across other companies' apps or websites.
+
+When you sign out, or the organisation removes you, the app stops sending to it. We keep your name, your device type, and which documents you sent, because each document records who sent it.
 
 ## How we process your documents
 
@@ -47,9 +62,9 @@ We use a model only when the provider's service meets every one of these zero-da
 - It keeps nothing once it has returned the result.
 - It does not share a prompt cache with other customers.
 
-The provider may screen documents automatically for safety, and may briefly cache a request in memory while it works. It keeps neither once the result is returned. Opper keeps a usage record of each request for five years, such as the number of tokens and the cost. The only labels we add are our environment and the processing step, so the record holds no identifier for the document, your organisation, or your client.
+The provider may screen documents automatically for safety, and may briefly cache a request in memory while it works. It keeps neither once the result is returned. Opper keeps a usage record of each request for five years, such as the number of tokens and the cost. The only labels we add are our environment and the processing step, so the record holds no identifier for the document, your organisation, or a client.
 
-Documents your clients send by WhatsApp reach us through Meta's WhatsApp Business Platform, so Meta receives them before we do (see [International transfers of personal information](#international-transfers-of-personal-information) below).
+Documents sent by WhatsApp reach us through Meta's WhatsApp Business Platform, so Meta receives them before we do (see [International transfers of personal information](#international-transfers-of-personal-information) below).
 
 Some documents that are not already PDFs are first converted using CloudConvert. Each provider named here processes the document contents only to perform the conversion or extraction, and all are listed under [Third parties we currently use](#disclosure-of-personal-information-to-third-parties) below.
 
@@ -73,7 +88,7 @@ Some of this is personal data about third parties, such as the suppliers and cus
 
 When you disconnect a platform in Otto Capture, or remove our access from inside the platform itself, we delete the data we synced from it: its contacts, accounts or categories, tax rates, currencies, tracking categories or classes, and company details, along with the supplier matches Otto has learned for that client. We keep the client record and the documents you have processed, including how each one was coded, because they are your own business records. We also keep the company name and the platform's identifier for it, so that the same client is recognised if you reconnect.
 
-If a connection ends without anyone disconnecting it, for example because your subscription lapses or an unused Xero connection is closed, the synced data is kept so that your clients are as you left them if you come back. Once a client is disconnected, you can delete its synced data yourself from the client's settings, or ask us to delete it, together with the platform identifier, at any time.
+If a connection ends without anyone disconnecting it, for example because your subscription lapses or an unused Xero connection is closed, the synced data is kept so that everything is as you left it if you come back. Once a client is disconnected, you can delete its synced data yourself from the client's settings, or ask us to delete it, together with the platform identifier, at any time.
 
 ## Security of your personal information
 
@@ -114,7 +129,7 @@ Third parties we currently use include:
 - Opper, the gateway through which we access third-party large language model providers to extract data from your documents
 - OpenRouter, our previous AI gateway, which we stopped using on 16 October 2026. It holds copies of extraction requests made before 25 September 2026, which we have asked it to delete
 - CloudConvert, for converting some documents to PDF
-- Meta, for receiving documents your clients send by WhatsApp
+- Meta, for receiving documents sent by WhatsApp
 - Langfuse, for monitoring our document processing
 - Stripe, for processing payments
 - PostHog, for product analytics and monitoring
@@ -125,7 +140,7 @@ Third parties we currently use include:
 
 The personal information we collect is stored and/or processed in the United Kingdom, in the European Economic Area (including Sweden, Finland, Germany, Ireland, and the Netherlands), in the United States, or where we or our partners, affiliates, and third-party providers maintain facilities.
 
-The AI provider that reads your documents for Otto Capture processes them in the UK or the EU. Documents your clients send by WhatsApp pass through Meta, which may store and process them in the United States.
+The AI provider that reads your documents for Otto Capture processes them in the UK or the EU. Documents sent by WhatsApp pass through Meta, which may store and process them in the United States.
 
 The countries to which we store, process, or transfer your personal information may not have the same data protection laws as the country in which you initially provided the information. If we transfer your personal information to third parties in other countries: (i) we will perform those transfers in accordance with the requirements of applicable law; and (ii) we will protect the transferred personal information in accordance with this privacy policy.
 
@@ -169,6 +184,7 @@ If required by law, we will get your permission or give you the opportunity to o
 
 ### Major changes
 
+- **2 December 2026:** We added a section on the Otto Capture app for iPhone: what it collects from the people who use it to send documents, and how long we keep it.
 - **16 October 2026:** Otto Capture now sends documents for extraction through Opper instead of OpenRouter. We set out the zero-data-retention requirements every AI provider must meet, and the one exception the law requires. We reduced what our monitoring tools receive, added Meta (WhatsApp), Hetzner, and Backblaze to the third parties we use, removed Intercom, and updated the countries where your information is processed.
 - **18 June 2026:** We added how Otto Capture processes your documents, what it stores from an accounting platform you connect, and our role as data controller for that data.
 
