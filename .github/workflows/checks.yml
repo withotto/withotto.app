@@ -24,10 +24,10 @@ concurrency:
 
 jobs:
   checks:
-    # Blacksmith, as for Otto Capture's CI: actions/cache goes to their
-    # co-located cache. x64 rather than ARM: Blacksmith's ARM runners measured
-    # about a third of the x64 CPU speed, and nothing here needs ARM.
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    # GitHub's standard runner: free with no minute cap on a public repo, and
+    # 4 vCPUs / 16 GB there. Larger runners are billed even on public repos,
+    # so keep to the standard labels.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
