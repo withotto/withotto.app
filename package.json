@@ -44,7 +44,7 @@
     "prettier": "3.10.1",
     "prettier-plugin-astro": "1.1.2",
     "prettier-plugin-tailwindcss": "0.8.1",
-    "supabase": "3.4.0"
+    "supabase": "3.5.0"
   },
   "packageManager": "pnpm@12.24.0"
 }
