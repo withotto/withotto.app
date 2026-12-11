@@ -70,7 +70,7 @@ export const comparisonRows = [
     key: "client-submission",
     label: "How clients send documents",
     capture:
-      "By email, through a web submission page, or by WhatsApp. Clients need no account.",
+      "By email, through a web submission page, by WhatsApp, or from an iPhone app. Clients need no account.",
   },
   {
     key: "missing-receipts",
