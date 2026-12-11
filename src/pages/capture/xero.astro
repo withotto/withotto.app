@@ -79,7 +79,7 @@ const breadcrumbs = [
     <StepList>
       <Step>
         Your client sends a receipt or bill by email, through their submission
-        page, or on WhatsApp.
+        page, on WhatsApp, or from our iPhone app.
       </Step>
       <Step>
         Otto reads it, line by line, matches the supplier to one of the client's
@@ -303,9 +303,9 @@ const breadcrumbs = [
     title="How clients send documents"
     icon="hugeicons:inbox-upload">
     <p>
-      Each client has its own email address, submission page, and WhatsApp
-      invite link. You choose which of them to give the client, so they use the
-      routes that suit them and your practice.
+      Each client has its own email address, submission page, WhatsApp invite
+      link, and iPhone app link. You choose which of them to give the client, so
+      they use the routes that suit them and your practice.
     </p>
     <ul class={bulletList}>
       <li>
@@ -319,12 +319,18 @@ const breadcrumbs = [
         <strong>WhatsApp:</strong> they send a photo after joining through the
         invite link.
       </li>
+      <li>
+        <strong>iPhone app:</strong> they scan a receipt, or send a photo or
+        PDF, after signing in with the app link and their name. An Android
+        version is in development.
+      </li>
     </ul>
     <p>
       Whoever holds the receipts uses the route that suits them. They don't
-      create an account or install anything, and you don't register them in
-      advance. You can also upload files yourself. Everything arrives in the
-      same review queue, whichever way it's sent. There's more on each route on{" "}
+      create an account, and you don't register them in advance. Only the iPhone
+      app needs installing. You can also upload files yourself. Everything
+      arrives in the same review queue, whichever way it's sent. There's more on
+      each route on{" "}
       <a href="/capture/" class={inlineLink}>
         the Otto Capture page
       </a>

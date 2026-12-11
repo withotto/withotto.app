@@ -17,6 +17,7 @@ import historicalImg from "@assets/capture/historical-learning.png";
 import lineItemImg from "@assets/capture/line-item-extraction.png";
 import whatsappImg from "@assets/capture/whatsapp-submission.png";
 import submissionPageImg from "@assets/capture/client-submission-page.png";
+import iphoneAppImg from "@assets/capture/iphone-app.png";
 
 const seo = {
   description:
@@ -32,7 +33,7 @@ const howItWorksSteps: {
   {
     name: "Capture",
     intent:
-      "Receipts and invoices arrive by upload, by email to an address branded to your practice, over WhatsApp, or through a client's own submission page.",
+      "Receipts and invoices arrive by upload, by email to an address branded to your practice, over WhatsApp, from our iPhone app, or through a client's own submission page.",
     image: captureImg,
     imageAlt:
       "A client's Processing tab in Otto Capture, with a bill that arrived by email being extracted",
@@ -460,9 +461,9 @@ const heroCta =
           <p class="mx-auto mt-6 max-w-3xl text-left text-lg text-default">
             The people holding the receipts are often not the ones who deal with
             you, and they rarely want to set up another account. So as well as
-            each client's own email address, Otto gives them two more ways to
-            send documents straight through to you, with no new app to install
-            and nothing to sign in to.
+            each client's own email address, Otto gives them three more ways to
+            send documents straight through to you. None of them needs an
+            account, and you choose which to offer each client.
           </p>
         </div>
         <div class="mt-12 grid items-start gap-10 md:grid-cols-2 md:items-center">
@@ -531,6 +532,51 @@ const heroCta =
           <Screenshot
             src={submissionPageImg}
             alt="A client's submission page on a phone, headed 'Send documents to Willowbrook Accountants', with an area to choose files and a short note explaining what happens after they are sent"
+            class="mx-auto max-w-[280px]"
+          />
+        </div>
+        <div class="mt-16 grid items-start gap-10 md:grid-cols-2 md:items-center">
+          <div>
+            <div class="flex items-center gap-3">
+              <span class={itemChipOnSoft}>
+                <Icon name="hugeicons:smart-phone-01" class="size-6" />
+              </span>
+              <h3 class="text-2xl font-semibold text-primary-strong">
+                An app for iPhone
+              </h3>
+            </div>
+            <div class="mt-4 space-y-4 text-lg text-default">
+              <p>
+                Clients who'd rather use an app can send documents with Otto
+                Capture on their iPhone. They scan a receipt, or choose a photo
+                or PDF, and it goes straight into that client's review queue
+                with the sender's name.
+              </p>
+              <p>
+                You share a link, and they sign in with it and their name. You
+                can see who is signed in, remove someone when they leave, and
+                change the link if it should no longer be used.
+              </p>
+              <p>
+                The app shows them whether each document is still with you or
+                has been recorded in the accounting platform, so they don't need
+                to ask.
+              </p>
+              <p class="text-base text-default-soft">
+                An Android version is in development. In the meantime, clients
+                on Android can use any of the other routes. There's more in the{" "}
+                <a
+                  href="https://support.withotto.app/capture/getting-started/client-app/"
+                  class={inlineLink}>
+                  guide to the client app
+                </a>
+                .
+              </p>
+            </div>
+          </div>
+          <Screenshot
+            src={iphoneAppImg}
+            alt="The Otto Capture app on an iPhone, listing the documents a bakery has sent to its accountants, each marked as sending, with the accountants, or recorded in Xero"
             class="mx-auto max-w-[280px]"
           />
         </div>
