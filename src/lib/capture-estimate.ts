@@ -314,11 +314,19 @@ export function quietEstimate(
   const captureMonth = clientCost(tiers, allowance);
   const pattern = quietPatterns.find((p) => p.key === inputs.pattern);
   if (!pattern) throw new Error(`Unknown pattern ${inputs.pattern}`);
-  const perClientPence =
+  // A total bill is shared out before any rounding, so the year's cost of
+  // the quiet clients is the exact share of the bill. Only the average shown
+  // beside it is rounded to the penny.
+  const billPence =
     inputs.entry === "total"
-      ? Math.round((inputs.totalBill * 100) / Math.max(1, inputs.billClients))
+      ? Math.round(inputs.totalBill * 100)
       : Math.round(inputs.perClient * 100);
-  const current = Math.round((perClientPence * inputs.quietClients * 12) / 100);
+  const billClients =
+    inputs.entry === "total" ? Math.max(1, inputs.billClients) : 1;
+  const perClientPence = Math.round(billPence / billClients);
+  const current = Math.round(
+    (billPence * inputs.quietClients * 12) / (billClients * 100),
+  );
   const capture = Math.round(
     captureMonth * pattern.months * inputs.quietClients,
   );

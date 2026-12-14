@@ -349,6 +349,19 @@ describe("quietEstimate", () => {
     assert.equal(result.perClient, 8.33);
     assert.equal(result.current, 1000);
   });
+
+  it("works out a year from the whole bill, not the rounded average", () => {
+    // At the rounded £8.33, 30 clients would come to £2,999.
+    const result = quietEstimate(pricingTiers, {
+      ...quietStart,
+      entry: "total",
+      quietClients: 30,
+      totalBill: 250,
+      billClients: 30,
+    });
+    assert.equal(result.perClient, 8.33);
+    assert.equal(result.current, 3000);
+  });
 });
 
 describe("quietOutcome", () => {

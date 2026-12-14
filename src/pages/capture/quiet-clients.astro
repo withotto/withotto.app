@@ -21,6 +21,7 @@ const breadcrumbs = [
 ];
 
 const monthPrice = formatPounds(pricingTiers[0].price);
+const monthAllowance = pricingTiers[0].allowance;
 
 const checklist = [
   {
@@ -125,8 +126,9 @@ const measuredNote = "text-base text-default-soft";
         A few people said their smallest clients publish their own documents,
         and the general view was that those clients don't want to pay. If the
         monthly fee has kept a client out of your receipt capture tool, the sum
-        is different here. A month costs {monthPrice} if you publish for them,
-        and nothing if you don't.
+        is different here. A month with up to {monthAllowance} documents
+        published for them costs {monthPrice}, and a month with nothing
+        published costs nothing.
       </p>
     </div>
   </CaptureSection>
@@ -226,8 +228,8 @@ const measuredNote = "text-base text-default-soft";
     </p>
     <p>
       Asking costs nothing extra: you're charged only when you publish. If it
-      turns a quiet month into an active one, that month costs {monthPrice}, so
-      choose a busier pattern in the calculator.
+      turns a quiet month into an active one, that month costs from {monthPrice}
+      , so choose a busier pattern in the calculator.
     </p>
     <p>
       Missing receipts isn't available for QuickBooks Online yet. The{" "}

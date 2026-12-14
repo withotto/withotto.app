@@ -237,6 +237,7 @@ const hintClass = "text-sm text-default-soft";
     formatPoundsField,
     parseCount,
     parsePounds,
+    parseWholeNumber,
     quietEstimate,
     quietOutcome,
     quietStart,
@@ -265,12 +266,15 @@ const hintClass = "text-sm text-default-soft";
       const { signal } = this.listeners;
 
       // A text field: update on each valid keystroke, and tidy the value
-      // once the visitor leaves it.
+      // once the visitor leaves it. A count field passes `uncapped`, the
+      // parse without its maximum, so a count over the maximum shows the
+      // maximum straight away.
       const field = (
         selector: string,
         parse: (raw: string) => number | null,
         format: (value: number) => string,
         key: "quietClients" | "perClient" | "totalBill" | "billClients",
+        uncapped?: (raw: string) => number | null,
       ) => {
         const input = this.one<HTMLInputElement>(selector);
         input.addEventListener(
@@ -279,6 +283,9 @@ const hintClass = "text-sm text-default-soft";
             const value = parse(input.value);
             if (value === null) return;
             this.inputs[key] = value;
+            if (uncapped && uncapped(input.value) !== value) {
+              input.value = format(value);
+            }
             this.changed();
           },
           { signal },
@@ -292,10 +299,22 @@ const hintClass = "text-sm text-default-soft";
         );
         input.value = format(this.inputs[key]);
       };
-      field("[data-quiet-clients]", parseCount, formatCount, "quietClients");
+      field(
+        "[data-quiet-clients]",
+        parseCount,
+        formatCount,
+        "quietClients",
+        parseWholeNumber,
+      );
       field("[data-per-client]", parsePounds, formatPoundsField, "perClient");
       field("[data-total-bill]", parsePounds, formatPoundsField, "totalBill");
-      field("[data-bill-clients]", parseCount, formatCount, "billClients");
+      field(
+        "[data-bill-clients]",
+        parseCount,
+        formatCount,
+        "billClients",
+        parseWholeNumber,
+      );
 
       // The radios start from the starting values, never from what a browser
       // may have refilled from an earlier visit.
