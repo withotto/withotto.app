@@ -228,3 +228,142 @@ export function gridSquares(
     placeholders: Math.max(0, PHONE_SQUARES - squares),
   };
 }
+
+// The quiet-clients calculator on /capture/quiet-clients/: a year's cost of a
+// group of quiet clients on the visitor's current tool, against Otto Capture,
+// which charges for a client only in the months it publishes for them.
+
+export type QuietPatternKey = "most-months" | "quarterly" | "now-and-then";
+
+export interface QuietPattern {
+  key: QuietPatternKey;
+  label: string;
+  detail: string;
+  // Months a year with something published.
+  months: number;
+}
+
+export const quietPatterns: QuietPattern[] = [
+  {
+    key: "most-months",
+    label: "Most months",
+    detail: "Monthly bookkeeping, with a few empty months",
+    months: 9,
+  },
+  {
+    key: "quarterly",
+    label: "Once a quarter",
+    detail: "Usually for the VAT return",
+    months: 4,
+  },
+  {
+    key: "now-and-then",
+    label: "Now and then",
+    detail: "A couple of times a year",
+    months: 2,
+  },
+];
+
+export type QuietCostEntry = "per-client" | "total";
+
+export interface QuietInputs {
+  quietClients: number;
+  pattern: QuietPatternKey;
+  entry: QuietCostEntry;
+  // Pounds per client per month, excluding VAT.
+  perClient: number;
+  // The whole monthly bill, in pounds, and the clients it covers.
+  totalBill: number;
+  billClients: number;
+}
+
+// "Most months" starts selected because it shows the smallest difference.
+// Both ways of entering the cost start at £10 per client, so switching
+// between them doesn't change the result.
+export const quietStart: QuietInputs = {
+  quietClients: 10,
+  pattern: "most-months",
+  entry: "per-client",
+  perClient: 10,
+  totalBill: 250,
+  billClients: 25,
+};
+
+export interface QuietResult {
+  // The current tool's cost per client per month, in pounds and pence.
+  perClient: number;
+  // A year's cost of the quiet clients, in whole pounds.
+  current: number;
+  capture: number;
+  // Positive when Otto Capture costs less.
+  difference: number;
+  outcome: "less" | "more" | "same";
+  // What one client costs on Otto Capture in a month it publishes for them.
+  captureMonth: number;
+  // The documents that month's price covers.
+  captureAllowance: number;
+}
+
+// The cheapest tier is the price of a month with up to its allowance
+// published, which is what the page assumes a quiet client publishes.
+export function quietEstimate(
+  tiers: PricingTier[],
+  inputs: QuietInputs,
+): QuietResult {
+  const allowance = tiers[0].allowance;
+  const captureMonth = clientCost(tiers, allowance);
+  const pattern = quietPatterns.find((p) => p.key === inputs.pattern);
+  if (!pattern) throw new Error(`Unknown pattern ${inputs.pattern}`);
+  const perClientPence =
+    inputs.entry === "total"
+      ? Math.round((inputs.totalBill * 100) / Math.max(1, inputs.billClients))
+      : Math.round(inputs.perClient * 100);
+  const current = Math.round((perClientPence * inputs.quietClients * 12) / 100);
+  const capture = Math.round(
+    captureMonth * pattern.months * inputs.quietClients,
+  );
+  const difference = current - capture;
+  return {
+    perClient: perClientPence / 100,
+    current,
+    capture,
+    difference,
+    outcome: difference > 0 ? "less" : difference < 0 ? "more" : "same",
+    captureMonth,
+    captureAllowance: allowance,
+  };
+}
+
+// The sentence under the result. `pounds` formats an amount, as
+// `formatPounds` in `@lib/capture` does; it is passed in so this module keeps
+// no runtime imports.
+export function quietOutcome(
+  result: QuietResult,
+  pounds: (amount: number) => string,
+): string {
+  const amount = pounds(Math.abs(result.difference));
+  if (result.outcome === "less") {
+    return `Otto Capture would cost ${amount} less a year.`;
+  }
+  if (result.outcome === "more") {
+    return `Otto Capture would cost ${amount} more a year. On price alone, these clients are better off where they are.`;
+  }
+  return "Both would cost the same.";
+}
+
+// "10", "£9.50", "1,200" and "9.5" -> pounds. Anything else, including more
+// than two decimal places or a negative, is null.
+export function parsePounds(raw: string): number | null {
+  const value = raw.replace(/[\s,£]/g, "");
+  return /^\d+(\.\d{1,2})?$/.test(value) ? Number(value) : null;
+}
+
+// 10 -> "10", 9.5 -> "9.50": a pounds field's value, without the £ sign.
+export function formatPoundsField(amount: number): string {
+  return Number.isInteger(amount)
+    ? formatCount(amount)
+    : amount.toLocaleString("en-GB", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      });
+}

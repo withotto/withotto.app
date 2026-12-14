@@ -1,0 +1,284 @@
+---
+import CapturePageLayout from "@layouts/CapturePageLayout.astro";
+import CaptureHero from "@components/capture/CaptureHero.astro";
+import CaptureSection from "@components/capture/CaptureSection.astro";
+import CaptureTrialCta from "@components/capture/CaptureTrialCta.astro";
+import QuietClientsCalculator from "@components/capture/QuietClientsCalculator.astro";
+import CheckedOn from "@components/compare/CheckedOn.astro";
+import StepList from "@components/StepList.astro";
+import Step from "@components/Step.astro";
+import { formatPounds, pricingTiers } from "@lib/capture";
+import { mixedLinesUsage, quietMonthsUsage } from "@lib/compare";
+import { bulletList, inlineLink, subheading } from "@lib/capture-styles";
+
+const description =
+  "Otto Capture charges for a client only in the months you publish for them. Work out what your quiet clients would cost over a year, and how to move just those.";
+
+const breadcrumbs = [
+  { name: "With Otto", path: "/" },
+  { name: "Otto Capture", path: "/capture/" },
+  { name: "Quiet clients", path: "/capture/quiet-clients/" },
+];
+
+const monthPrice = formatPounds(pricingTiers[0].price);
+
+const checklist = [
+  {
+    ask: "Are you charged for a client who sends nothing?",
+    answer:
+      "No. You're charged only for clients you published for that month. Documents you receive but don't publish, including any you discard, aren't counted.",
+  },
+  {
+    ask: "Is there a minimum number of clients?",
+    answer: "No. You can start with one.",
+  },
+  {
+    ask: "If you remove a client, does your bill go down? When?",
+    answer:
+      "There's no number of clients to commit to, so there's nothing to reduce.",
+  },
+  {
+    ask: "Do unused credits or allowances expire?",
+    answer:
+      "There are no credits to buy and no plan to choose. Each month, each client is charged at whichever tier is cheapest for what you published. The documents included in a tier are for that month, and don't carry over.",
+  },
+  {
+    ask: "Do line items cost extra?",
+    answer: "No. They're included for every document.",
+  },
+  {
+    ask: "Does asking clients for missing receipts cost extra, or need a higher plan?",
+    answer:
+      "No. It's included for clients on Xero and FreeAgent. It isn't available for QuickBooks Online yet.",
+  },
+];
+
+const cell = "px-2 py-4 align-top md:px-5";
+---
+
+<CapturePageLayout
+  title="Start with your quiet clients"
+  description={description}
+  breadcrumbs={breadcrumbs}>
+  <CaptureHero title="Only pay for clients in the months you publish for them">
+    When a client has nothing published in a month, Otto Capture doesn't charge
+    you for them that month.
+    <Fragment slot="after-cta">
+      <p>
+        Quiet clients are the ones with nothing to publish in some months, or in
+        most of them. If your receipt capture tool charges for every client, you
+        pay for them in those months too.
+      </p>
+      <p>
+        With Otto Capture, there's nothing to pause or downgrade when a client
+        goes quiet. There's no minimum term and no minimum number of clients. So
+        you can move your quiet clients and leave everyone else where they are.
+      </p>
+    </Fragment>
+  </CaptureHero>
+
+  <CaptureSection
+    title="How often clients go quiet"
+    icon="hugeicons:calendar-03">
+    <p>
+      We run an accounting practice. Across the clients we use Otto Capture for,
+      {quietMonthsUsage.share} had nothing to publish {quietMonthsUsage.period}.
+      Measured on <CheckedOn date={quietMonthsUsage.measured} />.
+    </p>
+    <p>
+      We also asked other practitioners on Facebook. It was a small number of
+      replies, not a survey, and the answers varied a lot:
+    </p>
+    <ul class={bulletList}>
+      <li>
+        <strong>Monthly bookkeeping:</strong> around 25% to 30% of clients with
+        nothing to publish in a given month was common.
+      </li>
+      <li>
+        <strong>Quarterly clients:</strong> a few people said these make up
+        about 15% to 25% of their client base.
+      </li>
+      <li>
+        <strong>Mostly quarterly VAT work:</strong> one person has nothing to
+        publish for about 85% of clients in a given month.
+      </li>
+    </ul>
+    <p>
+      People said VAT returns were the main reason clients sent anything in. A
+      few found it hard to get documents regularly from clients who don't do
+      one.
+    </p>
+    <p>
+      Your own mix matters more than any of these figures. To find your quiet
+      clients, look back over the last year and count the months when each
+      client had nothing to publish.
+    </p>
+
+    <div class="space-y-4 pt-8">
+      <h3 class={subheading}>The clients you never added</h3>
+      <p>
+        A few people said their smallest clients publish their own documents,
+        and the general view was that those clients don't want to pay. If the
+        monthly fee has kept a client out of your receipt capture tool, the sum
+        is different here. A month costs {monthPrice} if you publish for them,
+        and nothing if you don't.
+      </p>
+    </div>
+  </CaptureSection>
+
+  <CaptureSection
+    title="What to count in your current cost"
+    tone="soft"
+    width="default"
+    icon="hugeicons:task-done-01">
+    <p class="max-w-3xl">
+      The price per client is only part of it. These are worth checking before
+      you compare:
+    </p>
+    <table class="w-full table-fixed border-collapse text-left text-base max-md:hyphens-auto wrap-break-word">
+      <colgroup>
+        <col class="w-[45%]" />
+        <col class="w-[55%]" />
+      </colgroup>
+      <thead>
+        <tr class="border-b-2 border-primary-strong">
+          <th
+            scope="col"
+            class:list={[cell, "font-semibold text-primary-strong"]}>
+            Ask about your current tool
+          </th>
+          <th
+            scope="col"
+            class:list={[cell, "font-semibold text-primary-strong"]}>
+            Otto Capture's answer
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {checklist.map((row) => (
+          <tr class="border-b border-muted-strong">
+            <th scope="row" class:list={[cell, "font-semibold text-default"]}>
+              {row.ask}
+            </th>
+            <td class={cell}>{row.answer}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="max-w-3xl pt-4">
+      The third question matters most. If you've committed to a number of
+      clients, moving some of them won't save you anything until you can reduce
+      it.
+    </p>
+  </CaptureSection>
+
+  <CaptureSection
+    title="What your quiet clients cost over a year"
+    width="default"
+    icon="hugeicons:calculator">
+    <p class="max-w-3xl">
+      Choose the pattern closest to your quiet clients, and enter what your
+      current tool costs. You can use the cost per client, or your total bill if
+      that's easier to find.
+    </p>
+    <QuietClientsCalculator />
+  </CaptureSection>
+
+  <CaptureSection
+    title="Line items are included"
+    tone="soft"
+    icon="hugeicons:invoice-03">
+    <p>
+      Otto reads the line items on every document, at no extra cost. It's easy
+      to assume you don't need them, especially for a small client, but a single
+      total can hide a mix.
+    </p>
+    <p>
+      {mixedLinesUsage.share} documents published through Otto Capture{" "}
+      {mixedLinesUsage.period} had lines that needed different nominal codes or
+      tax rates. That's across all clients, not only quiet ones. Measured on{" "}
+      <CheckedOn date={mixedLinesUsage.measured} />. Otto suggests a code for
+      each line, and you check them before you publish.
+    </p>
+  </CaptureSection>
+
+  <CaptureSection
+    title="Some quiet clients are only missing receipts"
+    icon="hugeicons:file-search">
+    <p>
+      A client can look quiet because their receipts haven't reached you, not
+      because there's nothing to send. For clients on Xero and FreeAgent, Otto
+      Capture helps you ask for what's missing.
+    </p>
+    <p>
+      Bring the client's unreconciled bank transactions into Capture, and leave
+      out any they don't need to explain. Then share one link with them. They
+      open it without logging in, and answer each payment with a receipt, a
+      note, or both. Any receipts they send arrive in your review queue.
+    </p>
+    <p>
+      Asking costs nothing extra: you're charged only when you publish. If it
+      turns a quiet month into an active one, that month costs {monthPrice}, so
+      choose a busier pattern in the calculator.
+    </p>
+    <p>
+      Missing receipts isn't available for QuickBooks Online yet. The{" "}
+      <a
+        href="https://support.withotto.app/capture/missing-receipts/"
+        class={inlineLink}>
+        step-by-step guide to missing receipts
+      </a>{" "}
+      covers the rest.
+    </p>
+  </CaptureSection>
+
+  <CaptureSection
+    title="Moving just a few clients"
+    tone="soft"
+    icon="hugeicons:route-01">
+    <StepList>
+      <Step>
+        <strong>Connect the client's accounting platform.</strong> Otto Capture
+        works with Xero, FreeAgent, and QuickBooks Online. On QuickBooks Online,
+        Otto publishes purchases.
+      </Step>
+      <Step>
+        <strong>Choose how their documents arrive.</strong> If you already
+        collect a client's documents yourself, upload them and nothing changes
+        for the client. Or let the client send them to Capture. Each client gets
+        a Capture email address to send documents to, a submission page, a
+        WhatsApp invite, and an iPhone app link, and you choose which to share.
+        They don't need an account.
+      </Step>
+      <Step>
+        <strong>Review and publish.</strong> Otto reads each document and
+        suggests the coding. You check it and click <strong>Publish</strong>.
+      </Step>
+    </StepList>
+    <p class="pt-4">
+      There are two things to expect. You'll have two tools to check while some
+      clients are in each. And Otto's suggestions draw on what you've published
+      for that client through Capture, so for a client who sends little, that
+      history takes longer to build.
+    </p>
+  </CaptureSection>
+
+  <CaptureTrialCta
+    title="Start with a client who has documents due"
+    secondaryHref="/capture/"
+    secondaryLabel="How Otto Capture works, and full pricing">
+    <p>
+      The trial is free for 30 days, with no limit on clients or documents.
+      Quiet clients may not send much in that time, so pick one or two with
+      something waiting, such as a VAT return coming up.
+    </p>
+    <p>
+      You add a card when you register, and nothing is charged during the trial.
+      After it, the same rule applies: if you publish nothing for a client in a
+      month, that month costs nothing.
+    </p>
+    <Fragment slot="note">
+      Otto Capture is available to UK accounting and bookkeeping practices.
+    </Fragment>
+  </CaptureTrialCta>
+</CapturePageLayout>

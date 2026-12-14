@@ -199,8 +199,18 @@ export type PriceOptionKey = (typeof priceOptionKeys)[number];
 // rule asks for it to be measured again on the same cycle as competitor claims.
 export const mixedLinesUsage = {
   share: "About 1 in 12",
+  period: "between June and December 2026",
+  measured: "2026-12-14",
+};
+
+// How often a client of our own practice had nothing to publish in a month,
+// counted from each client's first published month. Shown on
+// /capture/quiet-clients/, with `measured` going through CheckedOn like the
+// figures above.
+export const quietMonthsUsage = {
+  share: "about one month in seven",
   period: "between June and November 2026",
-  measured: "2026-11-23",
+  measured: "2026-12-14",
 };
 
 // How many documents Otto Capture receives for every 100 it publishes,
@@ -211,12 +221,12 @@ export const mixedLinesUsage = {
 // copies, or everything but copies of documents already sent. `measured` goes
 // through CheckedOn, so the claim-age rule asks for it to be measured again.
 export const receivedUsage = {
-  period: "from July to October 2026",
-  measured: "2026-11-23",
+  period: "from June to November 2026",
+  measured: "2026-12-14",
   perHundredPublished: {
-    all: 119,
-    "without-copies": 113,
-    "without-near-duplicates": 108,
+    all: 123,
+    "without-copies": 117,
+    "without-near-duplicates": 112,
   },
 } as const;
 
