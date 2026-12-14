@@ -54,6 +54,8 @@ const checklist = [
 ];
 
 const cell = "px-2 py-4 align-top md:px-5";
+// When a usage figure was measured: below the figure, out of the way of it.
+const measuredNote = "text-base text-default-soft";
 ---
 
 <CapturePageLayout
@@ -83,7 +85,10 @@ const cell = "px-2 py-4 align-top md:px-5";
     <p>
       We run an accounting practice. Across the clients we use Otto Capture for,
       {quietMonthsUsage.share} had nothing to publish {quietMonthsUsage.period}.
-      Measured on <CheckedOn date={quietMonthsUsage.measured} />.
+    </p>
+    <p class={measuredNote}>
+      Measured on <CheckedOn date={quietMonthsUsage.measured} />, from our
+      practice's own clients.
     </p>
     <p>
       We also asked other practitioners on Facebook. It was a small number of
@@ -131,11 +136,11 @@ const cell = "px-2 py-4 align-top md:px-5";
     tone="soft"
     width="default"
     icon="hugeicons:task-done-01">
-    <p class="max-w-3xl">
+    <p>
       The price per client is only part of it. These are worth checking before
       you compare:
     </p>
-    <table class="w-full table-fixed border-collapse text-left text-base max-md:hyphens-auto wrap-break-word">
+    <table class="w-full table-fixed border-collapse text-left text-lg max-md:hyphens-auto wrap-break-word">
       <colgroup>
         <col class="w-[45%]" />
         <col class="w-[55%]" />
@@ -165,7 +170,7 @@ const cell = "px-2 py-4 align-top md:px-5";
         ))}
       </tbody>
     </table>
-    <p class="max-w-3xl pt-4">
+    <p class="pt-4">
       The third question matters most. If you've committed to a number of
       clients, moving some of them won't save you anything until you can reduce
       it.
@@ -196,9 +201,12 @@ const cell = "px-2 py-4 align-top md:px-5";
     <p>
       {mixedLinesUsage.share} documents published through Otto Capture{" "}
       {mixedLinesUsage.period} had lines that needed different nominal codes or
-      tax rates. That's across all clients, not only quiet ones. Measured on{" "}
-      <CheckedOn date={mixedLinesUsage.measured} />. Otto suggests a code for
-      each line, and you check them before you publish.
+      tax rates. That's across all clients, not only quiet ones. Otto suggests a
+      code for each line, and you check them before you publish.
+    </p>
+    <p class={measuredNote}>
+      Measured on <CheckedOn date={mixedLinesUsage.measured} />, across
+      documents published through Otto Capture.
     </p>
   </CaptureSection>
 
@@ -245,10 +253,11 @@ const cell = "px-2 py-4 align-top md:px-5";
       <Step>
         <strong>Choose how their documents arrive.</strong> If you already
         collect a client's documents yourself, upload them and nothing changes
-        for the client. Or let the client send them to Capture. Each client gets
-        a Capture email address to send documents to, a submission page, a
-        WhatsApp invite, and an iPhone app link, and you choose which to share.
-        They don't need an account.
+        for the client. Or let the client send them to Capture: by email to
+        their own Capture address, through their own submission page, on
+        WhatsApp, or from the Otto Capture app for iPhone. An Android version is
+        in development. You choose which to offer, and the client doesn't need
+        an account.
       </Step>
       <Step>
         <strong>Review and publish.</strong> Otto reads each document and
