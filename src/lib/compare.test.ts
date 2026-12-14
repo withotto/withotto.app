@@ -166,9 +166,9 @@ describe("mixLabel", () => {
 describe("receivedNote", () => {
   it("states the same count for each basis in both places it appears", () => {
     for (const [basis, count] of [
-      ["all", 119],
-      ["without-copies", 113],
-      ["without-near-duplicates", 108],
+      ["all", 123],
+      ["without-copies", 117],
+      ["without-near-duplicates", 112],
     ] as const) {
       const note = receivedNote("Example", basis);
       assert.match(note, new RegExp(`about ${count} arrived for every 100`));
@@ -225,10 +225,10 @@ describe("competitorSchema", () => {
           value: 120,
           plan: "Practice",
           billing: "Monthly",
-          // 210 published at 119 received per 100 published.
-          inputs: { documents: 250 },
+          // 210 published at 123 received per 100 published.
+          inputs: { documents: 258 },
           volumes: "1x0, 5x10, 3x30, 1x70",
-          receivedPerHundred: 119,
+          receivedPerHundred: 123,
           quote: "£120 a month",
           ...source,
         },

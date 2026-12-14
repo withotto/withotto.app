@@ -16,7 +16,11 @@ import {
   MAX_CLIENTS,
   parseCount,
   parseWholeNumber,
+  parsePounds,
   PHONE_SQUARES,
+  quietEstimate,
+  quietOutcome,
+  quietStart,
   savingDetail,
   setRow,
   sliderFill,
@@ -292,5 +296,102 @@ describe("clientCost", () => {
     ];
     assert.equal(clientCost(tiers, 10), 0.57);
     assert.equal(clientCost(tiers, 11), 0.64);
+  });
+});
+
+describe("quietEstimate", () => {
+  it("gives the page's worked example: £1,200 against £810, £390 less", () => {
+    const result = quietEstimate(pricingTiers, quietStart);
+    assert.equal(result.current, 1200);
+    assert.equal(result.capture, 810);
+    assert.equal(result.difference, 390);
+    assert.equal(result.outcome, "less");
+    assert.equal(result.captureMonth, 9);
+    assert.equal(result.captureAllowance, 50);
+  });
+
+  it("starts both ways of entering the cost at the same £10 per client", () => {
+    const perClient = quietEstimate(pricingTiers, quietStart);
+    const total = quietEstimate(pricingTiers, {
+      ...quietStart,
+      entry: "total",
+    });
+    assert.equal(total.perClient, 10);
+    assert.deepEqual(total, perClient);
+  });
+
+  it("charges Otto Capture only for the pattern's active months", () => {
+    const months = (pattern: typeof quietStart.pattern) =>
+      quietEstimate(pricingTiers, { ...quietStart, pattern }).capture;
+    assert.equal(months("most-months"), 810);
+    assert.equal(months("quarterly"), 360);
+    assert.equal(months("now-and-then"), 180);
+  });
+
+  it("says when Otto Capture costs more, or the same", () => {
+    const more = quietEstimate(pricingTiers, { ...quietStart, perClient: 5 });
+    assert.equal(more.outcome, "more");
+    assert.equal(more.difference, -210);
+    const same = quietEstimate(pricingTiers, {
+      ...quietStart,
+      perClient: 6.75,
+    });
+    assert.equal(same.outcome, "same");
+  });
+
+  it("averages a total bill to the penny and rounds a year to the pound", () => {
+    const result = quietEstimate(pricingTiers, {
+      ...quietStart,
+      entry: "total",
+      totalBill: 250,
+      billClients: 30,
+    });
+    assert.equal(result.perClient, 8.33);
+    assert.equal(result.current, 1000);
+  });
+
+  it("works out a year from the whole bill, not the rounded average", () => {
+    // At the rounded £8.33, 30 clients would come to £2,999.
+    const result = quietEstimate(pricingTiers, {
+      ...quietStart,
+      entry: "total",
+      quietClients: 30,
+      totalBill: 250,
+      billClients: 30,
+    });
+    assert.equal(result.perClient, 8.33);
+    assert.equal(result.current, 3000);
+  });
+});
+
+describe("quietOutcome", () => {
+  const pounds = (amount: number) => `£${amount}`;
+  it("words each outcome as the page does", () => {
+    const at = (perClient: number) =>
+      quietOutcome(
+        quietEstimate(pricingTiers, { ...quietStart, perClient }),
+        pounds,
+      );
+    assert.equal(at(10), "Otto Capture would cost £390 less a year.");
+    assert.equal(
+      at(5),
+      "Otto Capture would cost £210 more a year. On price alone, these clients are better off where they are.",
+    );
+    assert.equal(at(6.75), "Both would cost the same.");
+  });
+});
+
+describe("parsePounds", () => {
+  it("reads pounds with or without the sign, commas and pence", () => {
+    assert.equal(parsePounds("10"), 10);
+    assert.equal(parsePounds("£9.50"), 9.5);
+    assert.equal(parsePounds("1,200"), 1200);
+    assert.equal(parsePounds("0"), 0);
+  });
+
+  it("rejects anything else", () => {
+    for (const raw of ["", "-5", "9.999", "1e3", "ten", "."]) {
+      assert.equal(parsePounds(raw), null, raw);
+    }
   });
 });

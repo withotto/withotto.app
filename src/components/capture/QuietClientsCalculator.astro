@@ -1,0 +1,399 @@
+---
+// The quiet-clients calculator on /capture/quiet-clients/: a visitor enters
+// how many quiet clients they have, what their current tool costs (per client
+// or as a total bill) and how often they publish for those clients, and sees
+// a year's cost on each.
+//
+// Built like `PricingCalculator`: the server renders the finished calculator
+// at the starting values with its controls disabled, so it reads as a worked
+// example without JavaScript, and `<quiet-clients-calculator>` then enables
+// the controls and updates the same markup in place. Both use
+// `quietEstimate()` from `@lib/capture-estimate`, so the two renders match.
+import { formatPounds, pricingTiers } from "@lib/capture";
+import {
+  formatCount,
+  formatPoundsField,
+  quietEstimate,
+  quietOutcome,
+  quietPatterns,
+  quietStart,
+} from "@lib/capture-estimate";
+
+const result = quietEstimate(pricingTiers, quietStart);
+const outcome = quietOutcome(result, formatPounds);
+
+const fieldClass =
+  "box-content rounded-lg border border-default-soft bg-white px-2.5 py-2 text-right font-semibold text-default tabular-nums focus-visible:ring-2 focus-visible:ring-primary-strong focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-white disabled:text-default";
+const choiceClass =
+  "flex cursor-pointer gap-3 rounded-xl border border-muted-strong bg-white px-4 py-3 has-checked:border-primary-strong has-checked:bg-primary-soft has-focus-visible:ring-2 has-focus-visible:ring-primary-strong has-focus-visible:ring-offset-2 has-disabled:cursor-not-allowed";
+const radioClass =
+  "mt-1 size-4 shrink-0 accent-primary-strong focus-visible:outline-none disabled:cursor-not-allowed";
+const legendClass = "mb-3 text-lg font-semibold text-default";
+const hintClass = "text-sm text-default-soft";
+---
+
+<quiet-clients-calculator class="mt-10 block text-left text-base">
+  <div class="rounded-2xl border border-muted-strong bg-white p-8 max-md:rounded-xl max-md:px-4 max-md:py-5">
+    <div class="grid items-start gap-9 md:grid-cols-[1fr_minmax(260px,320px)]">
+      <div class="min-w-0 space-y-8">
+        <div class="flex flex-wrap items-center gap-3.5">
+          <label for="qcalc-clients" class="text-lg font-semibold">
+            How many quiet clients?
+          </label>
+          <input
+            id="qcalc-clients"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            value={formatCount(quietStart.quietClients)}
+            disabled
+            class:list={[fieldClass, "w-[6ch] text-xl"]}
+            data-quiet-clients
+          />
+        </div>
+
+        <fieldset>
+          <legend class={legendClass}>What does your current tool cost?</legend>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <label class={choiceClass}>
+              <input
+                type="radio"
+                name="qcalc-entry"
+                value="per-client"
+                checked
+                disabled
+                class={radioClass}
+                data-entry
+              />
+              <span class="font-semibold">Cost per client</span>
+            </label>
+            <label class={choiceClass}>
+              <input
+                type="radio"
+                name="qcalc-entry"
+                value="total"
+                disabled
+                class={radioClass}
+                data-entry
+              />
+              <span class="font-semibold">Total bill</span>
+            </label>
+          </div>
+
+          <div class="mt-5" data-entry-panel="per-client">
+            <div class="flex flex-wrap items-center gap-3.5">
+              <label for="qcalc-per-client" class="font-semibold">
+                Cost per client<span class="sr-only">, in pounds</span>
+              </label>
+              <span class="flex items-center gap-1.5">
+                <span aria-hidden="true" class="font-semibold">
+                  £
+                </span>
+                <input
+                  id="qcalc-per-client"
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  aria-describedby="qcalc-per-client-hint"
+                  value={formatPoundsField(quietStart.perClient)}
+                  disabled
+                  class:list={[fieldClass, "w-[7ch] text-[17px]"]}
+                  data-per-client
+                />
+              </span>
+            </div>
+            <p id="qcalc-per-client-hint" class:list={[hintClass, "mt-2"]}>
+              Per month, excluding VAT. Include any extras you need, such as
+              line items, or a higher plan for missing receipts.
+            </p>
+          </div>
+
+          <div class="mt-5 hidden space-y-4" data-entry-panel="total">
+            <div class="flex flex-wrap items-center gap-3.5">
+              <label for="qcalc-total" class="font-semibold">
+                Your whole monthly bill, excluding VAT
+                <span class="sr-only">, in pounds</span>
+              </label>
+              <span class="flex items-center gap-1.5">
+                <span aria-hidden="true" class="font-semibold">
+                  £
+                </span>
+                <input
+                  id="qcalc-total"
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  value={formatPoundsField(quietStart.totalBill)}
+                  disabled
+                  class:list={[fieldClass, "w-[8ch] text-[17px]"]}
+                  data-total-bill
+                />
+              </span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3.5">
+              <label for="qcalc-bill-clients" class="font-semibold">
+                How many clients does it cover?
+              </label>
+              <input
+                id="qcalc-bill-clients"
+                type="text"
+                inputmode="numeric"
+                autocomplete="off"
+                value={formatCount(quietStart.billClients)}
+                disabled
+                class:list={[fieldClass, "w-[6ch] text-[17px]"]}
+                data-bill-clients
+              />
+            </div>
+            <p class={hintClass}>
+              That's <span data-average>{formatPounds(result.perClient)}</span>{" "}
+              per client.
+            </p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class={legendClass}>
+            How often do you publish for them?
+          </legend>
+          <div class="space-y-3">
+            {quietPatterns.map((pattern) => (
+              <label class={choiceClass}>
+                <input
+                  type="radio"
+                  name="qcalc-pattern"
+                  value={pattern.key}
+                  checked={pattern.key === quietStart.pattern}
+                  disabled
+                  class={radioClass}
+                  data-pattern
+                />
+                <span class="min-w-0 flex-1">
+                  <span class="block font-semibold">{pattern.label}</span>
+                  <span class={hintClass}>{pattern.detail}</span>
+                </span>
+                <span class="text-sm whitespace-nowrap text-default-soft">
+                  {pattern.months} months a year
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+
+      <div
+        role="group"
+        aria-label="A year's cost of your quiet clients"
+        class="rounded-[14px] border border-muted-strong bg-muted-soft p-5 md:sticky md:top-5">
+        <p
+          class="mb-3 inline-block rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold tracking-wide text-default-soft uppercase"
+          data-example>
+          Example
+        </p>
+        <dl class="space-y-3">
+          <div>
+            <dt class="text-sm text-default-soft">Your current tool</dt>
+            <dd class="text-2xl font-bold text-default tabular-nums">
+              <span data-current>{formatPounds(result.current)}</span> a year
+            </dd>
+          </div>
+          <div>
+            <dt class="text-sm text-default-soft">Otto Capture</dt>
+            <dd class="text-2xl font-bold text-primary-strong tabular-nums">
+              <span data-capture>{formatPounds(result.capture)}</span> a year
+            </dd>
+          </div>
+        </dl>
+        <p
+          class="mt-4 border-t border-muted-strong pt-4 font-semibold text-default"
+          data-outcome>
+          {outcome}
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-8 max-w-[65ch] space-y-3 text-[14.5px] text-default-soft">
+      <p>
+        This is based on up to {formatCount(result.captureAllowance)} published
+        documents per client in each active month, at{" "}
+        {formatPounds(result.captureMonth)} a month. A month here is a month on
+        your Otto Capture bill. If you publish a quarter's documents across two
+        of them, that's two charges. All figures exclude VAT.
+      </p>
+      <p class="hidden" data-average-note>
+        This uses your average cost per client. Your bill may fall by less than
+        that for each client you move, so check with your current provider.
+      </p>
+    </div>
+
+    <p class="sr-only" aria-live="polite" data-live></p>
+  </div>
+</quiet-clients-calculator>
+
+<script>
+  import { formatPounds, pricingTiers } from "@lib/capture";
+  import {
+    formatCount,
+    formatPoundsField,
+    parseCount,
+    parsePounds,
+    parseWholeNumber,
+    quietEstimate,
+    quietOutcome,
+    quietStart,
+  } from "@lib/capture-estimate";
+  import type {
+    QuietCostEntry,
+    QuietInputs,
+    QuietPatternKey,
+  } from "@lib/capture-estimate";
+
+  class QuietClientsCalculator extends HTMLElement {
+    private inputs: QuietInputs = { ...quietStart };
+    private announceTimer: number | undefined;
+    private listeners: AbortController | undefined;
+
+    private one<T extends Element = HTMLElement>(selector: string): T {
+      const element = this.querySelector<T>(selector);
+      if (!element) {
+        throw new Error(`Quiet clients calculator is missing ${selector}`);
+      }
+      return element;
+    }
+
+    connectedCallback() {
+      this.listeners = new AbortController();
+      const { signal } = this.listeners;
+
+      // A text field: update on each valid keystroke, and tidy the value
+      // once the visitor leaves it. A count field passes `uncapped`, the
+      // parse without its maximum, so a count over the maximum shows the
+      // maximum straight away.
+      const field = (
+        selector: string,
+        parse: (raw: string) => number | null,
+        format: (value: number) => string,
+        key: "quietClients" | "perClient" | "totalBill" | "billClients",
+        uncapped?: (raw: string) => number | null,
+      ) => {
+        const input = this.one<HTMLInputElement>(selector);
+        input.addEventListener(
+          "input",
+          () => {
+            const value = parse(input.value);
+            if (value === null) return;
+            this.inputs[key] = value;
+            if (uncapped && uncapped(input.value) !== value) {
+              input.value = format(value);
+            }
+            this.changed();
+          },
+          { signal },
+        );
+        input.addEventListener(
+          "change",
+          () => {
+            input.value = format(this.inputs[key]);
+          },
+          { signal },
+        );
+        input.value = format(this.inputs[key]);
+      };
+      field(
+        "[data-quiet-clients]",
+        parseCount,
+        formatCount,
+        "quietClients",
+        parseWholeNumber,
+      );
+      field("[data-per-client]", parsePounds, formatPoundsField, "perClient");
+      field("[data-total-bill]", parsePounds, formatPoundsField, "totalBill");
+      field(
+        "[data-bill-clients]",
+        parseCount,
+        formatCount,
+        "billClients",
+        parseWholeNumber,
+      );
+
+      // The radios start from the starting values, never from what a browser
+      // may have refilled from an earlier visit.
+      this.querySelectorAll<HTMLInputElement>("[data-entry]").forEach(
+        (radio) => {
+          radio.checked = radio.value === this.inputs.entry;
+          radio.addEventListener(
+            "change",
+            () => {
+              if (!radio.checked) return;
+              this.inputs.entry = radio.value as QuietCostEntry;
+              this.changed();
+            },
+            { signal },
+          );
+        },
+      );
+      this.querySelectorAll<HTMLInputElement>("[data-pattern]").forEach(
+        (radio) => {
+          radio.checked = radio.value === this.inputs.pattern;
+          radio.addEventListener(
+            "change",
+            () => {
+              if (!radio.checked) return;
+              this.inputs.pattern = radio.value as QuietPatternKey;
+              this.changed();
+            },
+            { signal },
+          );
+        },
+      );
+
+      this.update();
+      this.querySelectorAll<HTMLInputElement>("input").forEach((input) => {
+        input.disabled = false;
+      });
+    }
+
+    disconnectedCallback() {
+      this.listeners?.abort();
+      window.clearTimeout(this.announceTimer);
+    }
+
+    private changed() {
+      this.one("[data-example]").hidden = true;
+      this.update();
+      this.announce();
+    }
+
+    private update() {
+      const result = quietEstimate(pricingTiers, this.inputs);
+      const total = this.inputs.entry === "total";
+      this.one("[data-current]").textContent = formatPounds(result.current);
+      this.one("[data-capture]").textContent = formatPounds(result.capture);
+      this.one("[data-outcome]").textContent = quietOutcome(
+        result,
+        formatPounds,
+      );
+      this.one("[data-average]").textContent = formatPounds(result.perClient);
+      this.one('[data-entry-panel="per-client"]').classList.toggle(
+        "hidden",
+        total,
+      );
+      this.one('[data-entry-panel="total"]').classList.toggle("hidden", !total);
+      this.one("[data-average-note]").classList.toggle("hidden", !total);
+    }
+
+    // Tells a screen reader the new result once the visitor stops changing it.
+    private announce() {
+      window.clearTimeout(this.announceTimer);
+      this.announceTimer = window.setTimeout(() => {
+        const result = quietEstimate(pricingTiers, this.inputs);
+        this.one("[data-live]").textContent =
+          `Your current tool ${formatPounds(result.current)} a year. ` +
+          `Otto Capture ${formatPounds(result.capture)} a year. ` +
+          quietOutcome(result, formatPounds);
+      }, 500);
+    }
+  }
+
+  customElements.define("quiet-clients-calculator", QuietClientsCalculator);
+</script>
