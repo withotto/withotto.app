@@ -206,7 +206,7 @@ jobs:
           const runs = fs.existsSync(dir)
             ? fs
                 .readdirSync(dir)
-                .filter((f) => /^lhr-\d+\.json$/.test(f))
+                .filter((f) => /^lhr-\d+(-\d+)?\.json$/.test(f))
                 .map((f) => JSON.parse(fs.readFileSync(`${dir}/${f}`, "utf8")))
             : [];
           const median = (values) => {
