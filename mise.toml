@@ -1,5 +1,5 @@
 [tools]
-deno = "2.9.8"
+deno = "2.9.9"
 lychee = "0.24.2"
 node = "26.15.0"
 pnpm = "12.29.0"
