@@ -1,5 +1,6 @@
 {
   "enabledPlugins": {
-    "website-content@withotto-skills": true
+    "website-content@withotto-skills": true,
+    "impeccable@impeccable": true
   }
 }
