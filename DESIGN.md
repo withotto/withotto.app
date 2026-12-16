@@ -252,7 +252,7 @@ Icons come from Hugeicons, in one line weight, and are usually inside a chip. Th
 
 ### Buttons
 
-Plain and solid, with one clear main action in a section. All come from `ui/button.astro` and `ui/link.astro`.
+Plain and solid, with one clear main action in a section. All come from `src/components/ui/button.astro` and `src/components/ui/link.astro`.
 
 - **Shape:** gently rounded (8px), semibold text, 8px between text and icon.
 - **Sizes:** small (8px 16px), standard (12px 24px), large (16px 32px) for hero buttons and main form submits.
