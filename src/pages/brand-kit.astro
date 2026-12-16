@@ -40,7 +40,8 @@ const brandColours = [
     name: "Deep Sea Green",
     hex: "#105E59",
     rgb: "16, 94, 89",
-    description: "Green text, buttons, and fills with text or icons on them",
+    description:
+      "Buttons, fills with text or icons on them, and green text on light backgrounds",
   },
   {
     name: "Loafer",
@@ -67,6 +68,12 @@ const brandColours = [
     description: "Alerts and warm accent elements",
   },
   {
+    name: "Deep Terracotta",
+    hex: "#A84F35",
+    rgb: "168, 79, 53",
+    description: "Terracotta text on light backgrounds",
+  },
+  {
     name: "Charcoal Green",
     hex: "#2C3B2A",
     rgb: "44, 59, 42",
@@ -81,7 +88,7 @@ const brandColours = [
 ];
 ---
 
-<Layout title="Brand kit">
+<Layout title="Brand kit: logos and colours">
   <div class="py-12">
     <Container>
       <div class="mb-16 text-center">
@@ -180,14 +187,18 @@ const brandColours = [
               borders
             </li>
             <li>
-              Use Deep Sea Green (#105E59) for green text, buttons, and fills
-              with text or icons on them
+              Use Deep Sea Green (#105E59) for buttons, fills with text or icons
+              on them, and green text on light backgrounds
             </li>
             <li>
               Use Loafer and Willow Brook for backgrounds and subtle accents
             </li>
             <li>Use Mindaro for success states and feature highlights</li>
             <li>Use Terracotta for alerts and warnings</li>
+            <li>
+              Use Deep Terracotta (#A84F35) for terracotta text on light
+              backgrounds
+            </li>
             <li>Maintain accessibility by ensuring proper contrast ratios</li>
           </ul>
 
@@ -201,13 +212,29 @@ const brandColours = [
           </p>
           <ul>
             <li>
-              Use Deep Sea Green for any green text, for buttons, and for any
-              green fill with text or an icon on it, such as table headers and
-              icon badges
+              Use Deep Sea Green for green text on light backgrounds, for
+              buttons, and for any green fill with text or an icon on it, such
+              as table headers and icon badges
             </li>
             <li>
               Use Persian Green for accents, borders, focus rings, and large
               decorative shapes, where nothing has to be read against it
+            </li>
+          </ul>
+
+          <h3 class="text-primary-strong">Which terracotta to use where</h3>
+          <p>
+            Terracotta is also too light to carry text. Its contrast ratio
+            against white is 2.81:1. Deep Terracotta reaches about 5.5:1.
+          </p>
+          <ul>
+            <li>
+              Use Deep Terracotta for terracotta text on light backgrounds, such
+              as a label
+            </li>
+            <li>
+              Use Terracotta for accents and borders, where nothing has to be
+              read against it
             </li>
           </ul>
 
