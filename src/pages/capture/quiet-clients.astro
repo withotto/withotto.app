@@ -50,7 +50,7 @@ const checklist = [
   {
     ask: "Does asking clients for missing receipts cost extra, or need a higher plan?",
     answer:
-      "No. It's included for clients on Xero and FreeAgent. It isn't available for QuickBooks Online yet.",
+      "No. It's included for every client, whether they're on Xero, QuickBooks Online, or FreeAgent.",
   },
 ];
 
@@ -224,14 +224,16 @@ const measuredNote = "text-base text-default-soft";
     icon="hugeicons:file-search">
     <p>
       A client can look quiet because their receipts haven't reached you, not
-      because there's nothing to send. For clients on Xero and FreeAgent, Otto
-      Capture helps you ask for what's missing.
+      because there's nothing to send. Otto Capture helps you ask for what's
+      missing.
     </p>
     <p>
-      Bring the client's unreconciled bank transactions into Capture, and leave
-      out any they don't need to explain. Then share one link with them. They
-      open it without logging in, and answer each payment with a receipt, a
-      note, or both. Any receipts they send arrive in your review queue.
+      Bring the client's unreconciled bank transactions into Capture. For Xero
+      and QuickBooks Online, you export them and upload the files. For
+      FreeAgent, Capture fetches them when you ask. Leave out any the client
+      doesn't need to explain. Then share one link with the client. They open it
+      without logging in, and answer each payment with a receipt, a note, or
+      both. Any receipts they send arrive in your review queue.
     </p>
     <p>
       Asking costs nothing extra: you're charged only when you publish. If it
@@ -239,13 +241,13 @@ const measuredNote = "text-base text-default-soft";
       , so choose a busier pattern in the calculator.
     </p>
     <p>
-      Missing receipts isn't available for QuickBooks Online yet. The{" "}
+      The{" "}
       <a
         href="https://support.withotto.app/capture/missing-receipts/"
         class={inlineLink}>
         step-by-step guide to missing receipts
       </a>{" "}
-      covers the rest.
+      covers Xero, QuickBooks Online, and FreeAgent.
     </p>
   </CaptureSection>
 

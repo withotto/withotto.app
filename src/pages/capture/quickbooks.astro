@@ -8,6 +8,9 @@ import PricingCalculator from "@components/capture/PricingCalculator.astro";
 import Screenshot from "@components/Screenshot.astro";
 import StepList from "@components/StepList.astro";
 import Step from "@components/Step.astro";
+import WithAside from "@components/WithAside.astro";
+import clientPagePhoneImg from "@assets/capture/quickbooks/client-page-phone.png";
+import importPreviewImg from "@assets/capture/quickbooks/import-preview.png";
 import reviewBillImg from "@assets/capture/quickbooks/review-bill.png";
 import { bulletList, inlineLink, subheading } from "@lib/capture-styles";
 
@@ -91,11 +94,6 @@ const breadcrumbs = [
         and you don't register anyone in advance. Only the iPhone app needs
         installing, and an Android version is in development.
       </p>
-      <p class="text-base text-default-soft">
-        Missing receipts isn't available for QuickBooks Online clients yet. If
-        you'd like it for them, tell us, because it helps us decide what to
-        build next.
-      </p>
     </div>
   </CaptureSection>
 
@@ -146,6 +144,80 @@ const breadcrumbs = [
         that cleared the bank.
       </li>
     </ul>
+  </CaptureSection>
+
+  <CaptureSection
+    title="Chasing missing receipts"
+    width="wide"
+    icon="hugeicons:file-search">
+    <WithAside steps={5} listAsideFrom={2}>
+      <p>
+        Capture turns the payments you have no paperwork for into a list the
+        client answers.
+      </p>
+      <StepList slot="list">
+        <Step>
+          Export the <strong>For review</strong> list for each of the client's
+          bank and card accounts from QuickBooks Online, and upload the files
+          together on the client's <strong>Missing receipts</strong> tab. You
+          check which account each file is for before Capture stores anything.
+          <Screenshot
+            slot="media"
+            src={importPreviewImg}
+            alt="Checking two For review files before import, with the newest transaction, the date range, and the bank account each file is for"
+          />
+        </Step>
+        <Step>
+          Exclude the payments the client doesn't need to explain, such as
+          salaries or transfers between their own accounts. Every other payment
+          goes on the list, and anything you exclude stays excluded the next
+          time you import.
+        </Step>
+        <Step>
+          Share the client's link, when and how it suits your practice and the
+          client. Capture doesn't contact the client, so it fits the way you
+          already work with them.
+        </Step>
+        <Step>
+          Your client opens the link on any device, with no login, and answers
+          each payment with a receipt, a short note, or both. For money coming
+          in, they send a note.
+        </Step>
+        <Step>
+          Receipts go into that client's review queue like any other document,
+          with the note alongside when you review them. You can see which
+          payments are still waiting for an answer.
+        </Step>
+      </StepList>
+      <Screenshot
+        slot="list-aside"
+        src={clientPagePhoneImg}
+        alt="A client's list of payments on a phone, each with a button to send a receipt and a button to add a note"
+        class="mx-auto max-w-[280px]"
+      />
+      <div slot="after" class="space-y-4">
+        <p>
+          The link can go to whoever can find the receipts, such as the people
+          at the client who hold the company cards. Your contact at the client
+          can pass it on, or you can send it to each person yourself. Anyone
+          with the link can see the date, description, amount, and bank account
+          of each payment on the list, and your admins can replace the link or
+          switch the page off at any time.
+        </p>
+        <p>
+          Capture reads only the files you upload. It doesn't read bank
+          transactions through the QuickBooks Online connection, and it doesn't
+          categorise or match anything there. Importing and preparing lists cost
+          nothing extra. The full steps are in the{" "}
+          <a
+            href="https://support.withotto.app/capture/missing-receipts/quickbooks/"
+            class={inlineLink}>
+            guide to missing receipts for QuickBooks Online clients
+          </a>
+          .
+        </p>
+      </div>
+    </WithAside>
   </CaptureSection>
 
   <CaptureSection
