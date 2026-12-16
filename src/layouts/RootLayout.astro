@@ -31,7 +31,7 @@ const jsonLdScripts = (jsonLd ? [jsonLd].flat() : []).map((data) =>
 
 const makeTitle = title
   ? title + " — " + "With Otto"
-  : "With Otto — practical software for accountants and bookkeepers";
+  : "With Otto — practical tools for accountants and bookkeepers";
 
 const defaultCanonical = new URL(Astro.url.pathname, Astro.site).toString();
 const imageUrl = new URL(ogImage.path, Astro.site).toString();
