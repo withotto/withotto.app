@@ -75,7 +75,7 @@ export const comparisonRows = [
   {
     key: "missing-receipts",
     label: "Missing receipts",
-    capture: "Live for Xero and FreeAgent clients, not yet QuickBooks Online",
+    capture: "Included for Xero, QuickBooks Online, and FreeAgent clients",
   },
   {
     key: "free-trial",
