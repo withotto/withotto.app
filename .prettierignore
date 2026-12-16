@@ -14,3 +14,6 @@ node_modules/
 # Check fixtures are deliberately malformed HTML; check reports are generated
 scripts/checks/fixtures/
 .checks/
+
+# Working files Claude Code skills write; never committed
+.claude/tmp/

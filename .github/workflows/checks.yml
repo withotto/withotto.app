@@ -1,6 +1,6 @@
-# Builds the site and runs the SEO, accessibility and link checks on every PR
-# and every push to main. `pnpm check` (scripts/checks/all.mjs) runs the same
-# steps locally; keep the two in step.
+# Builds the site and runs the SEO, accessibility, link and formatting checks on
+# every PR and every push to main. `pnpm check` (scripts/checks/all.mjs) runs
+# the same steps locally; keep the two in step.
 #
 # Deliberately unprivileged: triggered by pull_request (never
 # pull_request_target), a read-only token, no secrets, and checkout
@@ -42,6 +42,7 @@ jobs:
           install_args: node pnpm lychee
 
       - name: Install dependencies
+        id: install
         run: pnpm install --frozen-lockfile
 
       - name: Read the Playwright version
@@ -86,6 +87,10 @@ jobs:
       - name: Link check
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: pnpm check:links
+
+      - name: Format check
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm format:check
 
       - name: Upload the reports
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}

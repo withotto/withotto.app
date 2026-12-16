@@ -23,6 +23,7 @@ const failed = [
   ["check:seo", ...passThrough],
   ["check:a11y", ...passThrough],
   ["check:links"],
+  ["format:check"],
 ].filter((args) => run(args) !== 0);
 
 if (failed.length > 0) {
