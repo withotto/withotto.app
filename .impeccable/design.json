@@ -1,0 +1,428 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T11:21:46.888Z",
+  "title": "Design System: With Otto",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Persian Green",
+        "canonical": "#02ac8a",
+        "tonalRamp": [
+          "#000f09",
+          "#002f23",
+          "#065140",
+          "#117760",
+          "#02a081",
+          "#51c6a5",
+          "#9ce2cb",
+          "#d6f7eb"
+        ]
+      },
+      "primary-strong": {
+        "role": "primary",
+        "displayName": "Deep Sea Green",
+        "canonical": "#105e59",
+        "tonalRamp": [
+          "#000f0d",
+          "#012e2b",
+          "#01504c",
+          "#2c736e",
+          "#529791",
+          "#7ebbb5",
+          "#b2dbd6",
+          "#dff3f1"
+        ]
+      },
+      "primary-soft": {
+        "role": "neutral",
+        "displayName": "Loafer",
+        "canonical": "#e9f2e1",
+        "tonalRamp": [
+          "#090c07",
+          "#23281e",
+          "#41483a",
+          "#61695a",
+          "#848c7d",
+          "#a9b1a3",
+          "#ced3c9",
+          "#edefea"
+        ]
+      },
+      "primary-accent": {
+        "role": "neutral",
+        "displayName": "Willow Brook",
+        "canonical": "#e4eddb",
+        "tonalRamp": [
+          "#090c07",
+          "#23281e",
+          "#414839",
+          "#62695a",
+          "#848c7c",
+          "#a9b1a2",
+          "#ced3c9",
+          "#edefea"
+        ]
+      },
+      "primary-medium": {
+        "role": "neutral",
+        "displayName": "Sage",
+        "canonical": "#a1b58f",
+        "tonalRamp": [
+          "#070e03",
+          "#1f2b12",
+          "#3b4b2a",
+          "#5b6d4a",
+          "#7d916c",
+          "#a3b593",
+          "#c9d6bf",
+          "#ebf1e5"
+        ]
+      },
+      "default": {
+        "role": "neutral",
+        "displayName": "Charcoal Green",
+        "canonical": "#2c3b2a",
+        "tonalRamp": [
+          "#070d07",
+          "#1f2a1d",
+          "#3a4a38",
+          "#5b6b59",
+          "#7e8f7b",
+          "#a3b3a1",
+          "#cad5c8",
+          "#ebf0ea"
+        ]
+      },
+      "default-soft": {
+        "role": "neutral",
+        "displayName": "Grey",
+        "canonical": "#696969",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "muted-soft": {
+        "role": "neutral",
+        "displayName": "Palest grey",
+        "canonical": "#f9fafb",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262627",
+          "#444546",
+          "#656667",
+          "#88898a",
+          "#adaeaf",
+          "#d0d1d1",
+          "#eeeeef"
+        ]
+      },
+      "muted-strong": {
+        "role": "neutral",
+        "displayName": "Border grey",
+        "canonical": "#e5e7eb",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#252629",
+          "#434548",
+          "#646669",
+          "#87898d",
+          "#acaeb1",
+          "#d0d1d3",
+          "#eeeef0"
+        ]
+      },
+      "terracotta": {
+        "role": "tertiary",
+        "displayName": "Terracotta",
+        "canonical": "#e67d5f",
+        "tonalRamp": [
+          "#1f0000",
+          "#4a0d00",
+          "#7b2101",
+          "#a54326",
+          "#ce674a",
+          "#f19175",
+          "#fdc1af",
+          "#fee9e3"
+        ]
+      },
+      "terracotta-strong": {
+        "role": "tertiary",
+        "displayName": "Deep Terracotta",
+        "canonical": "#a84f35",
+        "tonalRamp": [
+          "#1f0000",
+          "#481000",
+          "#792407",
+          "#a0482e",
+          "#c86c51",
+          "#eb947b",
+          "#fdc1af",
+          "#fee9e3"
+        ]
+      },
+      "terracotta-soft": {
+        "role": "tertiary",
+        "displayName": "Terracotta tint",
+        "canonical": "#faf3f0",
+        "tonalRamp": [
+          "#0d0b0a",
+          "#292524",
+          "#494441",
+          "#6b6562",
+          "#8e8885",
+          "#b2acaa",
+          "#d4d0ce",
+          "#f0eeed"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "H1 on the homepage and product pages."
+      },
+      "display-compact": {
+        "displayName": "Display compact",
+        "purpose": "H1 on every other page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section H2s."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "H3s for steps, features and card groups."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The sentences under an H1."
+      },
+      "body-lg": {
+        "displayName": "Body large",
+        "purpose": "Prose on product pages."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Text in cards, notes and tables."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, hints, units and captions."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Example email and web addresses."
+      }
+    },
+    "shadows": [
+      {
+        "name": "resting",
+        "value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+        "purpose": "Cards, buttons, fields and section chips."
+      },
+      {
+        "name": "lifted",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "A card or screenshot on hover, and the two trial buttons on /capture/."
+      },
+      {
+        "name": "open",
+        "value": "0 25px 50px -12px rgb(0 0 0 / 0.25)",
+        "purpose": "Dialogs and enlarged screenshots."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Hover and state changes."
+      },
+      {
+        "name": "duration-standard",
+        "value": "150ms",
+        "purpose": "Hover and state changes, and opening a screenshot."
+      },
+      {
+        "name": "duration-calculator",
+        "value": "200ms",
+        "purpose": "Calculator squares changing colour, when motion is allowed."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action on a page or in a form.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Start your free trial</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: \"Rethink Sans Variable\", ui-sans-serif, system-ui, sans-serif; font-size: 16px; line-height: 24px; font-weight: 600; padding: 12px 24px; border-radius: 8px; cursor: pointer; transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1); border: 1px solid transparent; background: var(--color-primary-strong, #105e59); color: #fff; box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); } .ds-btn-primary:hover { background: rgb(16 94 89 / 0.85); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--color-primary-strong, #105e59); } .ds-btn-primary:active { opacity: 0.9; } .ds-btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }"
+    },
+    {
+      "name": "Outline button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "A second choice beside a primary button.",
+      "html": "<button type=\"button\" class=\"ds-btn-outline\">Find out more</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: \"Rethink Sans Variable\", ui-sans-serif, system-ui, sans-serif; font-size: 16px; line-height: 24px; font-weight: 600; padding: 12px 24px; border-radius: 8px; cursor: pointer; transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1); border: 1px solid var(--color-primary, #02ac8a); background: transparent; color: var(--color-primary-strong, #105e59); } .ds-btn-outline:hover { background: var(--color-primary-soft, #e9f2e1); } .ds-btn-outline:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--color-primary-strong, #105e59); } .ds-btn-outline:active { opacity: 0.9; } .ds-btn-outline:disabled { opacity: 0.6; cursor: not-allowed; }"
+    },
+    {
+      "name": "Inverted button",
+      "kind": "button",
+      "refersTo": "button-inverted",
+      "description": "For coloured bands, where solid green would vanish.",
+      "html": "<button type=\"button\" class=\"ds-btn-inverted\">Otto Capture</button>",
+      "css": ".ds-btn-inverted { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: \"Rethink Sans Variable\", ui-sans-serif, system-ui, sans-serif; font-size: 16px; line-height: 24px; font-weight: 600; padding: 12px 24px; border-radius: 8px; cursor: pointer; transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1); border: 1px solid transparent; background: #fff; color: var(--color-primary-strong, #105e59); box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); } .ds-btn-inverted:hover { background: var(--color-primary-strong, #105e59); color: #fff; } .ds-btn-inverted:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--color-primary-strong, #105e59); } .ds-btn-inverted:active { opacity: 0.9; } .ds-btn-inverted:disabled { opacity: 0.6; cursor: not-allowed; }"
+    },
+    {
+      "name": "Subtle button",
+      "kind": "button",
+      "refersTo": "button-subtle",
+      "description": "For moving around, such as pagination or closing a dialog.",
+      "html": "<button type=\"button\" class=\"ds-btn-subtle\">Next</button>",
+      "css": ".ds-btn-subtle { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: \"Rethink Sans Variable\", ui-sans-serif, system-ui, sans-serif; font-size: 16px; line-height: 24px; font-weight: 600; padding: 12px 24px; border-radius: 8px; cursor: pointer; transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1); border: 1px solid var(--color-muted-strong, #e5e7eb); background: var(--color-muted-soft, #f9fafb); color: #2c3b2a; box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); } .ds-btn-subtle:hover { background: var(--color-muted-strong, #e5e7eb); } .ds-btn-subtle:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--color-primary-strong, #105e59); } .ds-btn-subtle:active { opacity: 0.9; } .ds-btn-subtle:disabled { opacity: 0.6; cursor: not-allowed; }"
+    },
+    {
+      "name": "Text field",
+      "kind": "input",
+      "refersTo": "input-text",
+      "description": "A labelled field, as in the newsletter form.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field-label\" for=\"ds-email\">Email address</label><input class=\"ds-field-input\" id=\"ds-email\" type=\"email\" autocomplete=\"email\"></div>",
+      "css": ".ds-field { font-family: \"Rethink Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-field-label { display: inline-block; margin-bottom: 6px; font-size: 14px; line-height: 20px; font-weight: 500; color: #2c3b2a; } .ds-field-input { display: block; width: 100%; box-sizing: border-box; padding: 14px 16px; font: inherit; font-size: 16px; line-height: 24px; color: #2c3b2a; background: #fff; border: 1px solid rgb(44 59 42 / 0.4); border-radius: 8px; box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-field-input:hover { border-color: rgb(44 59 42 / 0.6); } .ds-field-input:focus-visible { outline: none; border-color: var(--color-primary-strong, #105e59); box-shadow: 0 0 0 1px var(--color-primary-strong, #105e59); } .ds-field-input:active { border-color: var(--color-primary-strong, #105e59); }"
+    },
+    {
+      "name": "Navigation link",
+      "kind": "nav",
+      "description": "A link in the header, on Loafer.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Example\"><a class=\"ds-nav-link\" href=\"#\">Capture</a><a class=\"ds-nav-link\" href=\"#\">FAQs</a><a class=\"ds-nav-link\" href=\"#\">Blog</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 12px; padding: 20px; background: var(--color-primary-soft, #e9f2e1); font-family: \"Rethink Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-nav-link { padding: 8px 12px; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--color-primary-strong, #105e59); text-decoration: none; border-radius: 4px; } .ds-nav-link:hover, .ds-nav-link:active { text-decoration: underline; text-underline-offset: 4px; } .ds-nav-link:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--color-primary-strong, #105e59); }"
+    },
+    {
+      "name": "Text link",
+      "kind": "custom",
+      "description": "A link inside a paragraph.",
+      "html": "<p class=\"ds-prose\">Read about <a class=\"ds-link\" href=\"#\">receipt capture for Xero</a>.</p>",
+      "css": ".ds-prose { margin: 0; font-family: \"Rethink Sans Variable\", ui-sans-serif, system-ui, sans-serif; font-size: 18px; line-height: 28px; color: #2c3b2a; } .ds-link { font-weight: 600; color: var(--color-primary-strong, #105e59); text-decoration: underline; text-underline-offset: 2px; border-radius: 4px; } .ds-link:hover { text-decoration-thickness: 2px; } .ds-link:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--color-primary-strong, #105e59); } .ds-link:active { text-decoration-thickness: 2px; }"
+    },
+    {
+      "name": "Section chip",
+      "kind": "chip",
+      "refersTo": "section-chip",
+      "description": "Opens a section, above its headline.",
+      "html": "<span class=\"ds-chip\" aria-hidden=\"true\"><svg width=\"32\" height=\"32\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 6h11M9 12h11M9 18h11M4 6l.8.8L6.2 5.2M4 12l.8.8 1.4-1.6M4 18l.8.8 1.4-1.6\"/></svg></span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; justify-content: center; width: 80px; height: 80px; border-radius: 9999px; background: var(--color-primary-strong, #105e59); color: #fff; box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "A resting card holding one figure and its details. The figures are placeholders.",
+      "html": "<div class=\"ds-card\"><h3 class=\"ds-card-title\">Tier name</h3><p class=\"ds-card-figure\">£00 <span class=\"ds-card-unit\">per client, per month, excl. VAT</span></p></div>",
+      "css": ".ds-card { font-family: \"Rethink Sans Variable\", ui-sans-serif, system-ui, sans-serif; padding: 24px; background: #fff; border: 1px solid var(--color-muted-strong, #e5e7eb); border-radius: 12px; box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); } .ds-card-title { margin: 0; font-size: 18px; line-height: 28px; font-weight: 600; color: var(--color-primary-strong, #105e59); } .ds-card-figure { margin: 12px 0 0; font-size: 36px; line-height: 40px; font-weight: 700; color: var(--color-primary-strong, #105e59); } .ds-card-unit { font-size: 14px; line-height: 20px; font-weight: 400; color: var(--color-default-soft, #696969); }"
+    },
+    {
+      "name": "Side note",
+      "kind": "custom",
+      "refersTo": "aside",
+      "description": "A practice story beside the main text.",
+      "html": "<aside class=\"ds-aside\" aria-labelledby=\"ds-aside-label\"><p class=\"ds-aside-label\" id=\"ds-aside-label\">How we used to do it.</p><p class=\"ds-aside-text\">In our own practice, this was a spreadsheet for each client.</p></aside>",
+      "css": ".ds-aside { font-family: \"Rethink Sans Variable\", ui-sans-serif, system-ui, sans-serif; padding: 24px; font-size: 16px; line-height: 24px; color: #2c3b2a; background: var(--color-terracotta-soft, #faf3f0); border-left: 4px solid var(--color-terracotta, #e67d5f); border-radius: 12px; } .ds-aside-label { margin: 0; font-weight: 600; } .ds-aside-text { margin: 8px 0 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Well-Kept Ledger",
+    "overview": "The site should feel like a set of books kept by someone careful. Pages are pale green and white, sections follow each other in plain bands, and figures line up so they can be checked. Nothing hurries the reader. They are accountants and bookkeepers, so a page earns trust by being easy to check.\n\nThe warmth comes from Otto's illustration, the rounded typeface and small touches of terracotta. It sits around the facts and never covers them. Pricing, security and comparisons are the plainest pages on the site.\n\nMost of this file describes a lean, not a law. One departure with a reason behind it is fine. The thing to avoid is several at once, because that is when a page stops looking like With Otto. Only two things are firm: accessibility (contrast, visible focus, keyboard use) and the brand assets `PRODUCT.md` lists as fixed. Where the site and this file differ, this file is the target.",
+    "keyCharacteristics": [
+      "Alternating white and pale green bands, with an occasional deep green one",
+      "One typeface, with size and weight doing the work",
+      "Deep green for headings, links and buttons, so green text always means something",
+      "Thin borders and faint shadows",
+      "Real product screenshots and worked figures as the main imagery"
+    ],
+    "rules": [
+      {
+        "name": "The Two Greens Rule",
+        "body": "Persian Green is for looking at and Deep Sea Green is for reading. If words or an icon sit in it or on it, use Deep Sea Green.",
+        "section": "colors"
+      },
+      {
+        "name": "The Green Means Something Rule",
+        "body": "Green text is a heading, a link, a button or a label. Body text is Charcoal Green, so a reader can scan for the green.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Headline Sizes Rule",
+        "body": "An H1 is Display on the homepage and product pages, and Display compact everywhere else. Both are Deep Sea Green.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lined-Up Figures Rule",
+        "body": "Numbers a reader will compare are right-aligned with tabular figures, and bolder than their labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Page At Rest Rule",
+        "body": "With nothing hovered or open, the two trial buttons on `/capture/` are the only things that look lifted.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use Deep Sea Green (#105e59) wherever green has to be read, and keep every text colour at 4.5:1 or better against its background.",
+      "Do show a visible focus ring on every control: 2px Deep Sea Green with a 2px gap.",
+      "Do alternate white and Loafer (#e9f2e1) bands, and save Deep Sea Green bands for one or two points a page most needs to make.",
+      "Do show the product with real screenshots, worked figures and Otto's illustration.",
+      "Do keep reduced-motion users in mind, and keep movement short: 150 to 200ms on hover and change.",
+      "Do left-align anything longer than about two lines."
+    ],
+    "donts": [
+      "Don't set text in Persian Green, Sage or Terracotta. They are all below 3:1 on white.",
+      "Don't let a page drift towards AI-product styling: purple gradients, glowing shapes, robots and decorative sparkles. A single sparkle icon where it suits the subject is fine.",
+      "Don't build up sales pressure with countdowns, \"most popular\" ribbons, pop-up offers or oversized statistics. Otto Bank Rec's live figures are fine, because they are real and show the period they cover.",
+      "Don't rely on stock photos of office life. Blog header images are the usual exception.",
+      "Don't use lifted shadows on things that are neither hovered nor open, beyond the two trial buttons on `/capture/`.",
+      "Don't reach for Tailwind's default greys when a token does the job."
+    ]
+  }
+}
