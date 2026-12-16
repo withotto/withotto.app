@@ -207,8 +207,9 @@ const itemChipOnSoft =
   "inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-white text-primary-strong";
 // Extra emphasis for the two "Start your free trial" CTAs, on top of the
 // standard primary button. Deliberately the only lifted buttons on the site.
+// The shadows are `!` because the button's own `shadow-sm` wins otherwise.
 const heroCta =
-  "shadow-lg shadow-primary/30 hover:-translate-y-0.5 hover:shadow-xl";
+  "shadow-lg! shadow-primary/30 hover:-translate-y-0.5 hover:shadow-xl!";
 ---
 
 <Layout title="Otto Capture: receipt capture for accountants" seo={seo}>
@@ -226,7 +227,7 @@ const heroCta =
         <h1 class="mx-auto max-w-4xl text-4xl font-bold text-primary-strong md:text-6xl">
           Receipt capture that learns how you code each client's suppliers
         </h1>
-        <p class="mx-auto max-w-3xl py-6 text-xl leading-normal text-default">
+        <p class="mx-auto max-w-3xl py-6 text-left text-xl leading-normal text-default md:text-center">
           Otto reads each document and extracts the detail, suggests the coding
           from how you've handled that client before, and leaves you to review
           and publish to your accounting platform.
@@ -346,7 +347,7 @@ const heroCta =
             </div>
           ))}
         </div>
-        <p class="mx-auto mt-6 max-w-2xl text-center text-sm text-default-soft">
+        <p class="mx-auto mt-6 max-w-2xl text-sm text-default-soft">
           On QuickBooks Online, Capture publishes purchases only: bills and
           supplier credits. It publishes sales invoices and sales credit notes
           to Xero and FreeAgent. There's more on{" "}
@@ -801,7 +802,7 @@ const heroCta =
           <h2 class="mt-5 text-3xl font-bold text-primary-strong md:text-5xl">
             Get started
           </h2>
-          <p class="mt-6 text-lg text-default-soft">
+          <p class="mt-6 text-left text-lg text-default-soft">
             Otto Capture is open to UK accounting and bookkeeping practices.
             Create your account, connect your first client's Xero, FreeAgent, or
             QuickBooks Online, and start your free trial. It takes a few
