@@ -84,6 +84,11 @@
       "groupName": "Prettier"
     },
     {
+      "description": "Temporary: 0.8.1 can't sort classes in .astro files with prettier-plugin-astro v1 (fixed upstream in tailwindlabs/prettier-plugin-tailwindcss#473), so package.json pins the preview build with the fix. It sorts below 0.8.1, so without this Renovate would move back to it. Remove this rule once a later release is installed",
+      "matchPackageNames": ["prettier-plugin-tailwindcss"],
+      "allowedVersions": ">0.8.1"
+    },
+    {
       "description": "Group astro-icon and Iconify JSON packages (icon renderer + icon set versions move together)",
       "matchPackageNames": ["astro-icon", "@iconify-json/**"],
       "groupName": "Iconify"

@@ -63,11 +63,11 @@ const fieldClass =
       because most clients cost exactly their tier’s price.
     </p>
 
-    <div class="grid items-start gap-9 md:grid-cols-[minmax(280px,360px)_1fr] max-md:gap-2">
+    <div class="grid items-start gap-9 max-md:gap-2 md:grid-cols-[minmax(280px,360px)_1fr]">
       <div
         role="group"
         aria-label="Your estimate"
-        class="sticky top-0 z-[5] rounded-[14px] border border-muted-strong bg-muted-soft p-5 md:top-5 max-md:-mx-4 max-md:rounded-none max-md:border-x-0 max-md:px-4 max-md:py-3 max-md:shadow-[0_6px_12px_-10px_rgba(0,0,0,0.35)]"
+        class="sticky top-0 z-[5] rounded-[14px] border border-muted-strong bg-muted-soft p-5 max-md:-mx-4 max-md:rounded-none max-md:border-x-0 max-md:px-4 max-md:py-3 max-md:shadow-[0_6px_12px_-10px_rgba(0,0,0,0.35)] md:top-5"
         data-summary>
         <div class="max-md:mb-2">
           <p
@@ -200,7 +200,7 @@ const fieldClass =
                     aria-valuetext={clientsLabel(rows[row])}
                     disabled
                     style={`--pct: ${sliderFill(rows[row], clients)}`}
-                    class="pcalc-range h-8 min-w-0 flex-1 max-md:scroll-mt-[200px] focus-visible:outline-none disabled:cursor-not-allowed"
+                    class="pcalc-range h-8 min-w-0 flex-1 focus-visible:outline-none disabled:cursor-not-allowed max-md:scroll-mt-[200px]"
                     data-row-slider={row}
                   />
                   <input
@@ -212,7 +212,7 @@ const fieldClass =
                     disabled
                     class:list={[
                       fieldClass,
-                      "w-[6ch] max-md:scroll-mt-[200px] text-[17px]",
+                      "w-[6ch] text-[17px] max-md:scroll-mt-[200px]",
                     ]}
                     data-row-field={row}
                   />
