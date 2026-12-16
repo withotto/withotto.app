@@ -36,7 +36,7 @@ const checklist = [
   {
     ask: "If you remove a client, does your bill go down? When?",
     answer:
-      "There's no number of clients to commit to, so there's nothing to reduce.",
+      "Yes, from the first month nothing is published for them. There's no number of clients to commit to, so there's nothing to reduce.",
   },
   {
     ask: "Do unused credits or allowances expire?",
@@ -54,7 +54,9 @@ const checklist = [
   },
 ];
 
-const cell = "px-2 py-4 align-top md:px-5";
+// The outer edges have no padding, so the table's text lines up with the
+// paragraphs around it.
+const cell = "px-2 py-4 align-top first:pl-0 last:pr-0 md:px-5";
 // When a usage figure was measured: below the figure, out of the way of it.
 const measuredNote = "text-base text-default-soft";
 ---
@@ -85,7 +87,8 @@ const measuredNote = "text-base text-default-soft";
     icon="hugeicons:calendar-03">
     <p>
       We run an accounting practice. Across the clients we use Otto Capture for,
-      {quietMonthsUsage.share} had nothing to publish {quietMonthsUsage.period}.
+      a client had nothing to publish in {quietMonthsUsage.share},{" "}
+      {quietMonthsUsage.period}.
     </p>
     <p class={measuredNote}>
       Measured on <CheckedOn date={quietMonthsUsage.measured} />, from our
@@ -108,6 +111,10 @@ const measuredNote = "text-base text-default-soft";
         <strong>Mostly quarterly VAT work:</strong> one person has nothing to
         publish for about 85% of clients in a given month.
       </li>
+      <li>
+        <strong>Only the bigger items:</strong> one person only chases clients
+        for documents for large purchases or fixed assets.
+      </li>
     </ul>
     <p>
       People said VAT returns were the main reason clients sent anything in. A
@@ -123,12 +130,12 @@ const measuredNote = "text-base text-default-soft";
     <div class="space-y-4 pt-8">
       <h3 class={subheading}>The clients you never added</h3>
       <p>
-        A few people said their smallest clients publish their own documents,
-        and the general view was that those clients don't want to pay. If the
-        monthly fee has kept a client out of your receipt capture tool, the sum
-        is different here. A month with up to {monthAllowance} documents
-        published for them costs {monthPrice}, and a month with nothing
-        published costs nothing.
+        A few people said their smallest clients publish their own documents to
+        the accounting software. The general view was that those clients do it
+        themselves because they don't want to pay. If cost is what keeps a
+        client out of your receipt capture tool, the sum is different here. A
+        month with up to {monthAllowance} documents published for them costs{" "}
+        {monthPrice}, and a month with nothing published costs nothing.
       </p>
     </div>
   </CaptureSection>
@@ -163,7 +170,7 @@ const measuredNote = "text-base text-default-soft";
       </thead>
       <tbody>
         {checklist.map((row) => (
-          <tr class="border-b border-muted-strong">
+          <tr class="border-b border-primary-medium">
             <th scope="row" class:list={[cell, "font-semibold text-default"]}>
               {row.ask}
             </th>
@@ -173,9 +180,9 @@ const measuredNote = "text-base text-default-soft";
       </tbody>
     </table>
     <p class="pt-4">
-      The third question matters most. If you've committed to a number of
-      clients, moving some of them won't save you anything until you can reduce
-      it.
+      The question about removing a client matters most. If you've committed to
+      a number of clients, moving some of them won't save you anything until you
+      can reduce it.
     </p>
   </CaptureSection>
 
@@ -183,7 +190,7 @@ const measuredNote = "text-base text-default-soft";
     title="What your quiet clients cost over a year"
     width="default"
     icon="hugeicons:calculator">
-    <p class="max-w-3xl">
+    <p>
       Choose the pattern closest to your quiet clients, and enter what your
       current tool costs. You can use the cost per client, or your total bill if
       that's easier to find.
@@ -259,7 +266,8 @@ const measuredNote = "text-base text-default-soft";
         their own Capture address, through their own submission page, on
         WhatsApp, or from the Otto Capture app for iPhone. An Android version is
         in development. You choose which to offer, and the client doesn't need
-        an account.
+        an account. Each client's email address can be on your practice's own
+        domain rather than ours, so the address stays yours.
       </Step>
       <Step>
         <strong>Review and publish.</strong> Otto reads each document and
@@ -271,6 +279,10 @@ const measuredNote = "text-base text-default-soft";
       clients are in each. And Otto's suggestions draw on what you've published
       for that client through Capture, so for a client who sends little, that
       history takes longer to build.
+    </p>
+    <p>
+      When you're ready to move more clients, it's the same three steps for each
+      one.
     </p>
   </CaptureSection>
 

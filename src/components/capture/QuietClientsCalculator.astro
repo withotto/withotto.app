@@ -32,9 +32,9 @@ const legendClass = "mb-3 text-lg font-semibold text-default";
 const hintClass = "text-sm text-default-soft";
 ---
 
-<quiet-clients-calculator class="mt-10 block text-left text-base">
+<quiet-clients-calculator class="mt-10 mb-0 block text-left text-base">
   <div class="rounded-2xl border border-muted-strong bg-white p-8 max-md:rounded-xl max-md:px-4 max-md:py-5">
-    <div class="grid items-start gap-9 md:grid-cols-[1fr_minmax(260px,320px)]">
+    <div class="grid items-start gap-x-9 gap-y-8 md:grid-cols-[minmax(0,1fr)_260px] lg:grid-cols-[minmax(0,1fr)_320px]">
       <div class="min-w-0 space-y-8">
         <div class="flex flex-wrap items-center gap-3.5">
           <label for="qcalc-clients" class="text-lg font-semibold">
@@ -169,11 +169,15 @@ const hintClass = "text-sm text-default-soft";
                   data-pattern
                 />
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold">{pattern.label}</span>
-                  <span class={hintClass}>{pattern.detail}</span>
-                </span>
-                <span class="text-sm whitespace-nowrap text-default-soft">
-                  {pattern.months} months a year
+                  <span class="flex items-baseline justify-between gap-3">
+                    <span class="font-semibold">{pattern.label}</span>
+                    <span class:list={[hintClass, "whitespace-nowrap"]}>
+                      {pattern.months} months a year
+                    </span>
+                  </span>
+                  <span class:list={[hintClass, "block"]}>
+                    {pattern.detail}
+                  </span>
                 </span>
               </label>
             ))}
@@ -184,7 +188,7 @@ const hintClass = "text-sm text-default-soft";
       <div
         role="group"
         aria-label="A year's cost of your quiet clients"
-        class="rounded-[14px] border border-muted-strong bg-muted-soft p-5 md:sticky md:top-5">
+        class="rounded-[14px] border border-muted-strong bg-muted-soft p-5 md:sticky md:top-5 md:col-start-2 md:row-span-2 md:row-start-1">
         <p
           class="mb-3 inline-block rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold tracking-wide text-default-soft uppercase"
           data-example>
@@ -210,20 +214,21 @@ const hintClass = "text-sm text-default-soft";
           {outcome}
         </p>
       </div>
-    </div>
 
-    <div class="mt-8 max-w-[65ch] space-y-3 text-[14.5px] text-default-soft">
-      <p>
-        This is based on up to {formatCount(result.captureAllowance)} published
-        documents per client in each active month, at{" "}
-        {formatPounds(result.captureMonth)} a month. A month here is a month on
-        your Otto Capture bill. If you publish a quarter's documents across two
-        of them, that's two charges. All figures exclude VAT.
-      </p>
-      <p class="hidden" data-average-note>
-        This uses your average cost per client. Your bill may fall by less than
-        that for each client you move, so check with your current provider.
-      </p>
+      <div class="flex flex-col gap-3 text-sm text-default-soft">
+        <p>
+          This is based on up to {formatCount(result.captureAllowance)}{" "}
+          published documents per client in each active month, at{" "}
+          {formatPounds(result.captureMonth)} a month. A month here is a month
+          on your Otto Capture bill. If you publish a quarter's documents across
+          two of them, that's two charges. All figures exclude VAT.
+        </p>
+        <p class="hidden" data-average-note>
+          This uses your average cost per client. Your bill may fall by less
+          than that for each client you move, so check with your current
+          provider.
+        </p>
+      </div>
     </div>
 
     <p class="sr-only" aria-live="polite" data-live></p>

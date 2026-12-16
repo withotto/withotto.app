@@ -203,8 +203,10 @@ export const mixedLinesUsage = {
   measured: "2026-12-14",
 };
 
-// How often a client of our own practice had nothing to publish in a month,
-// counted from each client's first published month. Shown on
+// How often a client of our own practice had nothing to publish in a calendar
+// month, counted from each client's first published month, leaving out clients
+// that stopped using Capture. Query 5 in content/queries/capture-usage.sql
+// measures it. Shown on
 // /capture/quiet-clients/, with `measured` going through CheckedOn like the
 // figures above.
 export const quietMonthsUsage = {
