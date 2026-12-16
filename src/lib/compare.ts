@@ -75,7 +75,8 @@ export const comparisonRows = [
   {
     key: "missing-receipts",
     label: "Missing receipts",
-    capture: "Included for Xero, QuickBooks Online, and FreeAgent clients",
+    capture:
+      "Included for every client. You upload an export from Xero or QuickBooks Online, or Capture fetches the transactions from FreeAgent.",
   },
   {
     key: "free-trial",
