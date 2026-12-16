@@ -9,12 +9,14 @@ Covers blog posts at `/blog/`. For marketing pages, use `withotto-app-voice-mark
 
 ## Purpose of the blog
 
+Blog posts inform people and build interest. They don't give instructions for setting up or using a feature: those belong in the support docs. The exception is where the step itself shows how simple something is. For example, a post can say that a practice only needs to send its client a link for them to register for WhatsApp or the Otto Capture app.
+
 The blog is for:
 
 - Practical pieces aimed at UK accountants and bookkeepers, usually tied to a workflow problem the products address
 - Audience-aware content on practice efficiency and bookkeeping software
 - Product-adjacent writing that connects real problems to features in Otto Capture or Otto Bank Rec
-- Occasional explanatory pieces on how features work
+- Occasional explanatory pieces on how features work: the idea and the reasoning behind it, not the steps to use it
 - Long-tail SEO content that targets specific queries from the audience
 
 Not for:
