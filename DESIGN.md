@@ -183,7 +183,7 @@ A green family on white, with one warm accent. The names match the published bra
 - **Palest grey** (#f9fafb): a quiet panel inside a white section.
 - **Border grey** (#e5e7eb): card borders and rules.
 
-Mindaro (#d6ed89) is in the brand kit but the site doesn't use it. Warning and danger colours exist as tokens and appear only in the audio player's error messages.
+Mindaro (#d6ed89) is in the brand kit but the site doesn't use it. Warning and danger colours exist as tokens and appear only in error states.
 
 ### Named Rules
 
@@ -201,9 +201,9 @@ Rethink Sans is round and friendly but keeps clear figures, so one family covers
 
 ### Hierarchy
 
-- **Display** (700, 2.25rem on phones to 3.75rem, line-height 1): the H1 on the homepage and product pages. Up to 896px wide.
-- **Display compact** (700, 2.25rem on phones to 3rem, line-height 1.25, -0.025em): the H1 everywhere else, such as the blog, legal pages, FAQs and the brand kit.
-- **Headline** (700, 1.875rem on phones to 3rem, line-height 1): section H2s, centred above their section.
+- **Display** (700, 3.75rem, line-height 1; below 768px, 2.25rem with line-height 2.5rem): the H1 on the homepage and product pages. Up to 896px wide.
+- **Display compact** (700, 3rem, line-height 1.25, -0.025em; below 1024px, 2.25rem with line-height 2.5rem and normal letter spacing): the H1 everywhere else, such as the blog, legal pages, FAQs and the brand kit.
+- **Headline** (700, 3rem, line-height 1; below 768px, 1.875rem with line-height 2.25rem): section H2s, centred above their section.
 - **Title** (600, 1.5rem, line-height 2rem): H3s for steps, features and card groups. Use 1.25rem or 1.125rem inside small cards.
 - **Lead** (400, 1.25rem, line-height 1.5): the one or two sentences under an H1.
 - **Body large** (400, 1.125rem, line-height 1.75rem): prose on product pages, in a 768px column.
@@ -222,7 +222,7 @@ Content sits in a centred container up to 1280px wide with 20px gutters. Inside 
 
 Sections are full-width bands with 64px above and below. Deep green feature bands get 80px, and the homepage's bands get 96px. White and Loafer alternate. Where two white sections meet, a hairline that fades at both ends separates them.
 
-A section opens with a round icon chip, then a centred headline, then left-aligned text. Paragraphs of more than about two lines are left-aligned even under a centred heading. Feature rows put text beside a screenshot and swap sides down the page.
+A section opens with a round icon chip, then a centred headline, then left-aligned text. A paragraph is centred only if it fits in about three lines, so most leads are left-aligned on phones. Large headings wrap into even lines. Feature rows put text beside a screenshot and swap sides down the page.
 
 Most layouts are one column on phones and change at 768px. The navigation collapses below 1024px, and steps gain a second column at 1280px. Card grids use 24px gaps. Space above a heading is larger than the space below it.
 
@@ -291,7 +291,7 @@ Semibold Deep Sea Green with an underline 2px below the text. The underline thic
 
 ### Navigation
 
-The header sits on Loafer with the logo on the left, medium-weight Deep Sea Green links, and a white Otto Capture button on the right. Links underline on hover. Links that leave the site carry a small external-link icon. Below 1024px the links move behind a menu button.
+The header sits on Loafer with the logo on the left, medium-weight Deep Sea Green links, and a white Otto Capture button on the right. Links underline on hover, 4px below the text. Links that leave the site carry a small external-link icon. Below 1024px the links move behind a menu button.
 
 The footer is Deep Sea Green with light white text. The newsletter panel, in Loafer, overlaps its top edge.
 
@@ -334,7 +334,7 @@ The bullets about contrast and focus are firm. Treat the rest as leanings: one e
 - **Do** alternate white and Loafer (#e9f2e1) bands, and save Deep Sea Green bands for one or two points a page most needs to make.
 - **Do** show the product with real screenshots, worked figures and Otto's illustration.
 - **Do** keep reduced-motion users in mind, and keep movement short: 150 to 200ms on hover and change.
-- **Do** left-align anything longer than about two lines.
+- **Do** centre headings and short text, up to about three lines, and left-align anything longer. A lead can be centred on a wide screen and left-aligned on a phone, where it wraps to more lines. Left-align short text too when it leads straight into left-aligned text, such as a list.
 
 ### Don't:
 

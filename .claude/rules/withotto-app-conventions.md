@@ -95,7 +95,8 @@ import shot from "@assets/capture/step-01-capture.png";
 
 - **Brand colours** are defined in `src/styles/global.css` (Tailwind 4 `@theme` block, e.g. `--color-primary`, `--color-terracotta`). Canonical palette and copy-friendly hex values live on the `/brand-kit/` page (`src/pages/brand-kit.astro`). Use semantic Tailwind utilities (`bg-primary`, `text-primary-strong`, `border-primary-accent`, `bg-terracotta-soft`, etc.); do not hardcode hex values in components. Token shape: each colour has `.soft / .DEFAULT / .strong` (some also `.accent / .medium`).
 - **Font:** `font-sans` is `"Rethink Sans Variable"` (loaded via `@fontsource-variable/rethink-sans` in `RootLayout`).
-- **Typography plugin:** Use `prose` / `md:prose-lg` for long-form text. Customise with `prose-li:mt-0` etc.
+- **Which token to use where** is set by `DESIGN.md` at the repo root, along with heading sizes, shadows and corners. After changing it, regenerate `.impeccable/design.json` to match.
+- **Typography plugin:** Its colours are pointed at the site's tokens by `@utility prose` in `src/styles/global.css`. Use `prose` / `md:prose-lg` for long-form text. Customise with `prose-li:mt-0` etc.
 - **Form validation pattern:** Forms add a `validated` class on first submit attempt, then CSS targets `[.validated_&]:invalid:...` to reveal error messages. Preserve this pattern when adding new forms.
 
 ## Buttons
@@ -127,8 +128,6 @@ Both take the same `variant` and `size`, so a `<Link>` and a `<Button>` with mat
 **Cursor:** Tailwind 4's preflight sets `cursor: default` on `<button>`, which would leave a `<button>` CTA behaving differently from a visually identical `<a>` CTA. A base-layer rule in `src/styles/global.css` restores `cursor: pointer` for every enabled `button`, `summary`, and `[role="button"]`. Utilities still override it, so `cursor-zoom-in` (the screenshot trigger) and `disabled:cursor-not-allowed` both work. Do not add `cursor-pointer` to individual buttons.
 
 **Focus rings** are `focus-visible:` throughout, never `focus:`, so a ring appears on keyboard focus but not on mouse click. Match this in any new interactive control.
-
-Dead components not on this system (`pricing-compare.astro`, `clients.astro`, `clients-alt.astro`, `solutions.astro`, `highlights.astro`) are imported nowhere. Migrate them if they are ever brought back into use.
 
 ## Site Checks
 

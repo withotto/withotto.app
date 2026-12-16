@@ -14,6 +14,34 @@
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+
+  /* Large headings wrap into even lines, so none ends on a stray word. */
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+}
+
+/*
+ * Articles and legal pages take their colours from the typography plugin,
+ * whose defaults are Tailwind's greys. Point them at the site's tokens, as
+ * DESIGN.md sets out.
+ */
+@utility prose {
+  --tw-prose-body: var(--color-default);
+  --tw-prose-headings: var(--color-primary-strong);
+  --tw-prose-lead: var(--color-default);
+  --tw-prose-links: var(--color-primary-strong);
+  --tw-prose-bold: var(--color-default);
+  --tw-prose-counters: var(--color-default-soft);
+  --tw-prose-bullets: var(--color-primary-medium);
+  --tw-prose-hr: var(--color-muted-strong);
+  --tw-prose-quotes: var(--color-default);
+  --tw-prose-quote-borders: var(--color-primary-accent);
+  --tw-prose-captions: var(--color-default-soft);
+  --tw-prose-code: var(--color-default);
+  --tw-prose-th-borders: var(--color-primary-medium);
+  --tw-prose-td-borders: var(--color-muted-strong);
 }
 
 @theme {
@@ -23,9 +51,8 @@
     "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
     "Segoe UI Symbol", "Noto Color Emoji";
 
-  --color-default: #2d2d2d;
+  --color-default: #2c3b2a;
   --color-default-soft: #696969;
-  --color-default-strong: #000000;
 
   --color-primary: #02ac8a;
   --color-primary-soft: #e9f2e1;

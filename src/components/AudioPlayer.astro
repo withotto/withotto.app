@@ -36,7 +36,7 @@ const playerId = `audio-player-${Math.random().toString(36).substr(2, 9)}`;
     id={playerId}
     controls
     preload="metadata"
-    class="h-10 w-full rounded-md accent-primary focus:ring-2 focus:ring-primary focus:outline-none"
+    class="h-10 w-full rounded-md accent-primary focus-visible:ring-2 focus-visible:ring-primary-strong focus-visible:ring-offset-2 focus-visible:outline-none"
     aria-label={`Audio version of ${title}`}>
     <source src={audioFile} type="audio/mpeg" />
     <div class="mt-4 rounded-md border border-warning bg-warning-soft p-4">
