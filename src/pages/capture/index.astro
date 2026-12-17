@@ -100,13 +100,15 @@ const differentiators: {
   icon: string;
   image: ImageMetadata | null;
   imageAlt: string;
+  // A link that ends the intent's last sentence.
+  intentLink?: { text: string; href: string };
   emailExample?: EmailAnatomy;
   pageExample?: PageAnatomy;
 }[] = [
   {
     title: "Historical learning",
     intent:
-      "Otto looks at how you've coded that supplier for that specific client before, and suggests the same nominal code and tax rate for you to confirm. The history stays per client, so one client's coding is never mixed with another's, or with how that supplier is coded elsewhere on the system.",
+      "Otto looks at how you've coded that supplier for that specific client before, and suggests the same nominal code and tax rate for you to confirm. The history stays per client, so one client's coding is never mixed with another's, or with how that supplier is coded elsewhere on the system. That history builds with each bill you publish through Capture, and when a supplier is new to the client, Otto works from the document itself.",
     icon: "hugeicons:ai-brain-01",
     image: historicalImg,
     imageAlt:
@@ -153,7 +155,7 @@ const differentiators: {
     },
     pageExample: {
       intro:
-        "Each client also gets a submission page: a link you share with whoever holds their receipts, so they can send documents in from any device without an account. Your practice and client names lead that address too.",
+        "Each client also has a submission page for sending documents in, and your practice and client names lead its address too.",
       segments: [
         {
           value: "top-accountant-limited",
@@ -180,13 +182,17 @@ const differentiators: {
           sep: "",
         },
       ],
-      note: "The code at the end is what makes the link work, so you can replace it at any time to stop an old link being used.",
+      note: "The code at the end is what makes the link work.",
     },
   },
   {
     title: "Transparency and zero data retention",
     intent:
-      "Every model we use runs under a zero-data-retention policy, so your documents are not stored by the provider and are never used to train a model, and we're open about how the rest works.",
+      "Every model we use runs under a zero-data-retention policy, so your documents are not stored by the provider and are never used to train a model, and we're open about",
+    intentLink: {
+      text: "how we process your documents",
+      href: "/privacy-policy/#how-we-process-your-documents",
+    },
     icon: "hugeicons:shield-01",
     image: null,
     imageAlt: "",
@@ -243,7 +249,7 @@ const heroCta =
           </Link>
         </div>
         <p class="mt-6 text-sm font-medium text-default-soft">
-          Works with Xero, FreeAgent, and QuickBooks Online
+          Works with Xero, FreeAgent, and QuickBooks Online (purchases only)
         </p>
       </div>
     </Container>
@@ -411,7 +417,18 @@ const heroCta =
                     {item.title}
                   </h3>
                 </div>
-                <p class="mt-4 text-lg text-default">{item.intent}</p>
+                <p class="mt-4 text-lg text-default">
+                  {item.intent}
+                  {item.intentLink && (
+                    <>
+                      {" "}
+                      <a href={item.intentLink.href} class={inlineLink}>
+                        {item.intentLink.text}
+                      </a>
+                      .
+                    </>
+                  )}
+                </p>
                 {item.emailExample && (
                   <div class="mt-6 rounded-xl border border-muted-strong bg-muted-soft p-5 md:p-6">
                     <AddressAnatomy segments={item.emailExample.segments} />
@@ -464,7 +481,9 @@ const heroCta =
             you, and they rarely want to set up another account. So as well as
             each client's own email address, Otto gives them three more ways to
             send documents straight through to you. None of them needs an
-            account, and you choose which to offer each client.
+            account, and you choose which to offer each client. Each one works
+            from a link you share with that client, which you can replace at any
+            time.
           </p>
         </div>
         <div class="mt-12 grid items-start gap-10 md:grid-cols-2 md:items-center">
@@ -485,9 +504,8 @@ const heroCta =
               <p>
                 You share an invite with whoever needs it, and they connect
                 their own WhatsApp by tapping it. There is no phone number to
-                register in advance. You can see who is connected, remove access
-                when someone leaves, and change the invite if it should no
-                longer be used.
+                register in advance. You can see who is connected, and remove
+                access when someone leaves.
               </p>
               <p>
                 Whoever sends a document can add a short note with it, such as
@@ -516,16 +534,13 @@ const heroCta =
             </div>
             <div class="mt-4 space-y-4 text-lg text-default">
               <p>
-                Every client also gets its own page for sending documents in.
-                You share the link, and anyone holding it can take a photo or
-                choose files they already have and send them straight into that
-                client's review queue, with nothing to download and no account
-                to create.
+                Anyone holding the link to a client's page can take a photo or
+                choose files they already have, and send them straight into that
+                client's review queue. There is nothing to download.
               </p>
               <p>
                 Because the link is all anyone needs, it is worth sharing with
-                the care you would give a key. You can replace it whenever you
-                like, which stops the old one working, or switch the page off
+                the care you would give a key. You can also switch the page off
                 for a client who has no use for it.
               </p>
             </div>
@@ -554,9 +569,8 @@ const heroCta =
                 with the sender's name.
               </p>
               <p>
-                You share a link, and they sign in with it and their name. You
-                can see who is signed in, remove someone when they leave, and
-                change the link if it should no longer be used.
+                They sign in with the link and their name. You can see who is
+                signed in, and remove someone when they leave.
               </p>
               <p>
                 The app shows them whether each document is still with you or
@@ -673,8 +687,12 @@ const heroCta =
             stay in control of what reaches your accounting platform, reviewing
             and adjusting as much as you need. Behind the scenes we measure
             accuracy rigorously against real coding decisions, using documents
-            only from practices that have opted in, rather than asking you to
-            take quality on trust.
+            only from practices that have opted in.
+          </p>
+          <p>
+            To judge the quality for yourself, send in some of your own clients'
+            documents during the free trial, and check what Otto extracts and
+            suggests.
           </p>
         </div>
       </div>
@@ -733,9 +751,9 @@ const heroCta =
           </h2>
         </div>
         <p class="mx-auto mt-8 max-w-3xl text-lg text-default">
-          Otto Capture is priced per client, per month, and you only pay for the
-          documents Otto publishes. There are three tiers, and each client is
-          always placed on the one that costs least.
+          Otto Capture is priced per client, per month. You pay for a client
+          only in months when you publish something for it. There are three
+          tiers, and each client is always placed on the one that costs least.
         </p>
 
         <CapturePricing variant="full">
@@ -783,8 +801,12 @@ const heroCta =
           />
           <p class="text-default">
             Otto Capture is a newer product and we're developing it actively. If
-            something isn't right, or there's a feature you'd like to see, tell
-            us. Support comes direct from the team that builds it.
+            something isn't right, or there's a feature you'd like to see, email{" "}
+            <a href="mailto:support@withotto.app" class={inlineLink}>
+              support@withotto.app
+            </a>{" "}
+            or use the live chat on this page. Support comes direct from the
+            team that builds it.
           </p>
         </div>
       </div>
