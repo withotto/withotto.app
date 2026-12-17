@@ -17,3 +17,4 @@ scripts/checks/fixtures/
 
 # Working files Claude Code skills write; never committed
 .claude/tmp/
+.impeccable/critique/
