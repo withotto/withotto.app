@@ -195,8 +195,8 @@ importers:
         specifier: 5.3.1
         version: 5.3.1
       '@iconify-json/hugeicons':
-        specifier: 1.2.36
-        version: 1.2.36
+        specifier: 1.2.37
+        version: 1.2.37
       '@tailwindcss/typography':
         specifier: 0.5.20
         version: 0.5.20(tailwindcss@4.3.5)
@@ -563,8 +563,8 @@ packages:
   '@fontsource-variable/rethink-sans@5.3.1':
     resolution: {integrity: sha512-LpDiLUYVVZwPa7mz0YJBKTbMPngYUwIAzjSGLZKlWJcyGq6CRff1tBAGmOAgqt3hsk3zR3E7Lg3oW6y3U9PA7g==}
 
-  '@iconify-json/hugeicons@1.2.36':
-    resolution: {integrity: sha512-AN5LVEmU7X/ynnA+HItRZq+YtFLtbjeFezRI3cPwpAuHerzi5WhwaH7ChoXakJqVLL/CvorDWl9rUFJBSG4nEA==}
+  '@iconify-json/hugeicons@1.2.37':
+    resolution: {integrity: sha512-PtvG5JJqiqeHLwzM5A0B8bQ+ODsK15T6BNjNsAWC48vuVcBKD8GsfBydKZhHmeLYCWCaF7gOjy+wGbnPZUwnmA==}
 
   '@iconify/tools@5.0.14':
     resolution: {integrity: sha512-wJ4ZE3/HZh2iBqLwG+8FOMHe7CMJAJqwSXZSpPwMdj1gZM3Z4t2hbQMVw4Vm45oQ985qn0g89PUIcDEdKTheBA==}
@@ -2434,7 +2434,7 @@ snapshots:
 
   '@fontsource-variable/rethink-sans@5.3.1': {}
 
-  '@iconify-json/hugeicons@1.2.36':
+  '@iconify-json/hugeicons@1.2.37':
     dependencies:
       '@iconify/types': 2.0.0
 
