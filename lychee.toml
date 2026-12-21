@@ -10,9 +10,12 @@ root_dir = "dist/"
 #   Cloudflare intermittently answers with 403 for CI runners. A pass says
 #   little anyway: any url= value and near-miss paths reach that page too. Only
 #   these are excluded: lychee gets a real 404 for a wrong company page.
+# - thesbk.co.uk (a homepage testimonial's link) is up but
+#   intermittently answers CI runners with 401 or 403.
 exclude = [
   "ico\\.org\\.uk",
   "unsplash\\.com",
   "pexels\\.com",
   "^https?://(www\\.)?linkedin\\.com/sharing/",
+  "^https?://(www\\.)?thesbk\\.co\\.uk/",
 ]
