@@ -46,5 +46,5 @@
     "prettier-plugin-tailwindcss": "0.0.0-insiders.5b27f94",
     "supabase": "3.6.0"
   },
-  "packageManager": "pnpm@12.29.0"
+  "packageManager": "pnpm@12.30.0"
 }
