@@ -24,8 +24,8 @@ const breadcrumbs = [
   description={description}
   breadcrumbs={breadcrumbs}>
   <CaptureHero title="Publish routine supplier bills without reviewing each one">
-    Choose the suppliers whose bills rarely need changing. Otto checks each new
-    bill and publishes it, or holds it for you if something looks different.
+    Otto checks each new bill from the suppliers you choose, then publishes it,
+    or holds it for you if something looks different.
     <Fragment slot="after-cta">
       <p>
         For some suppliers, you publish every bill without changing anything.
@@ -45,7 +45,8 @@ const breadcrumbs = [
     <p>
       A supplier is ready once you've published three of its bills in a row
       without changing what Otto extracted. All three need the same nominal
-      codes and the same currency.
+      codes and the same currency. Purchase credit notes need three in a row of
+      their own.
     </p>
     <p>
       Otto looks at each client separately, because two clients can code the
@@ -67,8 +68,8 @@ const breadcrumbs = [
       </p>
       <p>
         For each supplier, you can see how many of its last 12 bills would have
-        been published without review, and whether you changed any of them. An
-        admin in your practice decides which suppliers to turn on.
+        been published without review, and how many of those you changed. An
+        admin decides which suppliers to turn on.
       </p>
     </div>
     <Screenshot
@@ -145,6 +146,10 @@ const breadcrumbs = [
       supplier at any time.
     </p>
     <p>
+      Bills Otto publishes count towards a client's monthly documents, the same
+      as ones you publish manually.
+    </p>
+    <p>
       The{" "}
       <a
         href="https://support.withotto.app/capture/guides/auto-publish/"
@@ -164,8 +169,5 @@ const breadcrumbs = [
       bills as normal, and Capture will suggest suppliers as they become ready.
       The trial is free for 30 days, with no limit on clients or documents.
     </p>
-    <Fragment slot="note">
-      Otto Capture is available to UK accounting and bookkeeping practices.
-    </Fragment>
   </CaptureTrialCta>
 </CapturePageLayout>
