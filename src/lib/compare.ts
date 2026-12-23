@@ -64,7 +64,7 @@ export const comparisonRows = [
     key: "coding",
     label: "Nominal code suggestions",
     capture:
-      "Suggested from how you've coded this client's documents from the same supplier. You review each one before it is published, except bills from suppliers you've turned on auto-publish for, once they pass its checks.",
+      "Suggested from how you've coded this client's documents from the same supplier. You review each one before it is published, except bills and credit notes from suppliers you've turned on auto-publish for, once they pass its checks.",
   },
   {
     key: "client-submission",
