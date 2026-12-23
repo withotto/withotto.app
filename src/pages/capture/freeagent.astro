@@ -16,7 +16,7 @@ import clientPagePhoneImg from "@assets/capture/freeagent/client-page-phone.png"
 import { bulletList, inlineLink, subheading } from "@lib/capture-styles";
 
 const description =
-  "Otto reads your clients' receipts and bills, suggests categories from each client's own history, and publishes them to FreeAgent once you've reviewed them.";
+  "Otto reads your clients' receipts and bills, suggests categories from each client's own history, and publishes them to FreeAgent once they're checked.";
 
 const breadcrumbs = [
   { name: "With Otto", path: "/" },
@@ -38,7 +38,11 @@ const breadcrumbs = [
       <p>
         You check each document, then publish it to the client's FreeAgent
         company. Nothing reaches FreeAgent until someone in your practice has
-        reviewed it and clicked <strong>Publish</strong>.
+        reviewed it and clicked <strong>Publish</strong>, unless you turn on{" "}
+        <a href="/capture/auto-publish/" class={inlineLink}>
+          auto-publish
+        </a>{" "}
+        for a supplier whose bills rarely need changing.
       </p>
       <p>
         Otto learns one client at a time. His suggestions draw on the bills

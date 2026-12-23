@@ -55,7 +55,8 @@ const howItWorksSteps: {
   },
   {
     name: "Publish",
-    intent: "Once you're happy, publish straight to your accounting platform.",
+    intent:
+      "Once you're happy, publish straight to your accounting platform. For suppliers whose bills rarely need changing, Otto can publish them without review.",
     image: null,
     imageAlt: "",
   },
@@ -460,6 +461,43 @@ const heroCta =
               </div>
             ),
           )}
+        </div>
+      </div>
+    </Container>
+  </div>
+
+  <!-- Auto-publish -->
+  <div class="bg-primary-strong py-20 text-white">
+    <Container>
+      <div class="mx-auto max-w-3xl">
+        <div class="flex flex-col items-center text-center">
+          <span class={sectionChipDark}>
+            <Icon name="hugeicons:file-validation" class={sectionChipIcon} />
+          </span>
+          <h2 class="mt-5 text-3xl font-bold md:text-5xl">
+            Publish routine bills without reviewing each one
+          </h2>
+        </div>
+        <div class="mt-8 space-y-4 text-lg text-primary-soft">
+          <p>
+            Once you've published three matching bills in a row from a supplier
+            without changing them, Capture can suggest that supplier for
+            auto-publish. Turn it on, and Otto publishes the supplier's bills
+            for that client without waiting for you.
+          </p>
+          <p>
+            He checks each one first, and holds anything unusual for you: a new
+            kind of line, different coding, a total far from the usual, a
+            possible copy. He also looks at whether anyone has corrected the
+            supplier's recent bills in your accounting platform.
+          </p>
+          <p>
+            <a
+              href="/capture/auto-publish/"
+              class="rounded-sm font-semibold text-white underline underline-offset-2 hover:decoration-2 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary-strong focus-visible:outline-none">
+              How auto-publish works
+            </a>
+          </p>
         </div>
       </div>
     </Container>
