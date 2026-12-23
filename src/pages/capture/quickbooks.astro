@@ -39,7 +39,12 @@ const breadcrumbs = [
         Online company as a bill or supplier credit, with the original attached.
         Capture publishes purchases to QuickBooks Online, not sales invoices.
         Nothing reaches QuickBooks until someone in your practice has reviewed
-        it.
+        it. The exception is a bill or supplier credit from a supplier you've
+        turned on{" "}
+        <a href="/capture/auto-publish/" class={inlineLink}>
+          auto-publish
+        </a>{" "}
+        for, once it passes Otto's checks.
       </p>
     </Fragment>
   </CaptureHero>
@@ -123,7 +128,7 @@ const breadcrumbs = [
   </CaptureSection>
 
   <CaptureSection
-    title="What lands in QuickBooks is what you checked"
+    title="VAT and foreign currency"
     tone="soft"
     icon="hugeicons:document-validation">
     <p>A bill in the client's books should match the document it came from.</p>
@@ -134,7 +139,7 @@ const breadcrumbs = [
         document's net, VAT and total. In review, a line whose VAT differs from
         its rate shows the rate's figure beside it, and a bill whose lines don't
         match its total is flagged before you publish. QuickBooks then records
-        the VAT you approved.
+        the VAT shown in Capture.
       </li>
       <li>
         <strong>Foreign currency at the client's own rates.</strong> With

@@ -19,7 +19,7 @@ import syncedDataImg from "@assets/capture/xero/synced-data.png";
 import { bulletList, inlineLink, subheading } from "@lib/capture-styles";
 
 const description =
-  "Otto reads your clients' receipts and bills, suggests account codes from each client's own history, and publishes them to Xero for you to review first.";
+  "Otto reads your clients' receipts and bills, suggests account codes from each client's own history, and publishes them to Xero once they're checked.";
 
 const breadcrumbs = [
   { name: "With Otto", path: "/" },
@@ -41,7 +41,12 @@ const breadcrumbs = [
         You check each document, then publish it to the client's Xero
         organisation with the line items and the original attached. Nothing
         reaches Xero until someone in your practice has reviewed it and clicked{" "}
-        <strong>Publish</strong>.
+        <strong>Publish</strong>. The exception is a bill or credit note from a
+        supplier you've turned on{" "}
+        <a href="/capture/auto-publish/" class={inlineLink}>
+          auto-publish
+        </a>{" "}
+        for, once it passes Otto's checks.
       </p>
       <p>
         Otto learns one client at a time. His suggestions draw on the bills
@@ -117,7 +122,8 @@ const breadcrumbs = [
         You choose the state each client's bills and sales invoices arrive in:{" "}
         <strong>Draft</strong>, <strong>Awaiting approval</strong>, or{" "}
         <strong>Awaiting payment</strong>, and you can change it for a single
-        document during review.
+        document during review. Each supplier you turn on auto-publish for has
+        its own state too.
       </p>
     </div>
 

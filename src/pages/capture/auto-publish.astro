@@ -1,0 +1,173 @@
+---
+import CapturePageLayout from "@layouts/CapturePageLayout.astro";
+import CaptureHero from "@components/capture/CaptureHero.astro";
+import CaptureSection from "@components/capture/CaptureSection.astro";
+import CaptureTrialCta from "@components/capture/CaptureTrialCta.astro";
+import Screenshot from "@components/Screenshot.astro";
+import suggestedImg from "@assets/capture/auto-publish/suggested.png";
+import heldForReviewImg from "@assets/capture/auto-publish/held-for-review.png";
+import recordImg from "@assets/capture/auto-publish/record.png";
+import { bulletList, inlineLink } from "@lib/capture-styles";
+
+const description =
+  "Otto can publish routine supplier bills without you reviewing each one. He checks every bill first, and holds any that look different from usual for you.";
+
+const breadcrumbs = [
+  { name: "With Otto", path: "/" },
+  { name: "Otto Capture", path: "/capture/" },
+  { name: "Auto-publish", path: "/capture/auto-publish/" },
+];
+---
+
+<CapturePageLayout
+  title="Auto-publish routine supplier bills"
+  description={description}
+  breadcrumbs={breadcrumbs}>
+  <CaptureHero title="Publish routine supplier bills without reviewing each one">
+    Otto checks each new bill from the suppliers you choose, then publishes it,
+    or holds it for you if something looks different.
+    <Fragment slot="after-cta">
+      <p>
+        For some suppliers, you publish every bill without changing anything.
+        Auto-publish saves you opening them.
+      </p>
+      <p>
+        You turn it on for one supplier at a time, and review everything else as
+        you do now. It covers bills and purchase credit notes, on Xero,
+        FreeAgent, and QuickBooks Online.
+      </p>
+    </Fragment>
+  </CaptureHero>
+
+  <CaptureSection
+    title="When a supplier is ready"
+    icon="hugeicons:work-history">
+    <p>
+      A supplier is ready once you've published three of its bills in a row
+      without changing what Otto extracted. All three need the same nominal
+      codes and the same currency. Purchase credit notes need three in a row of
+      their own.
+    </p>
+    <p>
+      Otto looks at each client separately, because two clients can code the
+      same supplier differently. He only counts what you've published through
+      Capture, so a new client has no suppliers ready at first.
+    </p>
+  </CaptureSection>
+
+  <CaptureSection
+    title="Suggestions for each client"
+    tone="soft"
+    width="default"
+    icon="hugeicons:user-search-01">
+    <div class="mx-auto max-w-3xl space-y-4">
+      <p>
+        Capture shows you which suppliers are ready, so you don't have to work
+        it out. The ones that would have saved you the most reviewing come
+        first.
+      </p>
+      <p>
+        For each supplier, you can see how many of its last 12 bills would have
+        been published without review, and how many of those you changed. An
+        admin decides which suppliers to turn on.
+      </p>
+    </div>
+    <Screenshot
+      src={suggestedImg}
+      alt="Three suggested suppliers for a garden centre, each with how many of its recent bills would have been published without review and how many of those were changed"
+    />
+  </CaptureSection>
+
+  <CaptureSection title="What Otto checks" icon="hugeicons:file-validation">
+    <p>
+      Otto compares each new bill with the supplier's earlier ones. He holds it
+      for you to review if:
+    </p>
+    <ul class={bulletList}>
+      <li>it has a line the supplier hasn't billed for before</li>
+      <li>
+        a line has a different nominal code or VAT rate from the last one like
+        it
+      </li>
+      <li>
+        the total is far higher or lower than usual, or in a different currency
+      </li>
+      <li>
+        a bill with the same number is already in Capture or your accounting
+        platform
+      </li>
+      <li>the invoice number, due date, or total is missing</li>
+      <li>you changed the supplier's last bill during review</li>
+    </ul>
+    <p>
+      Held bills go to your review queue, and the review screen shows the
+      reason.
+    </p>
+    <Screenshot
+      src={heldForReviewImg}
+      alt="A compost supplier's bill held for review, because its total of £3,584.40 is far above the supplier's recent bills, which ranged from £337.20 to £632.40"
+    />
+  </CaptureSection>
+
+  <CaptureSection
+    title="Corrections in your accounting platform"
+    tone="soft"
+    icon="hugeicons:arrow-reload-horizontal">
+    <p>
+      Sometimes you'll correct a bill after it's been published. Otto takes
+      those corrections into account too.
+    </p>
+    <p>
+      Before he publishes a bill without review, he checks whether the
+      supplier's recent bills have been changed in your accounting platform
+      since Capture published them. If one has, he holds new bills from that
+      supplier until you've reviewed one and published it without changes.
+    </p>
+    <p>
+      If the corrections keep happening, he holds all of the supplier's bills
+      until three in a row need no changes, or an admin resumes auto-publish.
+    </p>
+    <p>
+      Capture notifies your admins when it finds a correction. You can also see
+      what was changed on each of a supplier's bills, both in review and
+      afterwards.
+    </p>
+    <Screenshot
+      src={recordImg}
+      alt="A mower repair supplier's record, where the account code on the latest bill was changed in Xero, so auto-publish is waiting until a bill is reviewed without changes"
+      class="mx-auto max-w-2xl"
+    />
+  </CaptureSection>
+
+  <CaptureSection title="See what Otto published" icon="hugeicons:view">
+    <p>
+      Each client has a list of the bills Otto published without review and the
+      bills he held, with the reasons. You can turn auto-publish off for a
+      supplier at any time.
+    </p>
+    <p>
+      Bills Otto publishes count towards a client's monthly documents, the same
+      as ones you publish manually.
+    </p>
+    <p>
+      The{" "}
+      <a
+        href="https://support.withotto.app/capture/guides/auto-publish/"
+        class={inlineLink}>
+        guide to auto-publish
+      </a>{" "}
+      covers setting it up.
+    </p>
+  </CaptureSection>
+
+  <CaptureTrialCta
+    title="Try it with a busy client"
+    secondaryHref="/capture/"
+    secondaryLabel="How Otto Capture works, and full pricing">
+    <p>
+      Start with a client whose suppliers bill them often. Review the first few
+      bills as normal, and Capture will suggest suppliers as they become ready.
+      The trial is free for 30 days, with no limit on clients or documents.
+    </p>
+  </CaptureTrialCta>
+</CapturePageLayout>
