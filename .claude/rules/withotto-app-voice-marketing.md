@@ -13,7 +13,7 @@ Landing pages, product pages, the pricing page, the FAQ page, and any other page
 
 Otto does the work in marketing prose: "Otto reads each receipt", "Otto reconciles transactions", "Otto suggests nominal codes". Otto Capture and Otto Bank Rec are the products; Otto is the persona who does things inside them.
 
-For Otto Capture specifically: avoid "our AI", "the AI", "Otto's AI" in running prose. Don't split the persona. Otto reads, extracts, classifies, matches, and suggests. If the underlying technology genuinely needs naming, describe it as "a third-party LLM" rather than naming the provider in marketing prose. Naming the specific provider belongs on transparency pages, not landing pages.
+For Otto Capture specifically: avoid "our AI", "the AI", "Otto's AI" in running prose. Don't split the persona. Otto reads, extracts, classifies, matches, and suggests. If the underlying technology genuinely needs naming, describe it as "a third-party LLM". Never name the AI provider or the model on any page. That includes security pages, which can name the other companies that host Otto Capture or handle its documents.
 
 For Otto Bank Rec specifically: the software uses machine learning and you can name that in feature labels and descriptions ("SmartMatch uses machine learning"). You can describe Otto Bank Rec as a machine-learning product when the mechanism is the point of the sentence.
 
