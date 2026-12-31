@@ -2,7 +2,8 @@
 // The pricing scenarios as one table: a column for each scenario in
 // `pricingScenarios`, and a row each for Capture's exact monthly total (from
 // `clientCost()`) and the competitor's cheapest price with no commitment and
-// its cheapest with one. Prices alone sit in the cells, so a row reads
+// its cheapest with one, with its current offer for new customers, if it has
+// one, between them. Prices alone sit in the cells, so a row reads
 // straight across. Each competitor row states its plan and billing basis once,
 // under its label, with numbered references (`SourceRef`) to the sources its
 // prices come from, and the client mix behind each column is listed after
@@ -12,7 +13,15 @@
 // and with line items. It is plain CSS (`group-has-[…:checked]`), so it works
 // without JavaScript, and both sets of prices, bases and sources stay in the
 // page for the claim-age check. Capture's totals don't change, since it
-// extracts line items as standard.
+// extracts line items from every document.
+//
+// A competitor whose add-on pays for line item extraction in credits
+// (`lineItemAddOn`) gets further rows in the "with" view: its plan prices
+// plus the least the add-on costs, worked out here from its published rates.
+//
+// An offer adds a second table, the cost over the first year, because a price
+// that rises part-way through a commitment isn't comparable month by month.
+// Both go once the offer's last day has passed.
 //
 // The table has fixed columns and short cells, so a phone shows all three
 // scenarios with no sideways scroll. The surrounding section belongs to the
@@ -27,8 +36,12 @@ import {
   claimStatus,
   collectSources,
   dataFilePath,
+  firstYearTotal,
+  formatCheckedDate,
+  lineItemAddOnTotal,
   mixLabel,
   mixedLinesUsage,
+  offerIsOpen,
   pricingScenarios,
   receivedNote,
   receivedUsage,
@@ -41,7 +54,8 @@ interface Props {
 }
 
 const { competitor } = Astro.props;
-const { name, scenarios, receivedBasis } = competitor.data;
+const { name, scenarios, receivedBasis, facts, lineItemAddOn } =
+  competitor.data;
 
 const known = new Set<string>(pricingScenarios.map((scenario) => scenario.key));
 const unknown = Object.keys(scenarios).filter((key) => !known.has(key));
@@ -87,18 +101,83 @@ function optionRow(option: PriceOptionKey) {
   };
 }
 
+const today = new Date().toISOString().slice(0, 10);
+const offers = columns.flatMap(({ prices }) => {
+  const offer = prices.introductory?.offer;
+  return offer && offerIsOpen(offer, today) ? [offer] : [];
+});
+// The offer is shown only when it covers every scenario on the same terms.
+const offer =
+  offers.length === columns.length &&
+  new Set(offers.map(({ months, ends }) => `${months} ${ends}`)).size === 1
+    ? offers[0]
+    : null;
+
 const rows = [
   {
     label: `${name}, no commitment`,
+    note: null,
     without: optionRow("monthly"),
     with: optionRow("monthly-with-line-items"),
   },
+  ...(offer
+    ? [
+        {
+          label: `${name}, offer for first ${offer.months} months`,
+          note: `New customers signing by ${formatCheckedDate(offer.ends)}`,
+          without: optionRow("introductory"),
+          with: optionRow("introductory-with-line-items"),
+        },
+      ]
+    : []),
   {
     label: `${name}, with a commitment`,
+    note: null,
     without: optionRow("committed"),
     with: optionRow("committed-with-line-items"),
   },
 ];
+
+// The plan prices without line item extraction, plus the add-on that pays for
+// it, from the day the add-on's prices start.
+const addOnRows = lineItemAddOn
+  ? (
+      [
+        ["monthly", "no commitment"],
+        ...(offer
+          ? [["introductory", `offer for first ${offer.months} months`]]
+          : []),
+        ["committed", "with a commitment"],
+      ] as [PriceOptionKey, string][]
+    ).map(([option, label]) => ({
+      label: `${name} from ${formatCheckedDate(lineItemAddOn.starts)}, ${label}`,
+      sources: collectSources([
+        ...optionRow(option).prices.filter(
+          (price): price is CompetitorScenarioPrice => price !== undefined,
+        ),
+        ...lineItemAddOn.facts.map((key) => facts[key]),
+      ]).sources,
+      totals: columns.map(({ scenario, prices }) =>
+        claimStatus(prices[option]) === "stated"
+          ? (prices[option]?.value as number) +
+            lineItemAddOnTotal(scenario, lineItemAddOn)
+          : null,
+      ),
+    }))
+  : [];
+
+// Each scenario over the first year: Capture's monthly total twelve times,
+// and the offer's months followed by the standard committed price.
+const firstYear = offer
+  ? columns.map(({ capture, prices }) => ({
+      capture: (Math.round(capture * 100) * 12) / 100,
+      competitor: firstYearTotal(
+        prices.introductory?.value as number,
+        prices.committed?.value as number,
+        offer.months,
+      ),
+    }))
+  : null;
 
 // Every price shows its pence, so the decimal points line up down each
 // right-aligned column: "£441.00" under "£217.80", not "£441".
@@ -113,6 +192,9 @@ const pounds = (amount: number) => poundsAndPence.format(amount);
 const withId = "compare-line-items-with";
 const cell = "px-2 py-3 align-top md:px-4";
 const priceCell = `${cell} text-right tabular-nums`;
+// A year's total is longer than a month's, so it sits tighter on a phone.
+const yearCell =
+  "px-1 py-3 align-top text-right text-sm tabular-nums md:px-4 md:text-base";
 const radio =
   "size-4 accent-primary-strong focus-visible:ring-2 focus-visible:ring-primary-strong focus-visible:ring-offset-2 focus-visible:outline-none";
 // Shown when "with line items" is chosen, and the reverse. Written out in
@@ -127,6 +209,9 @@ const whenWithInline =
   "hidden group-has-[#compare-line-items-with:checked]/prices:inline";
 const whenWithoutInline =
   "group-has-[#compare-line-items-with:checked]/prices:hidden";
+// The same for a table row, which keeps its table-row display when shown.
+const whenWithRow =
+  "hidden group-has-[#compare-line-items-with:checked]/prices:table-row";
 // The same for a table cell, which keeps its table-cell display when shown.
 const whenWithCell =
   "hidden group-has-[#compare-line-items-with:checked]/prices:table-cell";
@@ -148,7 +233,7 @@ const whenWithoutCell =
           checked
           class={radio}
         />
-        Without line items
+        Without line item extraction
       </label>
       <label class="flex items-center gap-2">
         <input
@@ -158,7 +243,7 @@ const whenWithoutCell =
           id={withId}
           class={radio}
         />
-        With line items
+        With line item extraction
       </label>
     </div>
     <p class="mt-3 text-sm text-default-soft">
@@ -228,6 +313,11 @@ const whenWithoutCell =
                 </span>
               ) : null;
             })}
+            {row.note && (
+              <span class="mt-1 block text-sm font-normal hyphens-none text-default-soft">
+                {row.note}
+              </span>
+            )}
           </th>
           {(["without", "with"] as const).map((variant) => {
             const shown = variant === "with" ? whenWithCell : whenWithoutCell;
@@ -275,12 +365,88 @@ const whenWithoutCell =
           })}
         </tr>
       ))}
+      {addOnRows.map((row) => (
+        <tr class:list={["border-t border-muted-strong", whenWithRow]}>
+          <th scope="row" class:list={[cell, "font-semibold"]}>
+            {row.label}
+            {row.sources.map((source) => (
+              <SourceRef
+                competitor={competitor}
+                source={{ sourceUrl: source.url, sourceName: source.name }}
+              />
+            ))}
+            <span class="mt-1 block text-sm font-normal hyphens-none text-default-soft">
+              {`Our calculation, with ${lineItemAddOn?.name}`}
+            </span>
+          </th>
+          {row.totals.map((total) => (
+            <td class:list={[priceCell, "font-semibold"]}>
+              {total === null ? "Not stated" : pounds(total)}
+            </td>
+          ))}
+        </tr>
+      ))}
     </tbody>
   </table>
 
+  {lineItemAddOn && (
+    <p class:list={["mt-6 text-base text-default-soft", whenWith]}>
+      {`We worked out the rows from ${formatCheckedDate(lineItemAddOn.starts)} from ${name}'s published prices: the plan, plus the smallest ${lineItemAddOn.name} licence that covers each client's documents, at ${lineItemAddOn.creditsPerDocument} credits a document. ${name}'s included documents cover as many of the smaller clients as they can, so those need no licence. Any credits used for suggestions would add to this.`}
+    </p>
+  )}
   <p class="mt-6 text-base text-default-soft">
-    {`Every price excludes VAT and is for one month. Otto Capture's totals come from its pricing tiers, and include line items, which it extracts as standard. ${name}'s are the cheapest its own published pricing gives for the same clients, with no commitment and with one, on the plan and billing basis shown.`}
+    {`Every price excludes VAT and is for one month. Otto Capture's totals come from its pricing tiers, and include line item extraction on every document. ${name}'s are the cheapest its own published pricing gives for the same clients on a plan that does the same work, with no commitment and with one, on the plan and billing basis shown.${offer ? ` The offer row is the discounted price for the first ${offer.months} months of the commitment.` : ""}`}
   </p>
+  {firstYear && offer && (
+    <div class="mt-10">
+      <table class="w-full table-fixed border-collapse rounded-xl bg-white text-left text-base shadow-sm max-md:hyphens-auto">
+        <caption class="pb-3 text-left font-semibold text-default">
+          {`Cost over the first year, with ${name}'s offer and without its line item extraction`}
+        </caption>
+        <colgroup>
+          <col class="w-[34%] md:w-[40%]" />
+          <col />
+          <col />
+          <col />
+        </colgroup>
+        <thead>
+          <tr class="border-b-2 border-primary-strong">
+            <td class={cell}></td>
+            {columns.map(({ scenario }) => (
+              <th
+                scope="col"
+                class:list={[yearCell, "font-semibold text-primary-strong"]}>
+                {scenario.label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-muted-strong">
+            <th scope="row" class:list={[cell, "font-semibold"]}>
+              Otto Capture
+            </th>
+            {firstYear.map(({ capture }) => (
+              <td class:list={[yearCell, "font-semibold"]}>
+                {pounds(capture)}
+              </td>
+            ))}
+          </tr>
+          <tr>
+            <th scope="row" class:list={[cell, "font-semibold"]}>
+              {name}
+            </th>
+            {firstYear.map(({ competitor: total }) => (
+              <td class:list={[yearCell, "font-semibold"]}>{pounds(total)}</td>
+            ))}
+          </tr>
+        </tbody>
+      </table>
+      <p class="mt-4 text-base text-default-soft">
+        {`We worked these out from the monthly prices above: ${name}'s is ${offer.months} months at the offer price and ${12 - offer.months} at the standard price with a commitment, and Otto Capture's is the same documents every month. Otto Capture's include line item extraction. ${name}'s don't include add-ons, or line item extraction beyond its allowance.`}
+      </p>
+    </div>
+  )}
   {receivedBasis && (
     <p class="mt-4 text-base text-default-soft">
       {`${receivedNote(name, receivedBasis)} Measured on `}

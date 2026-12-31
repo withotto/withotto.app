@@ -35,7 +35,7 @@ export const comparisonRows = [
     key: "published-documents",
     label: "Documents it publishes",
     capture:
-      "Bills, purchase credit notes, sales invoices, and sales credit notes, on all three platforms. The original file is attached, except to sales documents on FreeAgent.",
+      "Bills, purchase credit notes, sales invoices, and sales credit notes, on all three platforms. The original file is attached wherever the platform allows it.",
   },
   {
     key: "pricing",
@@ -50,26 +50,27 @@ export const comparisonRows = [
   },
   {
     key: "line-items",
-    label: "Line items",
-    capture: "Extracted as standard",
+    label: "Line item extraction",
+    capture:
+      "Otto extracts line items from every document, at no extra cost. On long receipts and wholesale invoices, he groups items that share a nominal code and tax rate.",
   },
   {
     key: "duplicates",
     label: "Duplicate documents",
     capture:
-      "Sets aside an identical file sent twice. In review, points out another document with the same contact, type, and number. Before publishing a bill or purchase credit note, also checks the accounting platform for one with the same contact and number. A duplicate you discard isn't charged.",
+      "Otto flags a file that's been sent twice, and any document with the same contact, type, and number as another. Before you publish a bill or purchase credit note, he checks the accounting platform for a copy. You aren't charged for duplicates you discard.",
   },
   {
     key: "coding",
     label: "Nominal code suggestions",
     capture:
-      "Suggested from how you've coded this client's documents from the same supplier. You review each one before it is published, unless auto-publish is on for the supplier.",
+      "Suggested from how you've coded the client's documents from the same supplier. You review each one before it is published, unless auto-publish is on for the supplier.",
   },
   {
     key: "auto-publish",
     label: "Publishing without a review",
     capture:
-      "For bills and purchase credit notes, from suppliers you turn on for each client. A supplier is ready after three documents in a row that you published without changes. Each new one is checked against the supplier's earlier ones, and held for review if something looks unusual, such as different coding or total.",
+      "You choose the suppliers for each client. A supplier is eligible once you've published three of its bills in a row yourself, without changes. That shows Otto what's normal for the supplier, so he can hold anything unusual for you to review. It covers bills and purchase credit notes.",
   },
   {
     key: "client-submission",
@@ -81,12 +82,13 @@ export const comparisonRows = [
     key: "missing-receipts",
     label: "Missing receipts",
     capture:
-      "Included for every client. You upload an export from Xero or QuickBooks Online, or Capture fetches the transactions from FreeAgent.",
+      "Included for every client. Clients answer from a link, with no app or account.",
   },
   {
     key: "free-trial",
     label: "Free trial",
-    capture: "30 days",
+    capture:
+      "30 days. You add a card when you register, and nothing is charged during the trial.",
   },
 ] as const satisfies readonly ComparisonRow[];
 
@@ -189,15 +191,88 @@ export function captureTotal(
 
 // The prices a competitor's data file can give for one scenario: the cheapest
 // with no commitment, and the cheapest that needs one (an annual plan, or
-// credits bought in advance), each without and with line items.
+// credits bought in advance), each without and with line items. A competitor
+// with a time-limited offer on the committed price also gives the offer's
+// price, as `introductory`.
 export const priceOptionKeys = [
   "monthly",
   "monthly-with-line-items",
+  "introductory",
+  "introductory-with-line-items",
   "committed",
   "committed-with-line-items",
 ] as const;
 
 export type PriceOptionKey = (typeof priceOptionKeys)[number];
+
+// A competitor's add-on that pays for line item extraction in credits, from a
+// date it has published: each client's licence covers a number of credits a
+// month, and each document uses some.
+export interface LineItemAddOn {
+  creditsPerDocument: number;
+  // Licence sizes, smallest first, in credits and pounds a month.
+  licences: readonly { credits: number; price: number }[];
+  // What each further block of credits costs above the largest licence.
+  extra: { credits: number; price: number };
+  // Documents the plan includes for each client seat, shared by every client,
+  // that need no licence.
+  includedPerSeat: number;
+}
+
+// The cheapest licence for one client's documents, in pounds a month.
+export function licenceCost(documents: number, addOn: LineItemAddOn): number {
+  const credits = documents * addOn.creditsPerDocument;
+  if (credits === 0) return 0;
+  const licence = addOn.licences.find((size) => size.credits >= credits);
+  if (licence) return licence.price;
+  const largest = addOn.licences[addOn.licences.length - 1];
+  const blocks = Math.ceil((credits - largest.credits) / addOn.extra.credits);
+  return largest.price + blocks * addOn.extra.price;
+}
+
+// The least a scenario's clients cost with the add-on, in pounds a month: a
+// licence for each client with documents, except those whose documents the
+// shared allowance covers in full. `saved[n]` is the most that n included
+// documents can save, built up a client at a time.
+export function lineItemAddOnTotal(
+  scenario: { groups: readonly ClientGroup[] },
+  addOn: LineItemAddOn,
+): number {
+  const clients = scenario.groups.flatMap((group) =>
+    Array.from({ length: group.clients }, () => group.documents),
+  );
+  const allowance = clients.length * addOn.includedPerSeat;
+  const saved = new Array<number>(allowance + 1).fill(0);
+  let total = 0;
+  for (const documents of clients) {
+    const cost = licenceCost(documents, addOn);
+    total += cost;
+    for (let left = allowance; left >= documents; left--) {
+      saved[left] = Math.max(saved[left], saved[left - documents] + cost);
+    }
+  }
+  return total - saved[allowance];
+}
+
+// Whether an offer can still be taken up on a day: through its last day, both
+// as YYYY-MM-DD. A page built after that leaves the offer out.
+export function offerIsOpen(offer: { ends: string }, today: string): boolean {
+  return today <= offer.ends;
+}
+
+// What a scenario costs over a first year that starts on an offer: the
+// offer's price for its months, then the standard committed price for the
+// rest. In pounds, summed in whole pence.
+export function firstYearTotal(
+  introductory: number,
+  committed: number,
+  months: number,
+): number {
+  const pence =
+    Math.round(introductory * 100) * months +
+    Math.round(committed * 100) * (12 - months);
+  return pence / 100;
+}
 
 // How often a document's lines need different nominal codes or tax rates,
 // measured across documents published through Capture. Shown beside the
@@ -308,6 +383,14 @@ const scenarioPriceSchema = z
     inputs: z.record(z.string(), z.union([z.string(), z.number()])).optional(),
     volumes: z.string().trim().min(1).optional(),
     receivedPerHundred: z.number().int().positive().optional(),
+    // Only for an introductory price: how many months it lasts, and the last
+    // day a new customer can sign up for it.
+    offer: z
+      .strictObject({
+        months: z.number().int().min(1).max(11),
+        ends: checkedDate,
+      })
+      .optional(),
     ...sourced,
   })
   .superRefine((price, ctx) => {
@@ -344,8 +427,31 @@ export const competitorSchema = z
     facts: z
       .record(z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/), claimSchema)
       .default({}),
-    // Up to four prices per scenario: with no commitment and with one, each
-    // without and with line items.
+    // An add-on that pays for line item extraction in credits (LineItemAddOn),
+    // the day its prices start, and the facts above that its figures rest on.
+    lineItemAddOn: z
+      .strictObject({
+        name: z.string().trim().min(1),
+        starts: checkedDate,
+        creditsPerDocument: z.number().int().positive(),
+        licences: z
+          .array(
+            z.strictObject({
+              credits: z.number().int().positive(),
+              price: z.number().positive().multipleOf(0.01),
+            }),
+          )
+          .min(1),
+        extra: z.strictObject({
+          credits: z.number().int().positive(),
+          price: z.number().positive().multipleOf(0.01),
+        }),
+        includedPerSeat: z.number().int().nonnegative(),
+        facts: z.array(z.string()).min(1),
+      })
+      .optional(),
+    // Up to six prices per scenario: with no commitment, with one, and on a
+    // time-limited offer, each without and with line items.
     scenarios: z.partialRecord(
       z.enum(scenarioKeys),
       z.partialRecord(z.enum(priceOptionKeys), scenarioPriceSchema),
@@ -359,6 +465,29 @@ export const competitorSchema = z
           code: "custom",
           path: ["facts", key],
           message: `"${key}" is already a claim; give the fact another key`,
+        });
+      }
+    }
+
+    // The add-on's figures carry no source of their own, so the facts they
+    // rest on must be in the file, and the sizes must run smallest first.
+    const addOn = competitor.lineItemAddOn;
+    if (addOn) {
+      for (const key of addOn.facts) {
+        if (!(key in competitor.facts)) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["lineItemAddOn", "facts"],
+            message: `"${key}" is not one of this file's facts`,
+          });
+        }
+      }
+      const sizes = addOn.licences.map((licence) => licence.credits);
+      if (sizes.some((size, index) => index > 0 && size <= sizes[index - 1])) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["lineItemAddOn", "licences"],
+          message: "list the licence sizes smallest first",
         });
       }
     }
@@ -388,6 +517,39 @@ export const competitorSchema = z
       for (const [option, price] of Object.entries(prices)) {
         if (!price) continue;
         const path = ["scenarios", scenario.key, option];
+        // An offer's months and end date are what the page needs to state it
+        // fairly, and its first-year cost needs the price that follows it.
+        const isOffer =
+          option === "introductory" ||
+          option === "introductory-with-line-items";
+        if (!isOffer && price.offer !== undefined) {
+          ctx.addIssue({
+            code: "custom",
+            path: [...path, "offer"],
+            message: "offer is only for an introductory price",
+          });
+        }
+        if (isOffer && price.value !== NOT_PUBLISHED) {
+          if (price.offer === undefined) {
+            ctx.addIssue({
+              code: "custom",
+              path: [...path, "offer"],
+              message: "offer is required when value is an introductory price",
+            });
+          }
+          const after =
+            option === "introductory"
+              ? prices.committed
+              : prices["committed-with-line-items"];
+          if (claimStatus(after) !== "stated") {
+            ctx.addIssue({
+              code: "custom",
+              path,
+              message:
+                "an introductory price needs the committed price that follows it",
+            });
+          }
+        }
         if (
           expectedReceived === undefined &&
           price.receivedPerHundred !== undefined

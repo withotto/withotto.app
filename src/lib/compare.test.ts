@@ -12,7 +12,11 @@ import {
   competitorFacts,
   dataFilePath,
   dataFileUrl,
+  firstYearTotal,
+  licenceCost,
+  lineItemAddOnTotal,
   mixLabel,
+  offerIsOpen,
   pricingScenarios,
   receivedNote,
   volumesLabel,
@@ -295,6 +299,44 @@ describe("competitorSchema", () => {
     assert.deepEqual(issues(data), []);
   });
 
+  it("takes an offer only on an introductory price, with the price that follows it", () => {
+    const price = {
+      value: 60,
+      plan: "Practice",
+      billing: "Annual",
+      inputs: { documents: 258 },
+      volumes: "1x0, 5x10, 3x30, 1x70",
+      receivedPerHundred: 123,
+      quote: "£60 a month",
+      ...source,
+    };
+    const offer = { months: 6, ends: "2027-03-04" };
+    const withPrices = (prices: object) => {
+      const data = valid();
+      Object.assign(data.scenarios["clients-10"], prices);
+      return issues(data);
+    };
+    assert.deepEqual(
+      withPrices({ introductory: { ...price, offer }, committed: price }),
+      [],
+    );
+    assert.ok(
+      withPrices({ introductory: price, committed: price }).some((m) =>
+        m.includes("offer is required"),
+      ),
+    );
+    assert.ok(
+      withPrices({ introductory: { ...price, offer } }).some((m) =>
+        m.includes("committed price that follows it"),
+      ),
+    );
+    assert.ok(
+      withPrices({ committed: { ...price, offer } }).some((m) =>
+        m.includes("only for an introductory price"),
+      ),
+    );
+  });
+
   it("rejects a price with no inputs recorded", () => {
     const data = valid();
     data.scenarios["clients-10"].monthly.inputs = {} as { documents: number };
@@ -412,5 +454,55 @@ describe("dataFilePath and dataFileUrl", () => {
       dataFileUrl(read),
       "https://github.com/withotto/withotto.app/blob/main/src/content/competitors/example.yaml",
     );
+  });
+});
+
+describe("a time-limited offer", () => {
+  it("is open through its last day and closed after it", () => {
+    const offer = { ends: "2027-03-04" };
+    assert.equal(offerIsOpen(offer, "2027-03-04"), true);
+    assert.equal(offerIsOpen(offer, "2027-03-05"), false);
+  });
+
+  it("costs its own months at the offer price and the rest at the standard one", () => {
+    assert.equal(firstYearTotal(82.5, 165, 6), 1485);
+    assert.equal(firstYearTotal(138.75, 277.5, 6), 2497.5);
+  });
+});
+
+describe("an add-on that pays for line item extraction in credits", () => {
+  const addOn = {
+    creditsPerDocument: 300,
+    licences: [
+      { credits: 10000, price: 5 },
+      { credits: 20000, price: 10 },
+      { credits: 30000, price: 15 },
+    ],
+    extra: { credits: 10000, price: 5 },
+    includedPerSeat: 1,
+  };
+
+  it("gives a client the smallest licence that covers its documents", () => {
+    assert.equal(licenceCost(0, addOn), 0);
+    assert.equal(licenceCost(33, addOn), 5);
+    assert.equal(licenceCost(34, addOn), 10);
+    assert.equal(licenceCost(100, addOn), 15);
+    // 45,000 credits: the largest licence and two more blocks of 10,000.
+    assert.equal(licenceCost(150, addOn), 25);
+  });
+
+  it("uses the shared allowance where it saves most", () => {
+    const totals = pricingScenarios.map((scenario) =>
+      lineItemAddOnTotal(scenario, addOn),
+    );
+    // One, two and five of the 10-document clients need no licence.
+    assert.deepEqual(totals, [50, 135, 290]);
+  });
+
+  it("licenses every client with documents when nothing is included", () => {
+    const totals = pricingScenarios.map((scenario) =>
+      lineItemAddOnTotal(scenario, { ...addOn, includedPerSeat: 0 }),
+    );
+    assert.deepEqual(totals, [55, 145, 315]);
   });
 });

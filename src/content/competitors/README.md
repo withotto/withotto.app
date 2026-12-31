@@ -39,8 +39,9 @@ facts:
 
 # Prices for each pricing scenario in src/lib/compare.ts, in pounds a month excluding VAT,
 # in whole pence.
-# Up to four per scenario: the cheapest with no commitment (monthly) and the cheapest
-# with one (committed), each without and with line items.
+# Up to six per scenario: the cheapest with no commitment (monthly) and the cheapest
+# with one (committed), each without and with line items. A time-limited offer on the
+# committed price adds an introductory one.
 scenarios:
   clients-10:
     monthly:
@@ -66,12 +67,29 @@ scenarios:
       sourceName: Example pricing page
       checked: "2026-11-14"
       quote: £90 per month, billed annually
+    introductory: # optional: a current offer to new customers
+      value: 45
+      offer:
+        months: 6 # how long the price lasts, before the committed price applies
+        ends: "2026-12-31" # the last day to sign up for it, in quotes
+      plan: Practice
+      billing: Annual plan, paid monthly
+      inputs:
+        clients: 10
+        billing: annual
+      volumes: 1x0, 5x10, 3x30, 1x70
+      sourceUrl: https://example.com/pricing/
+      sourceName: Example pricing page
+      checked: "2026-11-14"
+      quote: £45 per month for the first 6 months
 ```
 
 - A row or price the file leaves out shows "Not stated" in the table and the scenarios. A claim or fact the page cites in prose must stay in the file, or the build fails. Nothing is guessed.
 - `sourceUrl` must be an https address. Anything else, including `http:`, fails the build, since the address becomes a link on the page.
 - Where the competitor doesn't publish something, the value is `not published`, and `sourceUrl` and `quote` point to the page that says so. A price that isn't published needs no `plan`, `billing`, `inputs`, or `volumes`. A price that is published needs all four, and at least one entry in `inputs`.
 - Scenario prices are for the scenario's clients at the volumes in `src/lib/compare.ts`, on the cheapest way the competitor's own published pricing offers to buy that usage. `billing` states any commitment.
+- An `introductory` price needs an `offer`, and the `committed` price that follows it. The page shows the offer only when every scenario has it on the same terms, adds the cost over the first year, and leaves both out of any build after `ends`.
+- `lineItemAddOn` is optional, for a competitor whose published prices pay for line item extraction with credits from an add-on. It gives the add-on's name, start date, credits per document, licence sizes (smallest first), price for extra credits and documents included per client seat, and lists the `facts` those figures come from. The page works out the cheapest total from it.
 - `checked` is a date in quotes, as in `"2026-11-14"`. Unquoted, YAML would turn an impossible date such as 2026-11-31 into the next month's, so the build fails on an unquoted one.
 - A price is in pounds, in whole pence (`12.5` or `12.50`, never `12.505`), so the page shows exactly the amount in the file.
 - Each price records the volumes it was read for in `volumes`: each group of the scenario's clients as clients `x` documents a month, separated by commas, as in `1x0, 5x10, 3x30, 1x70`. This is the text `volumesLabel` in `src/lib/compare.ts` gives for the scenario. When a scenario's volumes change, the build fails until every price for it has been read again for the new volumes.
