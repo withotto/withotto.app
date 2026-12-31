@@ -102,8 +102,6 @@ We also keep operational logs to monitor Otto Capture and to investigate and res
 - PostHog receives our operational logs, error reports, and product analytics. Logs and error reports can include error responses from a connected accounting platform. PostHog keeps logs for 30 days, and error reports and product analytics for one year.
 - Langfuse receives technical details of each request we send for extraction, such as the model, the number of tokens, the cost, the timing, and our internal reference numbers for the document, organisation, and client. It receives no document content and no file names. We delete these records within 28 days.
 
-Before 16 October 2026, Langfuse and PostHog could receive more detail about each extraction request, as this policy then said. We have deleted the Langfuse records that held more than the details above. PostHog stopped receiving extraction requests on 25 September 2026. The copies it holds expire by about 25 October 2026, and we have asked PostHog to delete the summaries it generated from them. Our previous gateway, OpenRouter, also kept copies of extraction requests made before 25 September 2026, and we have asked it to delete them.
-
 ## Connecting your accounting platform
 
 Otto Capture connects to accounting platforms such as Xero, FreeAgent, and QuickBooks Online so it can match contacts and code, validate, and publish documents on your behalf.
@@ -155,7 +153,6 @@ Third parties we currently use include:
 - Amazon Web Services (AWS), for hosting, document storage, and operational logs
 - Supabase, for our database
 - Opper, the gateway through which we access third-party large language model providers to extract data from your documents
-- OpenRouter, our previous AI gateway, which we stopped using on 16 October 2026. It holds copies of extraction requests made before 25 September 2026, which we have asked it to delete
 - CloudConvert, for converting some documents to PDF
 - Meta, for receiving documents sent by WhatsApp
 - Langfuse, for monitoring our document processing
