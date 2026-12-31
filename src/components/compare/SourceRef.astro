@@ -1,0 +1,30 @@
+---
+// A numbered reference to one of a competitor's sources, as a superscript
+// "[3]" linking to that source in `ComparisonSources`, where its name and
+// checked date are listed. The number comes from `sourceNumbers`, so every
+// citation of a source carries the same one. Screen readers hear the
+// source's name after the number.
+import { sourceNumbers } from "@lib/compare";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  competitor: CollectionEntry<"competitors">;
+  source: { sourceUrl: string; sourceName: string };
+}
+
+const { competitor, source } = Astro.props;
+const number = sourceNumbers(competitor.data).get(source.sourceUrl);
+if (number === undefined) {
+  throw new Error(
+    `${source.sourceUrl} isn't a source in the ${competitor.data.name} data file.`,
+  );
+}
+---
+
+<sup class="ml-0.5 text-xs font-normal">
+  <a
+    href={`#source-${number}`}
+    class="rounded-sm text-primary-strong no-underline hover:underline focus-visible:ring-2 focus-visible:ring-primary-strong focus-visible:ring-offset-2 focus-visible:outline-none">
+    [{number}]<span class="sr-only">{` source: ${source.sourceName}`}</span>
+  </a>
+</sup>

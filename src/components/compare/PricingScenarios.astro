@@ -1,24 +1,31 @@
 ---
-// The pricing scenarios: for each scenario in `pricingScenarios`, the client
-// mix at stated volumes, Capture's exact monthly total from `clientCost()`,
-// and the competitor's cheapest price with no commitment and its cheapest
-// with one, each with its plan, billing basis and source.
+// The pricing scenarios as one table: a column for each scenario in
+// `pricingScenarios`, and a row each for Capture's exact monthly total (from
+// `clientCost()`) and the competitor's cheapest price with no commitment and
+// its cheapest with one. Prices alone sit in the cells, so a row reads
+// straight across. Each competitor row states its plan and billing basis once,
+// under its label, with numbered references (`SourceRef`) to the sources its
+// prices come from, and the client mix behind each column is listed after
+// the table.
 //
 // A pair of radio buttons switches the competitor's prices between without
 // and with line items. It is plain CSS (`group-has-[…:checked]`), so it works
-// without JavaScript, and both sets of prices stay in the page for the
-// claim-age check. Capture's totals don't change, since it extracts line items
-// as standard.
+// without JavaScript, and both sets of prices, bases and sources stay in the
+// page for the claim-age check. Capture's totals don't change, since it
+// extracts line items as standard.
 //
-// Each scenario is its own captioned table, so a phone stacks them as separate
-// blocks; from `md` they sit side by side. The surrounding section belongs to
-// the page.
+// The table has fixed columns and short cells, so a phone shows all three
+// scenarios with no sideways scroll. The surrounding section belongs to the
+// page.
 import CheckedOn from "@components/compare/CheckedOn.astro";
-import ScenarioPrice from "@components/compare/ScenarioPrice.astro";
-import { formatPounds, pricingTiers } from "@lib/capture";
+import SourceRef from "@components/compare/SourceRef.astro";
+import { pricingTiers } from "@lib/capture";
+import { bulletList } from "@lib/capture-styles";
 import { clientCost } from "@lib/capture-estimate";
 import {
   captureTotal,
+  claimStatus,
+  collectSources,
   dataFilePath,
   mixLabel,
   mixedLinesUsage,
@@ -26,6 +33,7 @@ import {
   receivedNote,
   receivedUsage,
 } from "@lib/compare";
+import type { CompetitorScenarioPrice, PriceOptionKey } from "@lib/compare";
 import type { CollectionEntry } from "astro:content";
 
 interface Props {
@@ -43,17 +51,68 @@ if (unknown.length > 0) {
   );
 }
 
-const cards = pricingScenarios.map((scenario) => ({
+const columns = pricingScenarios.map((scenario) => ({
   scenario,
-  mix: mixLabel(scenario.groups),
   capture: captureTotal(scenario, (documents) =>
     clientCost(pricingTiers, documents),
   ),
   prices: scenarios[scenario.key] ?? {},
 }));
 
+// One price option across every scenario: its cells, and the plan and billing
+// basis to show once under the row's label. A basis that differs between
+// scenarios is shown in each cell instead.
+function optionRow(option: PriceOptionKey) {
+  const prices = columns.map(({ prices }) => prices[option]);
+  const bases = [
+    ...new Set(
+      prices.flatMap((price) =>
+        price && claimStatus(price) === "stated"
+          ? [`${price.plan}, ${price.billing}`]
+          : [],
+      ),
+    ),
+  ];
+  return {
+    prices,
+    allUnpublished: prices.every(
+      (price) => claimStatus(price) === "not-published",
+    ),
+    basis: bases.length === 1 ? bases[0] : null,
+    sources: collectSources(
+      prices.filter(
+        (price): price is CompetitorScenarioPrice => price !== undefined,
+      ),
+    ).sources,
+  };
+}
+
+const rows = [
+  {
+    label: `${name}, no commitment`,
+    without: optionRow("monthly"),
+    with: optionRow("monthly-with-line-items"),
+  },
+  {
+    label: `${name}, with a commitment`,
+    without: optionRow("committed"),
+    with: optionRow("committed-with-line-items"),
+  },
+];
+
+// Every price shows its pence, so the decimal points line up down each
+// right-aligned column: "£441.00" under "£217.80", not "£441".
+const poundsAndPence = new Intl.NumberFormat("en-GB", {
+  style: "currency",
+  currency: "GBP",
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+const pounds = (amount: number) => poundsAndPence.format(amount);
+
 const withId = "compare-line-items-with";
-const cell = "px-4 py-3 align-top";
+const cell = "px-2 py-3 align-top md:px-4";
+const priceCell = `${cell} text-right tabular-nums`;
 const radio =
   "size-4 accent-primary-strong focus-visible:ring-2 focus-visible:ring-primary-strong focus-visible:ring-offset-2 focus-visible:outline-none";
 // Shown when "with line items" is chosen, and the reverse. Written out in
@@ -62,6 +121,16 @@ const radio =
 const whenWith =
   "hidden group-has-[#compare-line-items-with:checked]/prices:block";
 const whenWithout =
+  "group-has-[#compare-line-items-with:checked]/prices:hidden";
+// The same for inline text, such as a row's references.
+const whenWithInline =
+  "hidden group-has-[#compare-line-items-with:checked]/prices:inline";
+const whenWithoutInline =
+  "group-has-[#compare-line-items-with:checked]/prices:hidden";
+// The same for a table cell, which keeps its table-cell display when shown.
+const whenWithCell =
+  "hidden group-has-[#compare-line-items-with:checked]/prices:table-cell";
+const whenWithoutCell =
   "group-has-[#compare-line-items-with:checked]/prices:hidden";
 ---
 
@@ -97,55 +166,118 @@ const whenWithout =
       <CheckedOn date={mixedLinesUsage.measured} />.
     </p>
   </fieldset>
-  <div class="grid gap-6 md:grid-cols-3">
-    {cards.map(({ scenario, mix, capture, prices }) => (
-      <table class="w-full table-fixed border-collapse self-start rounded-xl bg-white text-left text-base wrap-break-word shadow-sm max-md:hyphens-auto">
-        <caption class="px-4 pb-3 text-left">
-          <span class="block text-lg font-semibold text-primary-strong">
+
+  <table class="w-full table-fixed border-collapse rounded-xl bg-white text-left text-base shadow-sm max-md:hyphens-auto">
+    <caption class="sr-only">
+      {`Monthly prices for Otto Capture and ${name}, excluding VAT`}
+    </caption>
+    <colgroup>
+      <col class="w-[34%] md:w-[40%]" />
+      <col />
+      <col />
+      <col />
+    </colgroup>
+    <thead>
+      <tr class="border-b-2 border-primary-strong">
+        <td class={cell}></td>
+        {columns.map(({ scenario }) => (
+          <th
+            scope="col"
+            class:list={[priceCell, "font-semibold text-primary-strong"]}>
             {scenario.label}
-          </span>
-          <span class="mt-1 block text-sm text-default-soft">{mix}</span>
-        </caption>
-        <tbody>
-          <tr class="border-b border-muted-strong">
-            <th scope="row" class:list={[cell, "w-2/5 font-semibold"]}>
-              Otto Capture
-            </th>
-            <td class={cell}>
-              <span class="font-semibold">{formatPounds(capture)}</span> per
-              month
-            </td>
-          </tr>
-          <tr class="border-b border-muted-strong">
-            <th scope="row" class:list={[cell, "font-semibold"]}>
-              {`${name}, no commitment`}
-            </th>
-            <td class={cell}>
-              <div class={whenWithout}>
-                <ScenarioPrice price={prices.monthly} />
-              </div>
-              <div class={whenWith}>
-                <ScenarioPrice price={prices["monthly-with-line-items"]} />
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <th scope="row" class:list={[cell, "font-semibold"]}>
-              {`${name}, with a commitment`}
-            </th>
-            <td class={cell}>
-              <div class={whenWithout}>
-                <ScenarioPrice price={prices.committed} />
-              </div>
-              <div class={whenWith}>
-                <ScenarioPrice price={prices["committed-with-line-items"]} />
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    ))}
-  </div>
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-b border-muted-strong">
+        <th scope="row" class:list={[cell, "font-semibold"]}>
+          Otto Capture
+        </th>
+        {columns.map(({ capture }) => (
+          <td class:list={[priceCell, "font-semibold"]}>{pounds(capture)}</td>
+        ))}
+      </tr>
+      {rows.map((row, index) => (
+        <tr
+          class:list={[
+            index < rows.length - 1 && "border-b border-muted-strong",
+          ]}>
+          <th scope="row" class:list={[cell, "font-semibold"]}>
+            {row.label}
+            {(["without", "with"] as const).map((variant) => (
+              <span
+                class={variant === "with" ? whenWithInline : whenWithoutInline}>
+                {row[variant].sources.map((source) => (
+                  <SourceRef
+                    competitor={competitor}
+                    source={{ sourceUrl: source.url, sourceName: source.name }}
+                  />
+                ))}
+              </span>
+            ))}
+            {(["without", "with"] as const).map((variant) => {
+              const basis = row[variant].basis;
+              return basis ? (
+                <span
+                  class:list={[
+                    "mt-1 text-sm font-normal hyphens-none text-default-soft",
+                    variant === "with" ? whenWith : `block ${whenWithout}`,
+                  ]}>
+                  {basis}
+                </span>
+              ) : null;
+            })}
+          </th>
+          {(["without", "with"] as const).map((variant) => {
+            const shown = variant === "with" ? whenWithCell : whenWithoutCell;
+            const option = row[variant];
+            // A row its data file marks unpublished in every scenario says
+            // so once, across the columns, rather than in each narrow cell.
+            if (option.allUnpublished) {
+              return (
+                <td
+                  colspan={columns.length}
+                  class:list={[
+                    cell,
+                    shown,
+                    "text-center text-sm text-default-soft",
+                  ]}>
+                  Not published
+                </td>
+              );
+            }
+            return option.prices.map((price) => {
+              const status = claimStatus(price);
+              return (
+                <td class:list={[priceCell, shown]}>
+                  {status === "stated" && price ? (
+                    <>
+                      <span class="font-semibold">
+                        {pounds(price.value as number)}
+                      </span>
+                      {option.basis === null && (
+                        <span class="mt-1 block text-sm text-default-soft">
+                          {`${price.plan}, ${price.billing}`}
+                        </span>
+                      )}
+                    </>
+                  ) : (
+                    <span class="text-sm text-default-soft">
+                      {status === "not-published"
+                        ? "Not published"
+                        : "Not stated"}
+                    </span>
+                  )}
+                </td>
+              );
+            });
+          })}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
   <p class="mt-6 text-base text-default-soft">
     {`Every price excludes VAT and is for one month. Otto Capture's totals come from its pricing tiers, and include line items, which it extracts as standard. ${name}'s are the cheapest its own published pricing gives for the same clients, with no commitment and with one, on the plan and billing basis shown.`}
   </p>
@@ -155,4 +287,13 @@ const whenWithout =
       <CheckedOn date={receivedUsage.measured} />.
     </p>
   )}
+
+  <p class="mt-6 text-base text-default">The clients in each column:</p>
+  <ul class:list={[bulletList, "mt-2 text-base text-default"]}>
+    {columns.map(({ scenario }) => (
+      <li>
+        <strong>{`${scenario.label}:`}</strong> {mixLabel(scenario.groups)}
+      </li>
+    ))}
+  </ul>
 </div>

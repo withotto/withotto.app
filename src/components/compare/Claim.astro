@@ -1,21 +1,25 @@
 ---
 // One competitor claim stated inline in a page's prose: the claim's value,
-// then its source and checked date in brackets. Every fact about a competitor
+// then a numbered reference to its source (`SourceRef`), whose name and
+// checked date are in the page's sources list. Every fact about a competitor
 // in prose goes through here, so it is sourced, dated and seen by the
 // `claim-stale` rule like the table's. A key the data file has no claim for
 // fails the build: prose never states an unsourced fact about a competitor.
 // The key is a comparison row's, or one from the data file's prose-only
 // `facts`; the schema keeps the two sets of keys apart.
-import SourceLink from "@components/compare/SourceLink.astro";
+import SourceRef from "@components/compare/SourceRef.astro";
 import { claimText, dataFilePath } from "@lib/compare";
 import type { CollectionEntry } from "astro:content";
 
 interface Props {
   competitor: CollectionEntry<"competitors">;
   claim: string;
+  // Punctuation that ends the sentence, placed before the reference as in
+  // "…the cost.[3]".
+  after?: string;
 }
 
-const { competitor, claim: key } = Astro.props;
+const { competitor, claim: key, after = "" } = Astro.props;
 const { claims, facts } = competitor.data;
 const claim = claims[key as keyof typeof claims] ?? facts[key];
 if (claim === undefined) {
@@ -26,5 +30,7 @@ if (claim === undefined) {
 ---
 
 <span>
-  {claimText(claim)} (<SourceLink source={claim} />)
+  {claimText(claim)}
+  {after}
+  <SourceRef competitor={competitor} source={claim} />
 </span>

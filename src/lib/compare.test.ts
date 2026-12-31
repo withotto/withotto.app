@@ -19,6 +19,7 @@ import {
   formatCheckedDate,
   joinClaims,
   oldestChecked,
+  sourceNumbers,
   type CompetitorClaim,
 } from "./compare.ts";
 
@@ -146,6 +147,31 @@ describe("competitorFacts", () => {
     assert.deepEqual(
       facts.map((fact) => fact.checked),
       ["2026-11-14", "2026-11-15", "2026-11-16", "2026-11-17"],
+    );
+  });
+});
+
+describe("sourceNumbers", () => {
+  it("numbers each source once, from 1, in the order the file first cites it", () => {
+    const help = {
+      ...claim("Xero", "2026-11-14"),
+      sourceUrl: "https://example.test/help/",
+    };
+    const numbers = sourceNumbers({
+      claims: { platforms: help, pricing: claim("Per client", "2026-11-14") },
+      facts: { "former-name": { ...help, value: "Formerly Example Ltd" } },
+      scenarios: {
+        "clients-10": {
+          monthly: { ...claim("100", "2026-11-17"), value: 100 },
+        },
+      },
+    });
+    assert.deepEqual(
+      [...numbers],
+      [
+        ["https://example.test/help/", 1],
+        ["https://example.test/pricing/", 2],
+      ],
     );
   });
 });

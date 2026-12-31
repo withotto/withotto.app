@@ -29,14 +29,13 @@ export const comparisonRows = [
   {
     key: "platforms",
     label: "Accounting platforms",
-    capture:
-      "Xero, FreeAgent, and QuickBooks Online (purchases only on QuickBooks Online)",
+    capture: "Xero, FreeAgent, and QuickBooks Online",
   },
   {
     key: "published-documents",
     label: "Documents it publishes",
     capture:
-      "Bills, purchase credit notes, sales invoices, and sales credit notes to Xero and FreeAgent. Bills and supplier credits to QuickBooks Online.",
+      "Bills, purchase credit notes, sales invoices, and sales credit notes, on all three platforms. The original file is attached, except to sales documents on FreeAgent.",
   },
   {
     key: "pricing",
@@ -58,13 +57,19 @@ export const comparisonRows = [
     key: "duplicates",
     label: "Duplicate documents",
     capture:
-      "Spots an identical file sent twice and sets it aside. Only published documents are charged, so a duplicate you discard costs nothing.",
+      "Sets aside an identical file sent twice. In review, points out another document with the same contact, type, and number. Before publishing a bill or purchase credit note, also checks the accounting platform for one with the same contact and number. A duplicate you discard isn't charged.",
   },
   {
     key: "coding",
     label: "Nominal code suggestions",
     capture:
-      "Suggested from how you've coded this client's documents from the same supplier. You review each one before it is published, except bills and credit notes from suppliers you've turned on auto-publish for, once they pass its checks.",
+      "Suggested from how you've coded this client's documents from the same supplier. You review each one before it is published, unless auto-publish is on for the supplier.",
+  },
+  {
+    key: "auto-publish",
+    label: "Publishing without a review",
+    capture:
+      "For bills and purchase credit notes, from suppliers you turn on for each client. A supplier is ready after three documents in a row that you published without changes. Each new one is checked against the supplier's earlier ones, and held for review if something looks unusual, such as different coding or total.",
   },
   {
     key: "client-submission",
@@ -520,6 +525,19 @@ export function competitorFacts(data: {
       Object.values(prices ?? {}),
     ),
   ].filter((fact): fact is Sourced => fact !== undefined);
+}
+
+// The number each source carries in a page's references, by URL: its place
+// among the sources `collectSources` finds in the data file, counting from 1.
+// The claims come first in the file, in the table's row order, so the table's
+// references read in order; the sources list numbers its entries the same way.
+export function sourceNumbers(data: {
+  claims: Partial<Record<string, Sourced>>;
+  facts: Partial<Record<string, Sourced>>;
+  scenarios: Partial<Record<string, Partial<Record<string, Sourced>>>>;
+}): Map<string, number> {
+  const { sources } = collectSources(competitorFacts(data));
+  return new Map(sources.map((source, index) => [source.url, index + 1]));
 }
 
 // The page a competitor's data file feeds, from the file's name.

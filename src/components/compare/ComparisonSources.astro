@@ -4,7 +4,6 @@
 // the table, the scenarios and the prose. The surrounding section belongs to
 // the page.
 import SourceLink from "@components/compare/SourceLink.astro";
-import { bulletList } from "@lib/capture-styles";
 import { collectSources, competitorFacts } from "@lib/compare";
 import type { CollectionEntry } from "astro:content";
 
@@ -18,9 +17,9 @@ const { sources } = collectSources(competitorFacts(competitor.data));
 ---
 
 {sources.length > 0 && (
-  <ul class:list={[bulletList, "text-base"]}>
-    {sources.map((source) => (
-      <li>
+  <ol class="list-decimal space-y-2 pl-6 text-base marker:text-primary-medium">
+    {sources.map((source, index) => (
+      <li id={`source-${index + 1}`} value={index + 1} class="scroll-mt-8">
         <SourceLink
           source={{
             sourceUrl: source.url,
@@ -30,5 +29,5 @@ const { sources } = collectSources(competitorFacts(competitor.data));
         />
       </li>
     ))}
-  </ul>
+  </ol>
 )}

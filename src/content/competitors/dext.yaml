@@ -1,7 +1,7 @@
 # Facts the Otto Capture vs Dext page states about Dext, each from Dext's own
 # published pages. See README.md in this folder to correct one.
 name: Dext
-published: false
+published: true
 
 # One claim per comparison row in src/lib/compare.ts.
 claims:
@@ -12,11 +12,13 @@ claims:
     checked: "2026-11-26"
     quote: Dext integrates with over 36 accounting platforms including Xero, QuickBooks Online, Sage, and FreeAgent.
   published-documents:
-    value: Costs and sales items, published directly to Xero, for example
+    value: "On Xero, for example: purchases as bills, expense claims or bank transactions, and sales as sales invoices or bank transactions"
     sourceUrl: https://help.dext.com/en/articles/377055-how-to-publish-documents-to-xero
     sourceName: "Dext help: How to publish documents to Xero"
     checked: "2026-11-26"
-    quote: You can publish costs and sales items from Dext directly to Xero.
+    # The article puts an invisible zero-width space (\u200b) between its
+    # purchase and sales sections, so the quote carries it too.
+    quote: "Purchases - for unpaid and paid bills. Items appear in Xero under Purchases > Bills to pay. Classic Expense Claims - for expenses paid personally by employees that need reimbursement. Items publish as Draft due to Xero API limitations. Bank Accounts - for expenses already paid from a business bank account. Items publish as Spend Money transactions. \u200b Sales publishing destinations Sales items publish to Xero's Sales section by default. You can also publish to Bank Accounts for immediately reconciled transactions. The 2 available destinations are: Sales - for managing invoices and customer payments. Items appear in Xero under Sales > Invoices."
   pricing:
     value: Two practice plans, Practice Essentials and Practice Advanced, each on an annual or a monthly term paid monthly, for at least 10 clients
     sourceUrl: https://help.dext.com/en/articles/216169-how-to-manage-your-dext-practice-subscription
@@ -24,13 +26,13 @@ claims:
     checked: "2026-11-26"
     quote: Dext offers two practice plans — Practice Essentials and Practice Advanced — both available on an annual paid monthly or monthly paid monthly billing term, with a minimum of 10 clients.
   inactive-clients:
-    value: Charged as one of the plan's client seats. Deactivating a client frees its seat but doesn't reduce the cost.
+    value: Charged as one of the plan's client seats; deactivating a client frees its seat but doesn't reduce the cost
     sourceUrl: https://help.dext.com/en/articles/216169-how-to-manage-your-dext-practice-subscription
     sourceName: "Dext help: How to manage your Dext practice subscription"
     checked: "2026-11-26"
     quote: Disconnecting or deactivating clients frees up slots, but doesn't reduce your current bundle size or cost.
   line-items:
-    value: Extracted using credits. Each plan includes an allowance; beyond it, usage is charged pay-as-you-go or through a prepaid bundle.
+    value: Extracted using credits, with an allowance in each plan and usage beyond it charged pay-as-you-go or through a prepaid bundle
     sourceUrl: https://help.dext.com/en/articles/216169-how-to-manage-your-dext-practice-subscription
     sourceName: "Dext help: How to manage your Dext practice subscription"
     checked: "2026-11-26"
@@ -42,11 +44,17 @@ claims:
     checked: "2026-11-26"
     quote: Duplicate detection stops the same Cost document from being processed more than once. Depending on the mode you choose, Dext either deletes a suspected duplicate straight away or flags it so you can decide.
   coding:
-    value: Supplier and customer rules set default coding, which is applied to every future document from that supplier
-    sourceUrl: https://help.dext.com/en/articles/416727-getting-started-with-dext-for-accountants-and-bookkeepers
-    sourceName: "Dext help: Getting started with Dext for accountants and bookkeepers"
+    value: Dext AI Assist suggests values for fields such as category, tax and description, from the document's content and past decisions
+    sourceUrl: https://help.dext.com/en/articles/500051-what-is-dext-ai-assist
+    sourceName: "Dext help: What is Dext AI Assist?"
     checked: "2026-11-26"
-    quote: "Supplier and customer rules — set default coding for any supplier or customer: account code, tax rate, payment method, description, and more. Every future document from that supplier is categorised automatically."
+    quote: Suggesting values for fields like category, tax, and description Applying context from document content and past decisions
+  auto-publish:
+    value: Dext AI Assist publishes documents automatically once they meet criteria you set, such as a supplier and an amount together
+    sourceUrl: https://help.dext.com/en/articles/500051-what-is-dext-ai-assist
+    sourceName: "Dext help: What is Dext AI Assist?"
+    checked: "2026-11-26"
+    quote: "Auto-publishing: Publishes documents automatically once they meet the exact criteria you set - not just supplier/customer alone, but combinations like supplier/customer and amount together"
   client-submission:
     value: Upload, the Dext mobile app, email to the client account's own address, Fetch from supplier portals and inboxes, or WhatsApp
     sourceUrl: https://help.dext.com/en/articles/416727-getting-started-with-dext-for-accountants-and-bookkeepers
@@ -68,6 +76,24 @@ claims:
 
 # Facts the page states in prose.
 facts:
+  supplier-rules:
+    value: Supplier and customer rules set default coding, which is applied to every future document from that supplier
+    sourceUrl: https://help.dext.com/en/articles/416727-getting-started-with-dext-for-accountants-and-bookkeepers
+    sourceName: "Dext help: Getting started with Dext for accountants and bookkeepers"
+    checked: "2026-11-26"
+    quote: "Supplier and customer rules — set default coding for any supplier or customer: account code, tax rate, payment method, description, and more. Every future document from that supplier is categorised automatically."
+  essentials-plan:
+    value: Practice Essentials covers everything needed to capture, process and manage bookkeeping for business and self-employed clients
+    sourceUrl: https://dext.com/uk/partner/pricing
+    sourceName: Dext pricing for accountants and bookkeepers
+    checked: "2026-11-26"
+    quote: Everything you need to capture, process, and manage bookkeeping accurately for business and self-employed clients.
+  advanced-plan:
+    value: Practice Advanced offers advanced automation, insights and controls, for practices that are scaling
+    sourceUrl: https://dext.com/uk/partner/pricing
+    sourceName: Dext pricing for accountants and bookkeepers
+    checked: "2026-11-26"
+    quote: Advanced automation, insights, and controls for scaling high-performing practices.
   receipt-bank:
     value: Dext was called Receipt Bank, then Dext Prepare
     sourceUrl: https://dext.com/uk/receipt-bank
@@ -86,12 +112,6 @@ facts:
     sourceName: "Dext help: How to manage your Dext practice subscription"
     checked: "2026-11-26"
     quote: Line Item Extraction (documents) 1 per seat Business seats only
-  ai-assist:
-    value: Dext AI Assist learns from how you work and applies categorisation suggestions across client accounts
-    sourceUrl: https://help.dext.com/en/articles/216169-how-to-manage-your-dext-practice-subscription
-    sourceName: "Dext help: How to manage your Dext practice subscription"
-    checked: "2026-11-26"
-    quote: Dext AI Assist is an AI-powered bookkeeping agent that learns from how you work and applies smart categorisation suggestions across client accounts.
   bank-statements:
     value: Extracts the transactions from uploaded PDF bank statements
     sourceUrl: https://help.dext.com/en/articles/416727-getting-started-with-dext-for-accountants-and-bookkeepers
