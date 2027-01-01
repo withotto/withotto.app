@@ -47,7 +47,7 @@ Calls to action in heroes should match the product's current stage:
 
 The strongest marketing move available to With Otto is being more honest than competitors. Use it.
 
-- Where a limitation exists, name it with the reassurance alongside. "On QuickBooks Online, Capture publishes purchases: bills and supplier credits. Sales invoices publish to Xero and FreeAgent."
+- Where a limitation exists, name it with the reassurance alongside. "FreeAgent doesn't let Capture attach files to sales invoices or credit notes, so they publish without one, and the original stays in Capture."
 - Where a competitor is more expensive or more complicated, let the specifics speak rather than insult the competitor. "Otto extracts line items as standard, where some tools charge extra for them."
 - Where something is in beta, say so plainly. Don't dress it up as "early access for innovators".
 

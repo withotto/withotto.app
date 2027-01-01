@@ -12,10 +12,11 @@ import WithAside from "@components/WithAside.astro";
 import clientPagePhoneImg from "@assets/capture/quickbooks/client-page-phone.png";
 import importPreviewImg from "@assets/capture/quickbooks/import-preview.png";
 import reviewBillImg from "@assets/capture/quickbooks/review-bill.png";
+import reviewSalesInvoiceImg from "@assets/capture/quickbooks/review-sales-invoice.png";
 import { bulletList, inlineLink, subheading } from "@lib/capture-styles";
 
 const description =
-  "Otto reads your clients' receipts and bills, suggests categories from each client's own history, and publishes bills and supplier credits to QuickBooks Online.";
+  "Otto reads your clients' receipts, bills, and sales invoices, suggests how to code each line, and publishes them to QuickBooks Online once you've checked them.";
 
 const breadcrumbs = [
   { name: "With Otto", path: "/" },
@@ -36,11 +37,10 @@ const breadcrumbs = [
     <Fragment slot="after-cta">
       <p>
         You check each one, and Otto publishes it to the client's QuickBooks
-        Online company as a bill or supplier credit, with the original attached.
-        Capture publishes purchases to QuickBooks Online, not sales invoices.
-        Nothing reaches QuickBooks until someone in your practice has reviewed
-        it. The exception is a bill or supplier credit from a supplier you've
-        turned on{" "}
+        Online company with the original attached. He publishes bills, supplier
+        credits, sales invoices, and sales credit notes. Nothing reaches
+        QuickBooks until someone in your practice has reviewed it. The exception
+        is a bill or supplier credit from a supplier you've turned on{" "}
         <a href="/capture/auto-publish/" class={inlineLink}>
           auto-publish
         </a>{" "}
@@ -91,6 +91,23 @@ const breadcrumbs = [
     </div>
 
     <div class="space-y-4 pt-8">
+      <h3 class={subheading}>
+        Sales invoices, coded to the client's own products
+      </h3>
+      <p>
+        If a client raises invoices outside QuickBooks, Otto can read those too,
+        along with sales credit notes. He matches the customer, and suggests one
+        of the client's own QuickBooks products or services for each line, from
+        its description. If the customer isn't in QuickBooks yet, you can create
+        them during review.
+      </p>
+      <Screenshot
+        src={reviewSalesInvoiceImg}
+        alt="The lines of a café's sales invoice in review, each matched to one of its QuickBooks products or services, such as event catering or venue hire"
+      />
+    </div>
+
+    <div class="space-y-4 pt-8">
       <h3 class={subheading}>Clients send documents without an account</h3>
       <p>
         Each client has their own email address, submission page, WhatsApp
@@ -116,9 +133,8 @@ const breadcrumbs = [
         Someone in your practice checks it and changes anything that needs it.
       </Step>
       <Step>
-        You click <strong>Publish</strong>, and Otto creates the bill or
-        supplier credit in the client's company, with the original document
-        attached.
+        You click <strong>Publish</strong>, and Otto creates it in the client's
+        company, with the original document attached.
       </Step>
     </StepList>
     <Screenshot
@@ -231,14 +247,15 @@ const breadcrumbs = [
     <p>
       You connect each client's QuickBooks Online company to Capture on its own,
       so you can start with one client and add the rest when you're ready.
-      Capture brings across that company's suppliers, chart of accounts, VAT
-      codes and classes, so Otto's suggestions use that client's own lists from
-      the first document.
+      Capture brings across that company's suppliers, customers, chart of
+      accounts, products and services, VAT codes, and classes, so Otto's
+      suggestions use that client's own lists from the first document.
     </p>
     <p>
-      Capture uses the connection to create suppliers, bills and supplier
-      credits, and to attach the original documents. It adds a currency to the
-      company only when you choose to during review. The details are in{" "}
+      Capture uses the connection to create suppliers and customers, to create
+      bills, sales invoices, and credit notes, and to attach the original
+      documents. It adds a currency to the company only when you choose to
+      during review. The details are in{" "}
       <a
         href="https://support.withotto.app/capture/platforms/quickbooks/"
         class={inlineLink}>
@@ -283,7 +300,6 @@ const breadcrumbs = [
     <p>Otto Capture is available to UK accounting and bookkeeping practices.</p>
     <Fragment slot="note">
       Your clients can be on any mix of Xero, FreeAgent, and QuickBooks Online.
-      On QuickBooks Online, Otto publishes purchases.
     </Fragment>
   </CaptureTrialCta>
 </CapturePageLayout>
