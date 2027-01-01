@@ -24,7 +24,7 @@ claims:
     sourceUrl: https://dext.com/uk/partner/pricing
     sourceName: "Dext pricing for accountants and bookkeepers"
     checked: "2026-12-31"
-    quote: "Features included Solo Essentials Advanced"
+    quote: "Solo For sole traders and landlords clients who need to comply with MTD IT and aren’t VAT registered. From £2.50 Per client / Per Month Excludes VAT, Annual subscription, billed monthly £12.50 total − clients + (5 clients minimum) Book a demo Start a 14-day trial Essentials Capture, process and publish accurate bookkeeping data with intelligent workflows. From £12.00 £6.00 Per client / Per Month for first 6 months Excludes VAT, Annual subscription, billed monthly £120.00 total − clients + (10 clients minimum) Book a demo & save 50% Start a 14-day trial Most Popular Advanced"
   inactive-clients:
     value: "Charged as one of the plan's client seats; deactivating a client frees its seat but doesn't reduce the cost"
     sourceUrl: https://help.dext.com/en/articles/216169-how-to-manage-your-dext-practice-subscription
@@ -36,7 +36,7 @@ claims:
     sourceUrl: https://help.dext.com/en/articles/936865-credits-and-client-usage-on-your-dext-practice-plan
     sourceName: "Dext help: Credits and client usage on your Dext practice plan"
     checked: "2026-12-31"
-    quote: "Once your included allowance runs out, usage continues at the pay-as-you-go rate for that credit type."
+    quote: "Once your included allowance runs out, usage continues at the pay-as-you-go rate for that credit type. Dext bills it as overage on your next invoice, on a line such as Bank Statement Extraction Overage. If nothing else is due that period, the overage comes on an invoice of its own. You can read what each line on your practice invoice means A prepaid bundle gives you a set number of credits each month at a discounted rate, on top of your included allowance"
   duplicates:
     value: Checks Cost documents for duplicates. Deletes or flags a suspected duplicate, depending on the mode you choose.
     sourceUrl: https://help.dext.com/en/articles/216124-how-dext-handles-duplicate-cost-documents
@@ -129,7 +129,7 @@ facts:
     sourceUrl: https://help.dext.com/en/articles/936865-credits-and-client-usage-on-your-dext-practice-plan
     sourceName: "Dext help: Credits and client usage on your Dext practice plan"
     checked: "2026-12-31"
-    quote: "Line Item Extraction (documents) 1 per seat Business seats only"
+    quote: "For example, a practice with 15 Business seats and 5 Self-employed (Dext Solo) seats gets this allowance each billing period: Bank Statement Extraction: 100 sheets (20 × 5) Supplier Statement Extraction, Line Item Extraction and Boost: 15 each (15 × 1)"
   bank-statements:
     value: Extracts the transactions from uploaded PDF bank statements
     sourceUrl: https://help.dext.com/en/articles/416727-getting-started-with-dext-for-accountants-and-bookkeepers
@@ -189,7 +189,7 @@ facts:
     sourceUrl: https://help.dext.com/en/articles/886626-how-does-dext-ai-assist-pricing-work-from-february-2027
     sourceName: "Dext help: How does Dext AI Assist pricing work from February 2027?"
     checked: "2026-12-31"
-    quote: "Each AI Assist licence size includes a monthly credit allowance and is charged per client, per month: Licence size Credits per month UK Europe Canada USA Australia South Africa Small 10,000 £5 €6 C$10 US$7 A$10 R111 Medium 20,000 £10 €12 C$20 US$14 A$20 R222 Large 30,000 £15"
+    quote: "From 1 February 2027: Licences: each client with AI Assist needs a licence size, and each size includes a set number of credits per month Credits: a client's credits are shared across AI Assist, Line Item Extraction, and Vault's AI features Recommendations: Dext recommends a licence size for each client, based on their usage You can keep the recommended licence, upgrade it, or switch AI Assist off for that client. AI Assist licence sizes and prices Each AI Assist licence size includes a monthly credit allowance and is charged per client, per month: Licence size Credits per month UK Europe Canada USA Australia South Africa Small 10,000 £5 €6 C$10 US$7 A$10 R111 Medium 20,000 £10 €12 C$20 US$14 A$20 R222 Large 30,000 £15"
   ai-assist-credits:
     value: "10,000 credits cover roughly 310 suggestions, or line item extraction on 33 documents"
     sourceUrl: https://help.dext.com/en/articles/886626-how-does-dext-ai-assist-pricing-work-from-february-2027
@@ -198,10 +198,10 @@ facts:
     quote: "10,000 credits would give you roughly 310 AI Assist suggestions, or 33 line-item documents"
   ai-assist-line-items:
     value: "From 1 February 2027, line item extraction uses 300 credits per document for a client with Dext AI Assist"
-    sourceUrl: https://help.dext.com/en/articles/886626-how-does-dext-ai-assist-pricing-work-from-february-2027
-    sourceName: "Dext help: How does Dext AI Assist pricing work from February 2027?"
+    sourceUrl: https://help.dext.com/en/articles/936865-credits-and-client-usage-on-your-dext-practice-plan
+    sourceName: "Dext help: Credits and client usage on your Dext practice plan"
     checked: "2026-12-31"
-    quote: "Clients with AI Assist: Line Item Extraction uses 300 credits per document from the client's AI Assist licence."
+    quote: "From 1 February 2027, Line Item Extraction for a client with Dext AI Assist uses 300 credits per document from that client's AI Assist licence"
   ai-assist-extra:
     value: "Above 30,000 credits, each extra 10,000 a month costs £5"
     sourceUrl: https://help.dext.com/en/articles/886626-how-does-dext-ai-assist-pricing-work-from-february-2027
@@ -225,7 +225,7 @@ facts:
     sourceUrl: https://dext.com/uk/business/pricing/extraction-pricing
     sourceName: "Dext extraction pricing for businesses"
     checked: "2026-12-31"
-    quote: "Same volume at PAYG £20.00 (£0.40/doc)"
+    quote: "Line Item Extraction Pull every line from invoices, receipts, and bills Learn more Monthly Annual 20% off CHOOSE YOUR BUNDLE SIZE 50 documents / month MONTHLY COST £16.50 ( £0.33 per document ) GBP, Excludes VAT, £198.00 billed annually YOU SAVE VS PAY-AS-YOU-GO £3.50 / month 18% OFF PAYG Bundle cost £16.50 (£0.33/doc) Same volume at PAYG £20.00 (£0.40/doc)"
   offer-discount:
     value: "50% off the list price for the first 6 monthly payments"
     sourceUrl: https://dext.com/uk/45-day-money-back-terms-and-conditions
@@ -237,7 +237,7 @@ facts:
     sourceUrl: https://dext.com/uk/45-day-money-back-terms-and-conditions
     sourceName: "Dext: Eligibility criteria for UK offers"
     checked: "2026-12-31"
-    quote: "The Offers are available to eligible Partners who sign a Dext contract between 5 December 2026 and 4 March 2027 (inclusive)"
+    quote: "The Offers are available to eligible Partners who sign a Dext contract between 5 December 2026 and 4 March 2027 (inclusive) (“Offer Period”). We may withdraw or change the Offers for new sign-ups at any time. This will not affect Partners who have already signed up under an Offer. WHO IS ELIGIBLE To be eligible for an Offer, a practice must meet all of the following criteria: Accounting and bookkeeping practices based in the UK"
   offer-eligibility:
     value: "It needs an annual subscription, and no active Dext account in the 90 days before signing"
     sourceUrl: https://dext.com/uk/45-day-money-back-terms-and-conditions
@@ -290,7 +290,7 @@ scenarios:
     monthly:
       value: 189.74
       plan: Essentials
-      billing: Monthly subscription, billed monthly, per client
+      billing: Monthly subscription, billed monthly
       inputs:
         clients: 10
         billing: monthly
@@ -311,7 +311,7 @@ scenarios:
         months: 6
         ends: "2027-03-04"
       plan: Essentials
-      billing: Annual subscription, billed monthly, per client
+      billing: Annual subscription, billed monthly
       inputs:
         clients: 10
         billing: annual
@@ -329,7 +329,7 @@ scenarios:
     committed:
       value: 165
       plan: Essentials
-      billing: Annual subscription, billed monthly, per client
+      billing: Annual subscription, billed monthly
       inputs:
         clients: 10
         billing: annual
@@ -348,7 +348,7 @@ scenarios:
     monthly:
       value: 319.10
       plan: Essentials
-      billing: Monthly subscription, billed monthly, per client
+      billing: Monthly subscription, billed monthly
       inputs:
         clients: 25
         billing: monthly
@@ -369,7 +369,7 @@ scenarios:
         months: 6
         ends: "2027-03-04"
       plan: Essentials
-      billing: Annual subscription, billed monthly, per client
+      billing: Annual subscription, billed monthly
       inputs:
         clients: 25
         billing: annual
@@ -387,7 +387,7 @@ scenarios:
     committed:
       value: 277.50
       plan: Essentials
-      billing: Annual subscription, billed monthly, per client
+      billing: Annual subscription, billed monthly
       inputs:
         clients: 25
         billing: annual
@@ -406,7 +406,7 @@ scenarios:
     monthly:
       value: 534.70
       plan: Essentials
-      billing: Monthly subscription, billed monthly, per client
+      billing: Monthly subscription, billed monthly
       inputs:
         clients: 50
         billing: monthly
@@ -427,7 +427,7 @@ scenarios:
         months: 6
         ends: "2027-03-04"
       plan: Essentials
-      billing: Annual subscription, billed monthly, per client
+      billing: Annual subscription, billed monthly
       inputs:
         clients: 50
         billing: annual
@@ -445,7 +445,7 @@ scenarios:
     committed:
       value: 465
       plan: Essentials
-      billing: Annual subscription, billed monthly, per client
+      billing: Annual subscription, billed monthly
       inputs:
         clients: 50
         billing: annual

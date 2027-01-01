@@ -70,7 +70,7 @@ export const comparisonRows = [
     key: "auto-publish",
     label: "Publishing without a review",
     capture:
-      "You choose the suppliers for each client. A supplier is eligible once you've published three of its bills in a row yourself, without changes. That shows Otto what's normal for the supplier, so he can hold anything unusual for you to review. It covers bills and purchase credit notes.",
+      "An admin chooses the suppliers for each client. A supplier is eligible once you've published three of its bills in a row yourself, without changes and with the same nominal codes and currency. That shows Otto what's normal for the supplier, so he can hold anything unusual for you to review. It also covers purchase credit notes, which need three in a row of their own.",
   },
   {
     key: "client-submission",
@@ -527,6 +527,18 @@ export const competitorSchema = z
             code: "custom",
             path: [...path, "offer"],
             message: "offer is only for an introductory price",
+          });
+        }
+        // The page works out totals from any price that has an offer.
+        if (
+          isOffer &&
+          price.value === NOT_PUBLISHED &&
+          price.offer !== undefined
+        ) {
+          ctx.addIssue({
+            code: "custom",
+            path: [...path, "offer"],
+            message: "offer needs a published introductory price",
           });
         }
         if (isOffer && price.value !== NOT_PUBLISHED) {

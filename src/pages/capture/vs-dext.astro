@@ -259,8 +259,9 @@ const breadcrumbs = [
         </a>{" "}
         covers bills and purchase credit notes, not sales documents. Before it
         can start for a supplier, you need to have published three of its bills
-        in a row through Capture, without changes. A new client has to build up
-        that history first.
+        in a row through Capture, without changes and with the same nominal
+        codes and currency. Credit notes need three in a row of their own. A new
+        client has to build up that history first.
       </li>
       <li>
         <a href="/capture/freeagent/" class={inlineLink}>
@@ -341,8 +342,9 @@ const breadcrumbs = [
     <p>
       The free trial lasts 30 days. Connect a client, give them their email
       address or submission link, and see what Otto makes of the documents they
-      send. Nothing reaches the accounting platform until you've reviewed it,
-      unless you turn on auto-publish for a supplier.
+      send. Nothing reaches the accounting platform until you've reviewed it.
+      The exception is a bill or purchase credit note from a supplier you've
+      turned on auto-publish for, once it passes Otto's checks.
     </p>
   </CaptureTrialCta>
 </CapturePageLayout>

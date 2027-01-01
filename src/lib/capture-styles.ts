@@ -11,6 +11,8 @@ export const inlineLink =
 export const subheading = "text-2xl font-semibold text-primary-strong";
 
 export const bulletList = "list-disc space-y-2 pl-6 marker:text-primary-medium";
+export const numberedList =
+  "list-decimal space-y-2 pl-6 marker:text-primary-medium";
 
 // The pricing calculator's grid squares, shared by its server render and its
 // script so both draw the same square for each tier.

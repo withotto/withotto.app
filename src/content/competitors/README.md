@@ -47,7 +47,7 @@ scenarios:
     monthly:
       value: 100
       plan: Practice
-      billing: Monthly, per client
+      billing: Monthly
       inputs: # what was entered in the competitor's calculator
         clients: 10
       volumes: 1x0, 5x10, 3x30, 1x70 # the scenario's clients x documents a month, as read

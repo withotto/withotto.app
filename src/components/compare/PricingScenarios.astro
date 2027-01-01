@@ -149,25 +149,40 @@ const addOnRows = lineItemAddOn
           : []),
         ["committed", "with a commitment"],
       ] as [PriceOptionKey, string][]
-    ).map(([option, label]) => ({
-      label: `${name} from ${formatCheckedDate(lineItemAddOn.starts)}, ${label}`,
-      sources: collectSources([
-        ...optionRow(option).prices.filter(
-          (price): price is CompetitorScenarioPrice => price !== undefined,
-        ),
-        ...lineItemAddOn.facts.map((key) => facts[key]),
-      ]).sources,
-      totals: columns.map(({ scenario, prices }) =>
-        claimStatus(prices[option]) === "stated"
-          ? (prices[option]?.value as number) +
-            lineItemAddOnTotal(scenario, lineItemAddOn)
-          : null,
-      ),
-    }))
+    ).map(([option, label]) => {
+      const { prices, basis } = optionRow(option);
+      return {
+        label: `${name} from ${formatCheckedDate(lineItemAddOn.starts)}, ${label}`,
+        basis,
+        sources: collectSources([
+          ...prices.filter(
+            (price): price is CompetitorScenarioPrice => price !== undefined,
+          ),
+          ...lineItemAddOn.facts.map((key) => facts[key]),
+        ]).sources,
+        cells: columns.map(({ scenario }, index) => {
+          const price = prices[index];
+          return price && claimStatus(price) === "stated"
+            ? {
+                total:
+                  (price.value as number) +
+                  lineItemAddOnTotal(scenario, lineItemAddOn),
+                basis: `${price.plan}, ${price.billing}`,
+              }
+            : null;
+        }),
+      };
+    })
   : [];
 
 // Each scenario over the first year: Capture's monthly total twelve times,
 // and the offer's months followed by the standard committed price.
+const firstYearSources = collectSources(
+  [
+    ...optionRow("introductory").prices,
+    ...optionRow("committed").prices,
+  ].filter((price): price is CompetitorScenarioPrice => price !== undefined),
+).sources;
 const firstYear = offer
   ? columns.map(({ capture, prices }) => ({
       capture: (Math.round(capture * 100) * 12) / 100,
@@ -375,13 +390,23 @@ const whenWithoutCell =
                 source={{ sourceUrl: source.url, sourceName: source.name }}
               />
             ))}
+            {row.basis && (
+              <span class="mt-1 block text-sm font-normal hyphens-none text-default-soft">
+                {row.basis}
+              </span>
+            )}
             <span class="mt-1 block text-sm font-normal hyphens-none text-default-soft">
               {`Our calculation, with ${lineItemAddOn?.name}`}
             </span>
           </th>
-          {row.totals.map((total) => (
+          {row.cells.map((total) => (
             <td class:list={[priceCell, "font-semibold"]}>
-              {total === null ? "Not stated" : pounds(total)}
+              {total === null ? "Not stated" : pounds(total.total)}
+              {total !== null && row.basis === null && (
+                <span class="mt-1 block text-sm font-normal text-default-soft">
+                  {total.basis}
+                </span>
+              )}
             </td>
           ))}
         </tr>
@@ -395,7 +420,7 @@ const whenWithoutCell =
     </p>
   )}
   <p class="mt-6 text-base text-default-soft">
-    {`Every price excludes VAT and is for one month. Otto Capture's totals come from its pricing tiers, and include line item extraction on every document. ${name}'s are the cheapest its own published pricing gives for the same clients on a plan that does the same work, with no commitment and with one, on the plan and billing basis shown.${offer ? ` The offer row is the discounted price for the first ${offer.months} months of the commitment.` : ""}`}
+    {`Every price is the total for all the clients in its column for one month, excluding VAT. Otto Capture's totals come from its pricing tiers, and include line item extraction on every document. ${name}'s are the cheapest its own published pricing gives for the same clients on a plan that does the same work, with no commitment and with one, on the plan and billing basis shown.${offer ? ` The offer row is the discounted price for the first ${offer.months} months of the commitment.` : ""}`}
   </p>
   {firstYear && offer && (
     <div class="mt-10">
@@ -435,6 +460,12 @@ const whenWithoutCell =
           <tr>
             <th scope="row" class:list={[cell, "font-semibold"]}>
               {name}
+              {firstYearSources.map((source) => (
+                <SourceRef
+                  competitor={competitor}
+                  source={{ sourceUrl: source.url, sourceName: source.name }}
+                />
+              ))}
             </th>
             {firstYear.map(({ competitor: total }) => (
               <td class:list={[yearCell, "font-semibold"]}>{pounds(total)}</td>

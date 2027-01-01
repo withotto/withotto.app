@@ -16,6 +16,7 @@ import {
   licenceCost,
   lineItemAddOnTotal,
   mixLabel,
+  NOT_PUBLISHED,
   offerIsOpen,
   pricingScenarios,
   receivedNote,
@@ -334,6 +335,12 @@ describe("competitorSchema", () => {
       withPrices({ committed: { ...price, offer } }).some((m) =>
         m.includes("only for an introductory price"),
       ),
+    );
+    assert.ok(
+      withPrices({
+        introductory: { ...price, value: NOT_PUBLISHED, offer },
+        committed: price,
+      }).some((m) => m.includes("offer needs a published")),
     );
   });
 

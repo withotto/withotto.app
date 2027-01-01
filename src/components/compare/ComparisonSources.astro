@@ -4,6 +4,7 @@
 // the table, the scenarios and the prose. The surrounding section belongs to
 // the page.
 import SourceLink from "@components/compare/SourceLink.astro";
+import { numberedList } from "@lib/capture-styles";
 import { collectSources, competitorFacts } from "@lib/compare";
 import type { CollectionEntry } from "astro:content";
 
@@ -17,7 +18,7 @@ const { sources } = collectSources(competitorFacts(competitor.data));
 ---
 
 {sources.length > 0 && (
-  <ol class="list-decimal space-y-2 pl-6 text-base marker:text-primary-medium">
+  <ol class:list={[numberedList, "text-base"]}>
     {sources.map((source, index) => (
       <li id={`source-${index + 1}`} value={index + 1} class="scroll-mt-8">
         <SourceLink
