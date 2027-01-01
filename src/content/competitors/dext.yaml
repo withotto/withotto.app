@@ -1,0 +1,462 @@
+# Facts the Otto Capture vs Dext page states about Dext, each from Dext's own
+# published pages. See README.md in this folder to correct one.
+name: Dext
+published: true
+
+# One claim per comparison row in src/lib/compare.ts.
+claims:
+  platforms:
+    value: Over 36 accounting platforms, including Xero, QuickBooks Online, Sage and FreeAgent
+    sourceUrl: https://help.dext.com/en/articles/416727-getting-started-with-dext-for-accountants-and-bookkeepers
+    sourceName: "Dext help: Getting started with Dext for accountants and bookkeepers"
+    checked: "2026-12-31"
+    quote: Dext integrates with over 36 accounting platforms including Xero, QuickBooks Online, Sage, and FreeAgent.
+  published-documents:
+    value: "On Xero, for example: purchases as bills, expense claims or bank transactions, and sales as sales invoices or bank transactions"
+    sourceUrl: https://help.dext.com/en/articles/377055-how-to-publish-documents-to-xero
+    sourceName: "Dext help: How to publish documents to Xero"
+    checked: "2026-12-31"
+    # The article puts an invisible zero-width space (\u200b) between its
+    # purchase and sales sections, so the quote carries it too.
+    quote: "Purchases - for unpaid and paid bills. Items appear in Xero under Purchases > Bills to pay. Classic Expense Claims - for expenses paid personally by employees that need reimbursement. Items publish as Draft due to Xero API limitations. Bank Accounts - for expenses already paid from a business bank account. Items publish as Spend Money transactions. ​ Sales publishing destinations Sales items publish to Xero's Sales section by default. You can also publish to Bank Accounts for immediately reconciled transactions. The 2 available destinations are: Sales - for managing invoices and customer payments. Items appear in Xero under Sales > Invoices."
+  pricing:
+    value: "Per client, per month, on one of three plans: Solo, Essentials or Advanced"
+    sourceUrl: https://dext.com/uk/partner/pricing
+    sourceName: "Dext pricing for accountants and bookkeepers"
+    checked: "2026-12-31"
+    quote: "Solo For sole traders and landlords clients who need to comply with MTD IT and aren’t VAT registered. From £2.50 Per client / Per Month Excludes VAT, Annual subscription, billed monthly £12.50 total − clients + (5 clients minimum) Book a demo Start a 14-day trial Essentials Capture, process and publish accurate bookkeeping data with intelligent workflows. From £12.00 £6.00 Per client / Per Month for first 6 months Excludes VAT, Annual subscription, billed monthly £120.00 total − clients + (10 clients minimum) Book a demo & save 50% Start a 14-day trial Most Popular Advanced"
+  inactive-clients:
+    value: "Charged as one of the plan's client seats; deactivating a client frees its seat but doesn't reduce the cost"
+    sourceUrl: https://help.dext.com/en/articles/216169-how-to-manage-your-dext-practice-subscription
+    sourceName: "Dext help: How to manage your Dext practice subscription"
+    checked: "2026-12-31"
+    quote: "Disconnecting or deactivating clients frees up client seats, but doesn't reduce your client limit or cost."
+  line-items:
+    value: "Extracted using credits, with an allowance in each plan and usage beyond it charged pay-as-you-go or through a prepaid bundle"
+    sourceUrl: https://help.dext.com/en/articles/936865-credits-and-client-usage-on-your-dext-practice-plan
+    sourceName: "Dext help: Credits and client usage on your Dext practice plan"
+    checked: "2026-12-31"
+    quote: "Once your included allowance runs out, usage continues at the pay-as-you-go rate for that credit type. Dext bills it as overage on your next invoice, on a line such as Bank Statement Extraction Overage. If nothing else is due that period, the overage comes on an invoice of its own. You can read what each line on your practice invoice means A prepaid bundle gives you a set number of credits each month at a discounted rate, on top of your included allowance"
+  duplicates:
+    value: Checks Cost documents for duplicates. Deletes or flags a suspected duplicate, depending on the mode you choose.
+    sourceUrl: https://help.dext.com/en/articles/216124-how-dext-handles-duplicate-cost-documents
+    sourceName: "Dext help: How Dext handles duplicate Cost documents"
+    checked: "2026-12-31"
+    quote: Duplicate detection stops the same Cost document from being processed more than once. Depending on the mode you choose, Dext either deletes a suspected duplicate straight away or flags it so you can decide.
+  coding:
+    value: "Auto-categorisation sets each Cost item's category from how you've categorised similar ones, applying any supplier rules first"
+    sourceUrl: https://help.dext.com/en/articles/416739-how-dext-auto-categorises-your-costs-items
+    sourceName: "Dext help: How Dext auto-categorises your Costs items"
+    checked: "2026-12-31"
+    quote: "When Auto-categorisation is enabled, Dext uses machine learning to analyse your previously categorised items and automatically apply the most relevant category to new documents. If you’ve set up supplier rules, Dext will apply those rules first when assigning categories."
+  auto-publish:
+    value: "By supplier, customer, payment method, or the whole account, and through Dext AI Assist on conditions such as supplier and amount together"
+    sourceUrl: https://help.dext.com/en/articles/377051-how-to-use-auto-publish-in-dext
+    sourceName: "Dext help: How to use auto-publish in Dext"
+    checked: "2026-12-31"
+    quote: "Auto-publish helps reduce manual work by publishing eligible items automatically, based on rules you set for suppliers, customers, payment methods, or your entire account. Auto-publish works alongside Supplier and Customer rules, Payment method rules, and Smart split, allowing transactions to be coded and published with no manual editing. Dext AI Assist can also auto-publish documents using guidance rules that combine conditions such as supplier and amount."
+  client-submission:
+    value: Upload, the Dext mobile app, email to the client account's own address, Fetch from supplier portals and inboxes, or WhatsApp
+    sourceUrl: https://help.dext.com/en/articles/416727-getting-started-with-dext-for-accountants-and-bookkeepers
+    sourceName: "Dext help: Getting started with Dext for accountants and bookkeepers"
+    checked: "2026-12-31"
+    quote: Direct upload — drag and drop files or upload from a computer via the web app Mobile app — photograph receipts on the go; they appear in Dext immediately Email-in — each account has a unique email address; forward documents directly to it, or share it with suppliers Fetch — Dext automatically retrieves invoices from supplier portals and inboxes on a schedule WhatsApp — send document images via WhatsApp
+  missing-receipts:
+    value: "Asks the client for documents by notification in the Dext mobile app or, using its browser extension in Xero, by email"
+    sourceUrl: https://help.dext.com/en/articles/211917-using-dextension-with-xero
+    sourceName: "Dext help: Using Dextension with Xero"
+    checked: "2026-12-31"
+    quote: "Send a customisable request by email via Gmail or Outlook Download a CSV of your selection Send a notification to the client via the Dext mobile app The recipient gets a precise list of what's needed and a link to the Dext web or mobile app to take action."
+  free-trial:
+    value: 14 days, with no payment details required
+    sourceUrl: https://help.dext.com/en/articles/416727-getting-started-with-dext-for-accountants-and-bookkeepers
+    sourceName: "Dext help: Getting started with Dext for accountants and bookkeepers"
+    checked: "2026-12-31"
+    quote: If you don't have an account yet, go to app.dext.com/en/signups, select For practices, and start a free 14-day trial. No payment details required.
+
+# Facts the page states in prose.
+facts:
+  supplier-rules:
+    value: Supplier and customer rules set default coding, which is applied to every future document from that supplier
+    sourceUrl: https://help.dext.com/en/articles/416727-getting-started-with-dext-for-accountants-and-bookkeepers
+    sourceName: "Dext help: Getting started with Dext for accountants and bookkeepers"
+    checked: "2026-12-31"
+    quote: "Supplier and customer rules — set default coding for any supplier or customer: account code, tax rate, payment method, description, and more. Every future document from that supplier is categorised automatically."
+  practice-plans:
+    value: "Practice Essentials and Practice Advanced come on an annual or a monthly term, for at least 10 clients"
+    sourceUrl: https://help.dext.com/en/articles/216169-how-to-manage-your-dext-practice-subscription
+    sourceName: "Dext help: How to manage your Dext practice subscription"
+    checked: "2026-12-31"
+    quote: "Dext offers two practice plans, Practice Essentials and Practice Advanced. Both are available on an annual paid monthly or monthly paid monthly billing term, with a minimum of 10 clients."
+  essentials-plan:
+    value: "Practice Essentials captures, processes and publishes bookkeeping data"
+    sourceUrl: https://dext.com/uk/partner/pricing
+    sourceName: "Dext pricing for accountants and bookkeepers"
+    checked: "2026-12-31"
+    quote: "Capture, process and publish accurate bookkeeping data with intelligent workflows."
+  advanced-plan:
+    value: "Practice Advanced adds an AI connector, advanced workflows and practice insights"
+    sourceUrl: https://dext.com/uk/partner/pricing
+    sourceName: "Dext pricing for accountants and bookkeepers"
+    checked: "2026-12-31"
+    quote: "Everything in Essentials, plus AI connector, advanced workflows and practice insights to scale your productivity and profitability."
+  solo-price:
+    value: "Solo starts at £2.50 per client per month on an annual subscription, for at least 5 clients"
+    sourceUrl: https://dext.com/uk/partner/pricing
+    sourceName: "Dext pricing for accountants and bookkeepers"
+    checked: "2026-12-31"
+    quote: "£2.50 Per client / Per Month Excludes VAT, Annual subscription, billed monthly £12.50 total − clients + (5 clients minimum)"
+  solo-scope:
+    value: "It's for sole traders and landlords who aren't VAT registered and don't use accounting software such as Xero or QuickBooks"
+    sourceUrl: https://help.dext.com/en/articles/377060-getting-started-with-dext-solo
+    sourceName: "Dext help: Getting started with Dext Solo"
+    checked: "2026-12-31"
+    quote: "Solo is designed for clients who are sole traders or unincorporated landlords - not incorporated, not VAT-registered, and not using integrated accounting software like Xero or QuickBooks."
+  receipt-bank:
+    value: Dext was called Receipt Bank, then Dext Prepare
+    sourceUrl: https://dext.com/uk/receipt-bank
+    sourceName: "Dext: Receipt Bank is now Dext"
+    checked: "2026-12-31"
+    quote: Receipt Bank became Dext Prepare, and Dext Prepare is now simply Dext.
+  unlimited-extraction:
+    value: "No limit on the documents extracted for clients on a practice plan"
+    sourceUrl: https://help.dext.com/en/articles/216169-how-to-manage-your-dext-practice-subscription
+    sourceName: "Dext help: How to manage your Dext practice subscription"
+    checked: "2026-12-31"
+    quote: "Unlimited document extraction for every Business and Dext Solo client on your practice plan."
+  line-item-allowance:
+    value: "line item extraction on 1 document per business client seat each billing period"
+    sourceUrl: https://help.dext.com/en/articles/936865-credits-and-client-usage-on-your-dext-practice-plan
+    sourceName: "Dext help: Credits and client usage on your Dext practice plan"
+    checked: "2026-12-31"
+    quote: "For example, a practice with 15 Business seats and 5 Self-employed (Dext Solo) seats gets this allowance each billing period: Bank Statement Extraction: 100 sheets (20 × 5) Supplier Statement Extraction, Line Item Extraction and Boost: 15 each (15 × 1)"
+  bank-statements:
+    value: Extracts the transactions from uploaded PDF bank statements
+    sourceUrl: https://help.dext.com/en/articles/416727-getting-started-with-dext-for-accountants-and-bookkeepers
+    sourceName: "Dext help: Getting started with Dext for accountants and bookkeepers"
+    checked: "2026-12-31"
+    quote: Bank statement extraction — upload PDF bank statements and Dext extracts the transactions
+  bank-sync:
+    value: "Imports bank transactions from connected accounting software, such as Xero"
+    sourceUrl: https://help.dext.com/en/articles/105726-the-bank-workspace-in-dext
+    sourceName: "Dext help: The Bank workspace in Dext"
+    checked: "2026-12-31"
+    quote: "If you're connected to Xero, Sage Accounting, or MYOB, you can stop Dext importing bank accounts and bank transactions by turning off Sync bank data in the connection settings."
+  supplier-fetch:
+    value: Fetches invoices from supplier portals and inboxes on a schedule
+    sourceUrl: https://help.dext.com/en/articles/416727-getting-started-with-dext-for-accountants-and-bookkeepers
+    sourceName: "Dext help: Getting started with Dext for accountants and bookkeepers"
+    checked: "2026-12-31"
+    quote: Fetch — Dext automatically retrieves invoices from supplier portals and inboxes on a schedule
+  solo-plan:
+    value: "A Solo plan for clients who are sole traders and landlords subject to Making Tax Digital for Income Tax and not VAT registered"
+    sourceUrl: https://dext.com/uk/partner/pricing
+    sourceName: "Dext pricing for accountants and bookkeepers"
+    checked: "2026-12-31"
+    quote: "For sole traders and landlords clients who need to comply with MTD IT and aren’t VAT registered."
+  expenses:
+    value: Employee expense management and GPS mileage tracking
+    sourceUrl: https://dext.com/uk/partner/pricing
+    sourceName: Dext pricing for accountants and bookkeepers
+    checked: "2026-12-31"
+    quote: Expense management Employee expense management Mileage tracking (GPS)
+  ai-assist-core:
+    value: "Core guidance, a library of ready-made rules written by Dext, is free"
+    sourceUrl: https://help.dext.com/en/articles/701546-dext-ai-assist-core-guidance
+    sourceName: "Dext help: Dext AI Assist core guidance"
+    checked: "2026-12-31"
+    quote: "Core guidance is a library of guidance items, already set up by Dext, designed around standard business activities shaped by regional law and compliance standards — for example, HMRC requirements in the UK. It's free of charge and read-only."
+  ai-assist-custom:
+    value: "With a paid licence, it also drafts rules from how you work"
+    sourceUrl: https://help.dext.com/en/articles/615879-dext-ai-assist-account-guidance
+    sourceName: "Dext help: Dext AI Assist account guidance"
+    checked: "2026-12-31"
+    quote: "Dext AI Assist creates guidance for your account automatically, based on how you work. You don’t need to start it yourself. AI Assist starts creating guidance once the account has a licence and at least 25 edited documents."
+  ai-assist-lines:
+    value: "It can set a different category for each line of a document, which also needs Line Item Extraction"
+    sourceUrl: https://help.dext.com/en/articles/500051-what-is-dext-ai-assist
+    sourceName: "Dext help: What is Dext AI Assist?"
+    checked: "2026-12-31"
+    quote: "Line-by-line categories: Sets a different category for each line item based on its product name or description. For example, on a stationery supplier’s invoice, lines for paper go to “Stationery” and lines for toner go to “Printing”. Requires Line Item Extraction."
+  ai-assist-price:
+    value: "£5 per client per month with uncapped usage, on a launch offer that ends on 31 January 2027"
+    sourceUrl: https://help.dext.com/en/articles/615854-getting-started-with-dext-ai-assist
+    sourceName: "Dext help: Getting started with Dext AI Assist"
+    checked: "2026-12-31"
+    quote: "Dext AI Assist is available on a launch offer with uncapped usage until 31 January 2027. Pricing per client per month: £5 (UK)"
+  ai-assist-february:
+    value: "From 1 February 2027, £5 per client per month covers 10,000 credits, £10 covers 20,000, and £15 covers 30,000"
+    sourceUrl: https://help.dext.com/en/articles/886626-how-does-dext-ai-assist-pricing-work-from-february-2027
+    sourceName: "Dext help: How does Dext AI Assist pricing work from February 2027?"
+    checked: "2026-12-31"
+    quote: "From 1 February 2027: Licences: each client with AI Assist needs a licence size, and each size includes a set number of credits per month Credits: a client's credits are shared across AI Assist, Line Item Extraction, and Vault's AI features Recommendations: Dext recommends a licence size for each client, based on their usage You can keep the recommended licence, upgrade it, or switch AI Assist off for that client. AI Assist licence sizes and prices Each AI Assist licence size includes a monthly credit allowance and is charged per client, per month: Licence size Credits per month UK Europe Canada USA Australia South Africa Small 10,000 £5 €6 C$10 US$7 A$10 R111 Medium 20,000 £10 €12 C$20 US$14 A$20 R222 Large 30,000 £15"
+  ai-assist-credits:
+    value: "10,000 credits cover roughly 310 suggestions, or line item extraction on 33 documents"
+    sourceUrl: https://help.dext.com/en/articles/886626-how-does-dext-ai-assist-pricing-work-from-february-2027
+    sourceName: "Dext help: How does Dext AI Assist pricing work from February 2027?"
+    checked: "2026-12-31"
+    quote: "10,000 credits would give you roughly 310 AI Assist suggestions, or 33 line-item documents"
+  ai-assist-line-items:
+    value: "From 1 February 2027, line item extraction uses 300 credits per document for a client with Dext AI Assist"
+    sourceUrl: https://help.dext.com/en/articles/936865-credits-and-client-usage-on-your-dext-practice-plan
+    sourceName: "Dext help: Credits and client usage on your Dext practice plan"
+    checked: "2026-12-31"
+    quote: "From 1 February 2027, Line Item Extraction for a client with Dext AI Assist uses 300 credits per document from that client's AI Assist licence"
+  ai-assist-extra:
+    value: "Above 30,000 credits, each extra 10,000 a month costs £5"
+    sourceUrl: https://help.dext.com/en/articles/886626-how-does-dext-ai-assist-pricing-work-from-february-2027
+    sourceName: "Dext help: How does Dext AI Assist pricing work from February 2027?"
+    checked: "2026-12-31"
+    quote: "Above Large, each extra 10,000 credits per month costs £5"
+  line-items-by-supplier:
+    value: "It's turned on by supplier"
+    sourceUrl: https://help.dext.com/en/articles/416713-rules-and-automation-in-dext
+    sourceName: "Dext help: Rules and automation in Dext"
+    checked: "2026-12-31"
+    quote: "Line Item Extraction is also part of supplier rules. When enabled for a supplier, Dext extracts each individual line item from their documents rather than treating the document as a single total."
+  allowance-shared:
+    value: "The allowance is shared across every client"
+    sourceUrl: https://help.dext.com/en/articles/936865-credits-and-client-usage-on-your-dext-practice-plan
+    sourceName: "Dext help: Credits and client usage on your Dext practice plan"
+    checked: "2026-12-31"
+    quote: "Your included credits are shared across all your client accounts"
+  business-line-item-rate:
+    value: "£0.40 per document pay-as-you-go on annual billing"
+    sourceUrl: https://dext.com/uk/business/pricing/extraction-pricing
+    sourceName: "Dext extraction pricing for businesses"
+    checked: "2026-12-31"
+    quote: "Line Item Extraction Pull every line from invoices, receipts, and bills Learn more Monthly Annual 20% off CHOOSE YOUR BUNDLE SIZE 50 documents / month MONTHLY COST £16.50 ( £0.33 per document ) GBP, Excludes VAT, £198.00 billed annually YOU SAVE VS PAY-AS-YOU-GO £3.50 / month 18% OFF PAYG Bundle cost £16.50 (£0.33/doc) Same volume at PAYG £20.00 (£0.40/doc)"
+  offer-discount:
+    value: "50% off the list price for the first 6 monthly payments"
+    sourceUrl: https://dext.com/uk/45-day-money-back-terms-and-conditions
+    sourceName: "Dext: Eligibility criteria for UK offers"
+    checked: "2026-12-31"
+    quote: "You pay 50% of the list price per client licence for your first 6 monthly payments."
+  offer-dates:
+    value: "Open to UK practices that sign a Dext contract between 5 December 2026 and 4 March 2027"
+    sourceUrl: https://dext.com/uk/45-day-money-back-terms-and-conditions
+    sourceName: "Dext: Eligibility criteria for UK offers"
+    checked: "2026-12-31"
+    quote: "The Offers are available to eligible Partners who sign a Dext contract between 5 December 2026 and 4 March 2027 (inclusive) (“Offer Period”). We may withdraw or change the Offers for new sign-ups at any time. This will not affect Partners who have already signed up under an Offer. WHO IS ELIGIBLE To be eligible for an Offer, a practice must meet all of the following criteria: Accounting and bookkeeping practices based in the UK"
+  offer-eligibility:
+    value: "It needs an annual subscription, and no active Dext account in the 90 days before signing"
+    sourceUrl: https://dext.com/uk/45-day-money-back-terms-and-conditions
+    sourceName: "Dext: Eligibility criteria for UK offers"
+    checked: "2026-12-31"
+    quote: "It has not had an active Dext account at any time in the 90 days before signing their contract; and It signs up to an annual subscription paid monthly within the Offer Period."
+  offer-add-ons:
+    value: "The discount doesn't apply to add-ons, such as Dext AI Assist"
+    sourceUrl: https://dext.com/uk/45-day-money-back-terms-and-conditions
+    sourceName: "Dext: Eligibility criteria for UK offers"
+    checked: "2026-12-31"
+    quote: "The discount does not apply to add-ons, such as Dext AI Assist and supplementary tokens."
+
+# How Dext AI Assist pays for line item extraction from 1 February 2027. The
+# page adds it to the plan prices below; the figures are those facts' own.
+lineItemAddOn:
+  name: Dext AI Assist
+  starts: "2027-02-01"
+  creditsPerDocument: 300
+  licences:
+    - credits: 10000
+      price: 5
+    - credits: 20000
+      price: 10
+    - credits: 30000
+      price: 15
+  extra:
+    credits: 10000
+    price: 5
+  includedPerSeat: 1
+  facts:
+    - ai-assist-february
+    - ai-assist-line-items
+    - ai-assist-extra
+    - line-item-allowance
+    - allowance-shared
+
+# Essentials prices from Dext's pricing calculator, which gives a monthly total
+# for a number of clients. Dext prices per client seat with unlimited document
+# extraction, so the scenario's document volumes don't change the price; they
+# are recorded in `volumes` like every other competitor's. Line item
+# extraction uses credits beyond the plan's allowance, at a pay-as-you-go rate Dext shows only
+# inside its app, so the prices with it are not published.
+#
+# While Dext's half-price offer runs (`introductory`), the calculator totals
+# only the discounted price, beside the standard price per client. The
+# `committed` totals are that standard price times the number of clients.
+scenarios:
+  clients-10:
+    monthly:
+      value: 189.74
+      plan: Essentials
+      billing: Monthly subscription, billed monthly
+      inputs:
+        clients: 10
+        billing: monthly
+      volumes: 1x0, 5x10, 3x30, 1x70
+      sourceUrl: https://dext.com/uk/partner/pricing
+      sourceName: Dext pricing for accountants and bookkeepers
+      checked: "2026-12-31"
+      quote: £18.97 Per client / Per Month Excludes VAT, Monthly subscription, billed monthly £189.74 total
+    monthly-with-line-items:
+      value: not published
+      sourceUrl: https://help.dext.com/en/articles/936865-credits-and-client-usage-on-your-dext-practice-plan
+      sourceName: "Dext help: Credits and client usage on your Dext practice plan"
+      checked: "2026-12-31"
+      quote: "For each credit type, the section shows the pay-as-you-go price, how much of your included allowance and pre-paid bundle you've used, and your total usage."
+    introductory:
+      value: 82.50
+      offer:
+        months: 6
+        ends: "2027-03-04"
+      plan: Essentials
+      billing: Annual subscription, billed monthly
+      inputs:
+        clients: 10
+        billing: annual
+      volumes: 1x0, 5x10, 3x30, 1x70
+      sourceUrl: https://dext.com/uk/partner/pricing
+      sourceName: Dext pricing for accountants and bookkeepers
+      checked: "2026-12-31"
+      quote: "£8.25 Per client / Per Month for first 6 months Excludes VAT, Annual subscription, billed monthly £82.50 total"
+    introductory-with-line-items:
+      value: not published
+      sourceUrl: https://help.dext.com/en/articles/936865-credits-and-client-usage-on-your-dext-practice-plan
+      sourceName: "Dext help: Credits and client usage on your Dext practice plan"
+      checked: "2026-12-31"
+      quote: "For each credit type, the section shows the pay-as-you-go price, how much of your included allowance and pre-paid bundle you've used, and your total usage."
+    committed:
+      value: 165
+      plan: Essentials
+      billing: Annual subscription, billed monthly
+      inputs:
+        clients: 10
+        billing: annual
+      volumes: 1x0, 5x10, 3x30, 1x70
+      sourceUrl: https://dext.com/uk/partner/pricing
+      sourceName: Dext pricing for accountants and bookkeepers
+      checked: "2026-12-31"
+      quote: "From £16.50 £8.25 Per client / Per Month for first 6 months Excludes VAT, Annual subscription, billed monthly"
+    committed-with-line-items:
+      value: not published
+      sourceUrl: https://help.dext.com/en/articles/936865-credits-and-client-usage-on-your-dext-practice-plan
+      sourceName: "Dext help: Credits and client usage on your Dext practice plan"
+      checked: "2026-12-31"
+      quote: "For each credit type, the section shows the pay-as-you-go price, how much of your included allowance and pre-paid bundle you've used, and your total usage."
+  clients-25:
+    monthly:
+      value: 319.10
+      plan: Essentials
+      billing: Monthly subscription, billed monthly
+      inputs:
+        clients: 25
+        billing: monthly
+      volumes: 2x0, 13x10, 7x30, 3x70
+      sourceUrl: https://dext.com/uk/partner/pricing
+      sourceName: Dext pricing for accountants and bookkeepers
+      checked: "2026-12-31"
+      quote: £12.76 Per client / Per Month Excludes VAT, Monthly subscription, billed monthly £319.10 total
+    monthly-with-line-items:
+      value: not published
+      sourceUrl: https://help.dext.com/en/articles/936865-credits-and-client-usage-on-your-dext-practice-plan
+      sourceName: "Dext help: Credits and client usage on your Dext practice plan"
+      checked: "2026-12-31"
+      quote: "For each credit type, the section shows the pay-as-you-go price, how much of your included allowance and pre-paid bundle you've used, and your total usage."
+    introductory:
+      value: 138.75
+      offer:
+        months: 6
+        ends: "2027-03-04"
+      plan: Essentials
+      billing: Annual subscription, billed monthly
+      inputs:
+        clients: 25
+        billing: annual
+      volumes: 2x0, 13x10, 7x30, 3x70
+      sourceUrl: https://dext.com/uk/partner/pricing
+      sourceName: Dext pricing for accountants and bookkeepers
+      checked: "2026-12-31"
+      quote: "£5.55 Per client / Per Month for first 6 months Excludes VAT, Annual subscription, billed monthly £138.75 total"
+    introductory-with-line-items:
+      value: not published
+      sourceUrl: https://help.dext.com/en/articles/936865-credits-and-client-usage-on-your-dext-practice-plan
+      sourceName: "Dext help: Credits and client usage on your Dext practice plan"
+      checked: "2026-12-31"
+      quote: "For each credit type, the section shows the pay-as-you-go price, how much of your included allowance and pre-paid bundle you've used, and your total usage."
+    committed:
+      value: 277.50
+      plan: Essentials
+      billing: Annual subscription, billed monthly
+      inputs:
+        clients: 25
+        billing: annual
+      volumes: 2x0, 13x10, 7x30, 3x70
+      sourceUrl: https://dext.com/uk/partner/pricing
+      sourceName: Dext pricing for accountants and bookkeepers
+      checked: "2026-12-31"
+      quote: "From £11.10 £5.55 Per client / Per Month for first 6 months Excludes VAT, Annual subscription, billed monthly"
+    committed-with-line-items:
+      value: not published
+      sourceUrl: https://help.dext.com/en/articles/936865-credits-and-client-usage-on-your-dext-practice-plan
+      sourceName: "Dext help: Credits and client usage on your Dext practice plan"
+      checked: "2026-12-31"
+      quote: "For each credit type, the section shows the pay-as-you-go price, how much of your included allowance and pre-paid bundle you've used, and your total usage."
+  clients-50:
+    monthly:
+      value: 534.70
+      plan: Essentials
+      billing: Monthly subscription, billed monthly
+      inputs:
+        clients: 50
+        billing: monthly
+      volumes: 5x0, 24x10, 14x30, 5x70, 2x150
+      sourceUrl: https://dext.com/uk/partner/pricing
+      sourceName: Dext pricing for accountants and bookkeepers
+      checked: "2026-12-31"
+      quote: £10.69 Per client / Per Month Excludes VAT, Monthly subscription, billed monthly £534.70 total
+    monthly-with-line-items:
+      value: not published
+      sourceUrl: https://help.dext.com/en/articles/936865-credits-and-client-usage-on-your-dext-practice-plan
+      sourceName: "Dext help: Credits and client usage on your Dext practice plan"
+      checked: "2026-12-31"
+      quote: "For each credit type, the section shows the pay-as-you-go price, how much of your included allowance and pre-paid bundle you've used, and your total usage."
+    introductory:
+      value: 232.50
+      offer:
+        months: 6
+        ends: "2027-03-04"
+      plan: Essentials
+      billing: Annual subscription, billed monthly
+      inputs:
+        clients: 50
+        billing: annual
+      volumes: 5x0, 24x10, 14x30, 5x70, 2x150
+      sourceUrl: https://dext.com/uk/partner/pricing
+      sourceName: Dext pricing for accountants and bookkeepers
+      checked: "2026-12-31"
+      quote: "£4.65 Per client / Per Month for first 6 months Excludes VAT, Annual subscription, billed monthly £232.50 total"
+    introductory-with-line-items:
+      value: not published
+      sourceUrl: https://help.dext.com/en/articles/936865-credits-and-client-usage-on-your-dext-practice-plan
+      sourceName: "Dext help: Credits and client usage on your Dext practice plan"
+      checked: "2026-12-31"
+      quote: "For each credit type, the section shows the pay-as-you-go price, how much of your included allowance and pre-paid bundle you've used, and your total usage."
+    committed:
+      value: 465
+      plan: Essentials
+      billing: Annual subscription, billed monthly
+      inputs:
+        clients: 50
+        billing: annual
+      volumes: 5x0, 24x10, 14x30, 5x70, 2x150
+      sourceUrl: https://dext.com/uk/partner/pricing
+      sourceName: Dext pricing for accountants and bookkeepers
+      checked: "2026-12-31"
+      quote: "From £9.30 £4.65 Per client / Per Month for first 6 months Excludes VAT, Annual subscription, billed monthly"
+    committed-with-line-items:
+      value: not published
+      sourceUrl: https://help.dext.com/en/articles/936865-credits-and-client-usage-on-your-dext-practice-plan
+      sourceName: "Dext help: Credits and client usage on your Dext practice plan"
+      checked: "2026-12-31"
+      quote: "For each credit type, the section shows the pay-as-you-go price, how much of your included allowance and pre-paid bundle you've used, and your total usage."

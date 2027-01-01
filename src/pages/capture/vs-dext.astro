@@ -1,0 +1,350 @@
+---
+// Otto Capture vs Dext (brief /capture/vs-dext/ v1). Every fact about Dext in
+// this page's prose goes through `Claim`, from src/content/competitors/dext.yaml,
+// so it is sourced, dated and checked by the claim-age rule. Prose without a
+// claim states only our own view or Capture's facts.
+import CapturePageLayout from "@layouts/CapturePageLayout.astro";
+import CaptureHero from "@components/capture/CaptureHero.astro";
+import CaptureSection from "@components/capture/CaptureSection.astro";
+import CaptureTrialCta from "@components/capture/CaptureTrialCta.astro";
+import CheckedOn from "@components/compare/CheckedOn.astro";
+import Claim from "@components/compare/Claim.astro";
+import ComparisonLinks from "@components/compare/ComparisonLinks.astro";
+import ComparisonSources from "@components/compare/ComparisonSources.astro";
+import ComparisonTable from "@components/compare/ComparisonTable.astro";
+import CorrectionsInvite from "@components/compare/CorrectionsInvite.astro";
+import PricingScenarios from "@components/compare/PricingScenarios.astro";
+import { bulletList, inlineLink } from "@lib/capture-styles";
+import { pricingTiers } from "@lib/capture";
+import { clientCost } from "@lib/capture-estimate";
+import {
+  captureTotal,
+  competitorFacts,
+  firstYearTotal,
+  offerIsOpen,
+  oldestChecked,
+  pricingScenarios,
+} from "@lib/compare";
+import { getEntry } from "astro:content";
+
+const dext = await getEntry("competitors", "dext");
+if (!dext) {
+  throw new Error("src/content/competitors/dext.yaml is missing.");
+}
+const lastChecked = oldestChecked(
+  competitorFacts(dext.data).map((fact) => fact.checked),
+);
+
+// The scenarios where Dext's current offer costs less than Capture over the
+// first year, as "25 clients and 50 clients". Empty once the offer closes, so
+// a build after its last day drops every mention of it.
+const today = new Date().toISOString().slice(0, 10);
+const offerOpen = pricingScenarios.every(({ key }) => {
+  const offer = dext.data.scenarios[key]?.introductory?.offer;
+  return offer !== undefined && offerIsOpen(offer, today);
+});
+const cheaperOnOffer = pricingScenarios.flatMap((scenario) => {
+  const prices = dext.data.scenarios[scenario.key];
+  const offer = prices?.introductory?.offer;
+  if (!offerOpen || !offer) return [];
+  const capture = captureTotal(scenario, (documents) =>
+    clientCost(pricingTiers, documents),
+  );
+  const total = firstYearTotal(
+    prices.introductory?.value as number,
+    prices.committed?.value as number,
+    offer.months,
+  );
+  return total < capture * 12 ? [scenario.label] : [];
+});
+const cheaperLabels = new Intl.ListFormat("en-GB").format(cheaperOnOffer);
+
+const description =
+  "Otto Capture and Dext compared for accounting practices: features, prices at 10, 25 and 50 clients, and who Dext suits better, from Dext's own pages.";
+
+const breadcrumbs = [
+  { name: "With Otto", path: "/" },
+  { name: "Otto Capture", path: "/capture/" },
+  { name: "Otto Capture vs Dext", path: "/capture/vs-dext/" },
+];
+---
+
+<CapturePageLayout
+  title="Otto Capture vs Dext"
+  description={description}
+  breadcrumbs={breadcrumbs}>
+  <CaptureHero title="Otto Capture vs Dext">
+    How the two compare for an accounting or bookkeeping practice, with every
+    fact about Dext taken from Dext's own pages.
+    <Fragment slot="after-cta">
+      <p>
+        We make Otto Capture, so this page sticks to what each product does and
+        what it costs, and leaves the choice to you.{" "}
+        <Claim competitor={dext} claim="receipt-bank" after="." />
+      </p>
+      <p>
+        This page compares the two for the same job: reading the receipts and
+        bills your clients send, and publishing them to their accounting
+        platform. The table below sets out how each one charges, whether line
+        item extraction (reading each line of a document, not just the total)
+        costs extra, and which accounting platforms it connects to, with a link
+        to the Dext page behind each fact.
+      </p>
+      {lastChecked && (
+        <p class="text-base text-default-soft">
+          We last checked Dext's pages on <CheckedOn date={lastChecked} />.
+        </p>
+      )}
+    </Fragment>
+  </CaptureHero>
+
+  <CaptureSection
+    title="Feature by feature"
+    icon="hugeicons:left-to-right-list-bullet"
+    width="default">
+    <ComparisonTable competitor={dext} />
+    <p>
+      Dext also codes by rule:{" "}
+      <Claim competitor={dext} claim="supplier-rules" after="." />
+    </p>
+    <p>
+      Its AI tool is Dext AI Assist.{" "}
+      <Claim competitor={dext} claim="ai-assist-core" after="." />{" "}
+      <Claim competitor={dext} claim="ai-assist-custom" after="." />{" "}
+      <Claim competitor={dext} claim="ai-assist-lines" after="." />
+    </p>
+  </CaptureSection>
+
+  <CaptureSection
+    title="Prices at 10, 25 and 50 clients"
+    tone="soft"
+    icon="hugeicons:coins-01"
+    width="default">
+    <div class="mx-auto max-w-3xl space-y-4">
+      <p>How each tool charges:</p>
+      <ul class={bulletList}>
+        <li>
+          <strong>Otto Capture:</strong> each client is charged at whichever of
+          three tiers is cheapest for the documents it published that month.
+          Line item extraction is included for every document. A client with
+          nothing published costs nothing. The tiers are in{" "}
+          <a href="/capture/#pricing" class={inlineLink}>
+            Otto Capture's pricing
+          </a>
+          .
+        </li>
+        <li>
+          <strong>Dext:</strong>{" "}
+          <Claim competitor={dext} claim="pricing" after="." />
+        </li>
+        <li>
+          <strong>Dext's plans:</strong>{" "}
+          <Claim competitor={dext} claim="practice-plans" after="." />{" "}
+          <Claim competitor={dext} claim="essentials-plan" after="." />{" "}
+          <Claim competitor={dext} claim="advanced-plan" after="." /> The prices
+          below are for Practice Essentials.
+        </li>
+        <li>
+          <strong>Dext Solo:</strong>{" "}
+          <Claim competitor={dext} claim="solo-price" after="." />{" "}
+          <Claim competitor={dext} claim="solo-scope" after="." /> We left it
+          out of the prices below, because our examples are clients whose
+          documents go to their accounting software.
+        </li>
+        <li>
+          <strong>A Dext client that sends nothing:</strong>{" "}
+          <Claim competitor={dext} claim="inactive-clients" after="." />
+        </li>
+        <li>
+          <strong>Documents on Dext:</strong>{" "}
+          <Claim competitor={dext} claim="unlimited-extraction" after="." />
+        </li>
+        <li>
+          <strong>Line item extraction on Dext:</strong>{" "}
+          <Claim competitor={dext} claim="line-items" after="." /> The allowance
+          is <Claim competitor={dext} claim="line-item-allowance" after="." />{" "}
+          <Claim competitor={dext} claim="line-items-by-supplier" after="." />{" "}
+          <Claim competitor={dext} claim="ai-assist-line-items" after="." />
+        </li>
+        {offerOpen && (
+          <li>
+            <strong>Dext's current offer:</strong>{" "}
+            <Claim competitor={dext} claim="offer-discount" after="." />{" "}
+            <Claim competitor={dext} claim="offer-dates" after="." />{" "}
+            <Claim competitor={dext} claim="offer-eligibility" after="." />
+          </li>
+        )}
+        <li>
+          <strong>Dext AI Assist, an optional add-on:</strong>{" "}
+          <Claim competitor={dext} claim="ai-assist-price" after="." />{" "}
+          <Claim competitor={dext} claim="ai-assist-february" after="." />{" "}
+          <Claim competitor={dext} claim="ai-assist-credits" after="." />{" "}
+          {offerOpen && (
+            <Claim competitor={dext} claim="offer-add-ons" after="." />
+          )}{" "}
+          The prices below leave it out, except where they show line item
+          extraction from 1 February 2027.
+        </li>
+      </ul>
+      <p>
+        We couldn't find what practices pay today for line item extraction
+        beyond the allowance, so those prices read "Not published". Dext does
+        publish a rate for businesses:{" "}
+        <Claim competitor={dext} claim="business-line-item-rate" after="." /> We
+        found nothing to say practices pay the same. From 1 February 2027, its
+        prices for Dext AI Assist let us work out a practice's cost. They don't
+        mention VAT, so we've assumed they exclude it. We priced line item
+        extraction on every document, as Otto Capture includes, so a practice
+        that turned it on for fewer suppliers could pay Dext less. The client
+        volumes are the same on every comparison page, and we chose them before
+        looking at anyone's prices.
+      </p>
+    </div>
+    <div class="pt-8">
+      <PricingScenarios competitor={dext} />
+    </div>
+  </CaptureSection>
+
+  <CaptureSection title="Who should choose Dext" icon="hugeicons:user-check-01">
+    <p>
+      Dext may suit your practice better than Otto Capture if any of these
+      matter to you.
+    </p>
+    <ul class={bulletList}>
+      {cheaperOnOffer.length > 0 && (
+        <li>
+          <strong>A lower first-year cost:</strong> with Dext's current offer,
+          its first year costs less than Otto Capture's in our examples for{" "}
+          {cheaperLabels}, before any add-ons or line item extraction beyond its
+          allowance.
+        </li>
+      )}
+      <li>
+        <strong>Clients on other accounting software:</strong> Otto Capture
+        connects to Xero, FreeAgent, and QuickBooks Online. Dext:{" "}
+        <Claim competitor={dext} claim="platforms" after="." />
+      </li>
+      <li>
+        <strong>Bank statements:</strong> Capture reads receipts, bills and
+        invoices, not bank statements. Dext:{" "}
+        <Claim competitor={dext} claim="bank-statements" after="." />
+      </li>
+      <li>
+        <strong>Invoices from suppliers' portals:</strong> Capture works from
+        the documents your clients send. Dext:{" "}
+        <Claim competitor={dext} claim="supplier-fetch" after="." />
+      </li>
+      <li>
+        <strong>Clients under Making Tax Digital for Income Tax:</strong>{" "}
+        Capture doesn't send anything to HMRC. Dext:{" "}
+        <Claim competitor={dext} claim="solo-plan" after="." />
+      </li>
+      <li>
+        <strong>Expenses and mileage:</strong> Capture has no expense claims or
+        mileage tracking. Dext:{" "}
+        <Claim competitor={dext} claim="expenses" after="." />
+      </li>
+      <li>
+        <strong>Your own rules for publishing without a review:</strong> in
+        Capture, you choose the suppliers, and Otto checks each bill against
+        that supplier's earlier ones. You can't set the criteria yourself. Dext:{" "}
+        <Claim competitor={dext} claim="auto-publish" after="." />
+      </li>
+    </ul>
+    <p>Otto Capture's own limits, as they stand today:</p>
+    <ul class={bulletList}>
+      <li>
+        <a href="/capture/auto-publish/" class={inlineLink}>
+          Auto-publish
+        </a>{" "}
+        covers bills and purchase credit notes, not sales documents. Before it
+        can start for a supplier, you need to have published three of its bills
+        in a row through Capture, without changes and with the same nominal
+        codes and currency. Credit notes need three in a row of their own. A new
+        client has to build up that history first.
+      </li>
+      <li>
+        <a href="/capture/freeagent/" class={inlineLink}>
+          FreeAgent
+        </a>{" "}
+        doesn't accept attachments on sales invoices or credit notes, so they
+        publish without the original file, which stays in Capture.
+      </li>
+      <li>
+        To ask a client for missing receipts, you upload an export of their bank
+        transactions from{" "}
+        <a href="/capture/xero/" class={inlineLink}>
+          Xero
+        </a>{" "}
+        or{" "}
+        <a href="/capture/quickbooks/" class={inlineLink}>
+          QuickBooks Online
+        </a>
+        . Capture fetches them itself only on FreeAgent. Dext:{" "}
+        <Claim competitor={dext} claim="bank-sync" after="." />
+      </li>
+      <li>
+        The Capture app for clients is only on iPhone. An Android app is in
+        development. Clients without an iPhone can send documents by email,
+        through their own submission page, or by WhatsApp.
+      </li>
+    </ul>
+  </CaptureSection>
+
+  <CaptureSection
+    title="What to check, and what we don't compare"
+    tone="soft"
+    icon="hugeicons:check-list">
+    <p>
+      From running our own practice, these are the questions we'd ask of any
+      capture tool, whichever you choose:
+    </p>
+    <ul class={bulletList}>
+      <li>What a client costs in a month when it sends nothing.</li>
+      <li>
+        Whether line item extraction costs extra at your clients' volumes.
+      </li>
+      <li>
+        What your clients have to do to send a document: create an account,
+        install an app, or neither.
+      </li>
+      <li>What happens to a document sent twice, and whether it's charged.</li>
+    </ul>
+    <p>
+      This page doesn't compare how accurately Otto Capture and Dext read
+      documents. The fairest test is your own clients' documents. Otto Capture's
+      free trial lasts 30 days, with a card added when you register, and Dext's
+      is <Claim competitor={dext} claim="free-trial" after="," /> so you can try
+      both on the same documents.
+    </p>
+  </CaptureSection>
+
+  <CaptureSection
+    title="Sources and corrections"
+    icon="hugeicons:link-square-02">
+    <p>
+      Every fact this page states about Dext comes from one of these pages, read
+      on the date shown:
+    </p>
+    <ComparisonSources competitor={dext} />
+    <p>
+      We check Dext's pages every month and update this page when they change.
+    </p>
+    <CorrectionsInvite competitor={dext} />
+  </CaptureSection>
+
+  <ComparisonLinks title="Other comparisons" current="dext" />
+
+  <CaptureTrialCta
+    title="Try Otto Capture on your own clients' documents"
+    secondaryHref="/capture/"
+    secondaryLabel="See everything Otto Capture does">
+    <p>
+      The free trial lasts 30 days. Connect a client, give them their email
+      address or submission link, and see what Otto makes of the documents they
+      send. Nothing reaches the accounting platform until you've reviewed it.
+      The exception is a bill or purchase credit note from a supplier you've
+      turned on auto-publish for, once it passes Otto's checks.
+    </p>
+  </CaptureTrialCta>
+</CapturePageLayout>

@@ -8,7 +8,7 @@
 // Fixed columns that wrap their text, so a phone shows the whole table with no
 // sideways scroll. The surrounding section belongs to the page.
 import CheckedOn from "@components/compare/CheckedOn.astro";
-import SourceLink from "@components/compare/SourceLink.astro";
+import SourceRef from "@components/compare/SourceRef.astro";
 import {
   claimText,
   comparisonRows,
@@ -75,9 +75,9 @@ const cell = "px-2 py-4 align-top md:px-5";
               <span class="text-default-soft">Not stated</span>
             ) : (
               <>
-                <p>{claimText(claim)}</p>
-                <p class="mt-2 text-sm text-default-soft">
-                  <SourceLink source={claim} />
+                <p>
+                  {claimText(claim)}
+                  <SourceRef competitor={competitor} source={claim} />
                 </p>
               </>
             )}
